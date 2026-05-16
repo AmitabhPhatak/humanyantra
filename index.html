@@ -23,73 +23,155 @@ body {
   background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 80px 36px 100px;
+  min-height: 100vh;
 }
 
-/* ── HEADER ── */
-header {
-  margin-bottom: 64px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid var(--border);
+/* ── LAYOUT ── */
+.page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar {
+  grid-row: 1 / -1;
+  border-right: 1px solid var(--border);
+  padding: 48px 28px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .logo {
   font-family: 'Instrument Serif', serif;
-  font-size: 1.4em;
+  font-size: 1.25em;
   letter-spacing: -0.01em;
-  margin-bottom: 12px;
   color: var(--ink);
+  margin-bottom: 6px;
+  text-decoration: none;
+  display: block;
 }
 .logo span { color: var(--accent); font-style: italic; }
 
-.tagline {
-  font-size: 0.92em;
+.sidebar-tagline {
+  font-size: 0.78em;
   color: var(--mid);
   font-weight: 300;
-  line-height: 1.7;
-  max-width: 440px;
+  line-height: 1.65;
+  margin-bottom: 40px;
+}
+
+/* Writing section in sidebar */
+.sidebar-section { margin-bottom: 32px; }
+
+.sidebar-heading {
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.sidebar-item {
+  display: block;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.15s;
+}
+.sidebar-item:last-child { border-bottom: none; }
+.sidebar-item:hover .sidebar-item-title { color: var(--accent); }
+
+.sidebar-item-title {
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 3px;
+  transition: color 0.15s;
+}
+
+.sidebar-item-desc {
+  font-size: 0.7em;
+  color: var(--mid);
+  font-weight: 300;
+}
+
+/* Contact at bottom of sidebar */
+.sidebar-contact {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-contact p {
+  font-size: 0.75em;
+  color: var(--mid);
+  font-weight: 300;
+  line-height: 1.6;
+}
+.sidebar-contact a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.15s, border-color 0.15s;
+}
+.sidebar-contact a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ── MAIN CONTENT ── */
+.main {
+  padding: 48px 52px 80px;
+  max-width: 640px;
 }
 
 /* ── MISSION ── */
 .mission {
-  margin-bottom: 56px;
-  padding: 28px;
+  margin-bottom: 48px;
+  padding: 24px;
   background: var(--soft);
   border-radius: 10px;
   border-left: 3px solid var(--accent);
 }
 
 .mission-label {
-  font-size: 0.64em;
+  font-size: 0.6em;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .mission p {
-  font-size: 0.88em;
+  font-size: 0.85em;
   color: #444;
   line-height: 1.85;
   font-weight: 300;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .mission p:last-child { margin-bottom: 0; }
 .mission em { font-style: italic; color: var(--ink); font-weight: 400; }
 
 /* ── SECTION ── */
-.section { margin-bottom: 52px; }
+.section { margin-bottom: 48px; }
 
 .section-heading {
-  font-size: 0.64em;
+  font-size: 0.6em;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--faint);
-  padding-bottom: 12px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 0;
 }
@@ -100,7 +182,7 @@ a.row {
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  padding: 16px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--border);
   text-decoration: none;
   color: inherit;
@@ -108,21 +190,21 @@ a.row {
 }
 a.row:last-child { border-bottom: none; }
 a.row:hover .row-title { color: var(--accent); }
-a.row:hover .row-arrow { opacity: 1; transform: translate(2px, -2px); }
+a.row:hover .row-arrow { opacity: 1; transform: translate(2px,-2px); }
 
 .row-left { flex: 1; min-width: 0; }
 
 .row-title {
-  font-size: 0.9em;
+  font-size: 0.88em;
   font-weight: 500;
   color: var(--ink);
   line-height: 1.45;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   transition: color 0.15s;
 }
 
 .row-desc {
-  font-size: 0.75em;
+  font-size: 0.74em;
   color: var(--mid);
   font-weight: 300;
   line-height: 1.5;
@@ -137,7 +219,7 @@ a.row:hover .row-arrow { opacity: 1; transform: translate(2px, -2px); }
 }
 
 .badge-live {
-  font-size: 0.64em;
+  font-size: 0.62em;
   font-weight: 600;
   letter-spacing: 0.05em;
   color: #16a34a;
@@ -148,82 +230,98 @@ a.row:hover .row-arrow { opacity: 1; transform: translate(2px, -2px); }
 }
 
 .row-arrow {
-  font-size: 0.85em;
+  font-size: 0.82em;
   color: var(--faint);
   opacity: 0.6;
   transition: all 0.15s;
   flex-shrink: 0;
 }
 
-/* ── CONTACT ── */
-.contact-section { margin-bottom: 0; }
-
-.contact-line {
-  padding: 16px 0;
-  font-size: 0.88em;
-  color: var(--mid);
-  font-weight: 300;
-  line-height: 1.6;
-}
-
-.contact-line a {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px solid var(--border);
-  transition: border-color 0.15s, color 0.15s;
-}
-.contact-line a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
 /* ── FOOTER ── */
-footer {
-  margin-top: 64px;
-  padding-top: 24px;
+.footer {
+  padding: 20px 52px;
   border-top: 1px solid var(--border);
-  font-size: 0.72em;
+  font-size: 0.7em;
   color: var(--faint);
   font-weight: 300;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width: 768px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 36px 24px;
+  }
+  .sidebar-contact { margin-top: 32px; }
+  .main { padding: 36px 24px 60px; }
+  .footer { padding: 20px 24px; }
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header>
-  <div class="logo">Human<span>Yantra</span></div>
-  <p class="tagline">AI for human good — tools, ideas, and conversations that genuinely help people in health, knowledge, and daily life.</p>
-</header>
+<div class="page">
 
-<!-- MISSION -->
-<div class="mission">
-  <div class="mission-label">Mission</div>
-  <p>The word <em>Yantra</em> in Sanskrit means instrument — a tool built with intention, aligned with a deeper purpose. <em>Human</em> is the reminder of who it serves.</p>
-  <p>HumanYantra was born from a simple observation: the AI revolution is happening fast, and most people are watching from the outside. The benefits are concentrating. The complexity is intimidating. The ethics are an afterthought.</p>
-  <p>The idea is to enable conversations,learning and AI tools that help real people with real problems..</p>
-</div>
+  <!-- ── LEFT SIDEBAR — Writing ── -->
+  <aside class="sidebar">
 
-<!-- TOOLS -->
-<div class="section">
-  <div class="section-heading">Tools</div>
+    <a href="/" class="logo">Human<span>Yantra</span></a>
+    <p class="sidebar-tagline">AI for human good — tools, ideas, and conversations that genuinely help people.</p>
 
-  <a href="https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/" target="_blank" class="row">
-    <div class="row-left">
-      <div class="row-title">AI Health Advisor</div>
-      <div class="row-desc">Upload your lab report — plain-English analysis, dietary advice, trend tracking, heart risk prediction, ECG analysis.</div>
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Writing</div>
+
+      <a href="https://amitabh855045.substack.com/p/personal-health-intelligence-health" target="_blank" class="sidebar-item">
+        <div class="sidebar-item-title">Personal Health Intelligence — Health Advisor App</div>
+        <div class="sidebar-item-desc">Build Log · AI Health</div>
+      </a>
+
+      <a href="https://amitabh855045.substack.com/p/three-futures-a-research-based-hypothesis?r=8ecrx" target="_blank" class="sidebar-item">
+        <div class="sidebar-item-title">Three Futures: AI, Work, and Wealth</div>
+        <div class="sidebar-item-desc">Economics · Future of Work</div>
+      </a>
+
+      <a href="https://amitabh855045.substack.com/p/human-at-the-center-rethinking-intelligence?r=8ecrx" target="_blank" class="sidebar-item">
+        <div class="sidebar-item-title">Human at the Center: Rethinking Intelligence</div>
+        <div class="sidebar-item-desc">Philosophy · AI Design</div>
+      </a>
+
+      <a href="https://amitabh855045.substack.com/p/from-the-information-age-to-the-matter" target="_blank" class="sidebar-item">
+        <div class="sidebar-item-title">The Map Was Never the Territory</div>
+        <div class="sidebar-item-desc">Consciousness · Physics · LLMs</div>
+      </a>
     </div>
-    <div class="row-meta">
-      <span class="badge-live">Live-If asleep, wake it up</span>
-      <span class="row-arrow">→</span>
+
+    <div class="sidebar-contact">
+      <p>Reach me at<br>
+        <a href="mailto:amitabhphatak@gmail.com">amitabhphatak@gmail.com</a>
+      </p>
     </div>
-  </a>
-</div>
-<iframe
+
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main">
+
+    <!-- Mission -->
+    <div class="mission">
+      <div class="mission-label">Mission</div>
+      <p>The word <em>Yantra</em> in Sanskrit means instrument — a tool built with intention, aligned with a deeper purpose. <em>Human</em> is the reminder of who it serves.</p>
+      <p>HumanYantra was born from a simple observation: the AI revolution is happening fast, and most people are watching from the outside. The benefits are concentrating. The complexity is intimidating. The ethics are an afterthought.</p>
+      <p>The mission is to build and make available AI tools grounded in that question — tools that help real people with real problems. And to do it</p>
+    </div>
+
+    <!-- Tools -->
+    <iframe
   src="https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/?embedded=true"
   width="100%"
   height="800px"
@@ -231,56 +329,15 @@ footer {
   style="border-radius:12px;">
 </iframe>
   
-<!-- WRITING -->
-<div class="section">
-  <div class="section-heading">Writing</div>
+  </main>
 
-  <a href="https://amitabh855045.substack.com/p/personal-health-intelligence-health" target="_blank" class="row">
-    <div class="row-left">
-      <div class="row-title">Some info about the AI Health Advisor App</div>
-      <div class="row-desc">Build Log · AI Health</div>
-    </div>
-    <span class="row-arrow">↗</span>
-  </a>
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <span>humanyantra.in</span>
+    <span>2026</span>
+  </footer>
 
-  <a href="https://amitabh855045.substack.com/p/three-futures-a-research-based-hypothesis?r=8ecrx" target="_blank" class="row">
-    <div class="row-left">
-      <div class="row-title">Three Futures: A Research-Based Hypothesis on AI, Work, and Wealth</div>
-      <div class="row-desc">Economics · AI · Future of Work</div>
-    </div>
-    <span class="row-arrow">↗</span>
-  </a>
-
-  <a href="https://amitabh855045.substack.com/p/human-at-the-center-rethinking-intelligence?r=8ecrx" target="_blank" class="row">
-    <div class="row-left">
-      <div class="row-title">Human at the Center: Rethinking Intelligence in the Age of AI</div>
-      <div class="row-desc">Philosophy · AI Design</div>
-    </div>
-    <span class="row-arrow">↗</span>
-  </a>
-
-  <a href="https://amitabh855045.substack.com/p/from-the-information-age-to-the-matter" target="_blank" class="row">
-    <div class="row-left">
-      <div class="row-title">The Map Was Never the Territory: Consciousness, Quantum Physics, and the Evolution of LLMs</div>
-      <div class="row-desc">Consciousness · Physics · LLMs</div>
-    </div>
-    <span class="row-arrow">↗</span>
-  </a>
 </div>
-
-<!-- CONTACT -->
-<div class="contact-section">
-  <div class="section-heading">Contact</div>
-  <p class="contact-line">
-    Reach me at <a href="mailto:amitabhphatak@gmail.com">amitabhphatak@gmail.com</a>
-  </p>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <span>humanyantra.in</span>
-  <span>2026</span>
-</footer>
 
 </body>
 </html>
