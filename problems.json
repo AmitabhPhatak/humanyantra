@@ -31,8 +31,9 @@
     "title": "Predicting the weather for daily planning",
     "detail": "Simple, local weather predictions to help plan the day ahead.",
     "area": "Other",
-    "status": "Open",
+    "status": "Being built",
     "tool": "",
-    "link": ""
+    "link": "",
+    "builder": "Asp"
   }
 ]
