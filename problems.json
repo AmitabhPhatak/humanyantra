@@ -25,5 +25,14 @@
     "status": "Live",
     "tool": "HR-Shilapp",
     "link": ""
+  },
+  {
+    "id": 4,
+    "title": "Predicting the weather for daily planning",
+    "detail": "Simple, local weather predictions to help plan the day ahead.",
+    "area": "Other",
+    "status": "Open",
+    "tool": "",
+    "link": ""
   }
 ]
