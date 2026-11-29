@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanYantra · Problems</title>
+<meta name="description" content="Post a real problem. HumanYantra builders turn real problems into free AI tools.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#0B5E55}a:hover{color:#07433D}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+input,select,textarea{font:inherit}
+</style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}:focus-visible{outline:3px solid #B4520F;outline-offset:2px}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="problems.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Problems</a>
+<a href="build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
+<a href="mentor.html" style="color: #3A3D48; text-decoration: none;">Mentor</a>
+<a href="heritage.html" style="color: #3A3D48; text-decoration: none;">Heritage Lab</a>
+<a href="read.html" style="color: #3A3D48; text-decoration: none;">Read</a>
+<a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
+</nav>
+<a href="index.html#join" style="background: #15171F; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-size: 15px; font-weight: 600;">Join the community</a>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 48px;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Problems</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 820px;">Every tool here starts with someone's real problem.</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 680px;">Corporates have teams and budgets to solve their problems. Ordinary people and small businesses usually don't. Tell us what you face, and our builders will try to make a free tool for it.</p>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 72px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+
+<form name="post-a-problem" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" aria-label="Post a problem" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+<input type="hidden" name="form-name" value="post-a-problem">
+<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<h2 style="margin: 0; font-size: 28px;">Post a problem</h2>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">What's the problem?
+<input name="problem" id="post-a-problem-problem" required type="text" placeholder="e.g. I can't keep track of my parents' lab reports" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Tell us more
+<textarea name="tell-us-more" id="post-a-problem-tell-us-more" rows="5" placeholder="Who faces it, how often, what you do today, and what a good fix would look like" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; resize: vertical;"></textarea>
+</label>
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Area
+<select name="area" id="post-a-problem-area" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;">
+<option>Health</option><option>Small business</option><option>Learning</option><option>Farming</option><option>Accessibility</option><option>Other</option>
+</select>
+</label>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">You are
+<select name="you-are" id="post-a-problem-you-are" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;">
+<option>An individual or family</option><option>A small business</option><option>An NGO or school</option><option>A student</option>
+</select>
+</label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Email (optional, so we can follow up)
+<input name="email" id="post-a-problem-email" type="email" placeholder="you@example.com" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px;">
+</label>
+<button type="submit" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; border: 0; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 48px;">Submit your problem</button>
+<p style="margin: 0; font-size: 14px; color: #575B67;">Every problem is read by a person before it goes on the forum. Please don't share medical records or private details.</p>
+</form>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<div style="background: #0B5E55; color: #FFFFFF; border-radius: 24px; padding: 28px;">
+<h2 style="margin: 0 0 18px; font-size: 22px;">What happens next</h2>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5;">
+<li>The community discusses your problem and asks questions.</li>
+<li>Problems that affect many people get ranked up, including at our hackathons.</li>
+<li>A builder takes it on, with a mentor guiding.</li>
+<li>You test the tool and tell us what works.</li>
+<li>It goes live, free, for everyone with the same problem.</li>
+</ol>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 28px;">
+<h2 style="margin: 0 0 8px; font-size: 22px;">Run a problem hackathon</h2>
+<p style="margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: #3A3D48;">Colleges and companies can host a session to surface and rank real problems from their communities.</p>
+<a href="mentor.html#hackathons" style="font-weight: 600;">Host one with us →</a>
+</div>
+</aside>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 72px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px;">
+<h2 style="margin: 0; font-size: 32px;">The forum</h2>
+<div role="group" aria-label="Filter by area" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #15171F; background: #15171F; color: #FFFFFF; font-weight: 600; font-size: 14px;">All</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px;">Health</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px;">Small business</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px;">Learning</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px;">Accessibility</button>
+</div>
+</div>
+<div style="border: 1.5px dashed #C9C7BF; border-radius: 20px; padding: 48px 32px; text-align: center;">
+<h3 style="margin: 0 0 8px; font-size: 22px;">The forum opens soon</h3>
+<p style="margin: 0; font-size: 16px; color: #575B67;">Until then, problems you submit above are reviewed and shared with our builders.</p>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="problems.html">Forum</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>

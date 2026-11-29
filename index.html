@@ -1,349 +1,214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HumanYantra</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanYantra homepage</title>
+<meta name="description" content="HumanYantra: young builders, mentors and real problems. Free AI tools for ordinary people and small businesses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-
-:root {
-  --ink:    #111;
-  --mid:    #777;
-  --faint:  #ccc;
-  --soft:   #f5f5f3;
-  --accent: #c8520a;
-  --border: #ececec;
-  --bg:     #fff;
-}
-
-body {
-  font-family: 'Geist', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-}
-
-/* ── LAYOUT ── */
-.page {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
-}
-
-/* ── LEFT SIDEBAR ── */
-.sidebar {
-  grid-row: 1 / -1;
-  border-right: 1px solid var(--border);
-  padding: 48px 28px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.logo {
-  font-family: 'Instrument Serif', serif;
-  font-size: 1.25em;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin-bottom: 6px;
-  text-decoration: none;
-  display: block;
-}
-.logo span { color: var(--accent); font-style: italic; }
-
-.sidebar-tagline {
-  font-size: 0.78em;
-  color: var(--mid);
-  font-weight: 300;
-  line-height: 1.65;
-  margin-bottom: 40px;
-}
-
-/* Writing section in sidebar */
-.sidebar-section { margin-bottom: 32px; }
-
-.sidebar-heading {
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--faint);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 0;
-}
-
-.sidebar-item {
-  display: block;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.15s;
-}
-.sidebar-item:last-child { border-bottom: none; }
-.sidebar-item:hover .sidebar-item-title { color: var(--accent); }
-
-.sidebar-item-title {
-  font-size: 0.8em;
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1.4;
-  margin-bottom: 3px;
-  transition: color 0.15s;
-}
-
-.sidebar-item-desc {
-  font-size: 0.7em;
-  color: var(--mid);
-  font-weight: 300;
-}
-
-/* Contact at bottom of sidebar */
-.sidebar-contact {
-  margin-top: auto;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-}
-
-.sidebar-contact p {
-  font-size: 0.75em;
-  color: var(--mid);
-  font-weight: 300;
-  line-height: 1.6;
-}
-.sidebar-contact a {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px solid var(--border);
-  transition: color 0.15s, border-color 0.15s;
-}
-.sidebar-contact a:hover { color: var(--accent); border-color: var(--accent); }
-
-/* ── MAIN CONTENT ── */
-.main {
-  padding: 48px 52px 80px;
-  max-width: 640px;
-}
-
-/* ── MISSION ── */
-.mission {
-  margin-bottom: 48px;
-  padding: 24px;
-  background: var(--soft);
-  border-radius: 10px;
-  border-left: 3px solid var(--accent);
-}
-
-.mission-label {
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-
-.mission p {
-  font-size: 0.85em;
-  color: #444;
-  line-height: 1.85;
-  font-weight: 300;
-  margin-bottom: 12px;
-}
-.mission p:last-child { margin-bottom: 0; }
-.mission em { font-style: italic; color: var(--ink); font-weight: 400; }
-
-/* ── SECTION ── */
-.section { margin-bottom: 48px; }
-
-.section-heading {
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--faint);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 0;
-}
-
-/* ── ROW ── */
-a.row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.15s;
-}
-a.row:last-child { border-bottom: none; }
-a.row:hover .row-title { color: var(--accent); }
-a.row:hover .row-arrow { opacity: 1; transform: translate(2px,-2px); }
-
-.row-left { flex: 1; min-width: 0; }
-
-.row-title {
-  font-size: 0.88em;
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1.45;
-  margin-bottom: 3px;
-  transition: color 0.15s;
-}
-
-.row-desc {
-  font-size: 0.74em;
-  color: var(--mid);
-  font-weight: 300;
-  line-height: 1.5;
-}
-
-.row-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  padding-top: 2px;
-}
-
-.badge-live {
-  font-size: 0.62em;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #16a34a;
-  background: #16a34a0f;
-  border: 1px solid #16a34a22;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-.row-arrow {
-  font-size: 0.82em;
-  color: var(--faint);
-  opacity: 0.6;
-  transition: all 0.15s;
-  flex-shrink: 0;
-}
-
-/* ── FOOTER ── */
-.footer {
-  padding: 20px 52px;
-  border-top: 1px solid var(--border);
-  font-size: 0.7em;
-  color: var(--faint);
-  font-weight: 300;
-  display: flex;
-  justify-content: space-between;
-}
-
-/* ── RESPONSIVE ── */
-@media(max-width: 768px) {
-  .page {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-  .sidebar {
-    position: static;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    padding: 36px 24px;
-  }
-  .sidebar-contact { margin-top: 32px; }
-  .main { padding: 36px 24px 60px; }
-  .footer { padding: 20px 24px; }
-}
+body{margin:0;background:#F6F5F1}
+a{color:#0B5E55}a:hover{color:#07433D}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}:focus-visible{outline:3px solid #B4520F;outline-offset:2px}</style>
 </head>
 <body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
 
-<div class="page">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="problems.html" style="color: #3A3D48; text-decoration: none;">Problems</a>
+<a href="build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
+<a href="mentor.html" style="color: #3A3D48; text-decoration: none;">Mentor</a>
+<a href="heritage.html" style="color: #3A3D48; text-decoration: none;">Heritage Lab</a>
+<a href="read.html" style="color: #3A3D48; text-decoration: none;">Read</a>
+<a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
+</nav>
+<a href="#join" style="background: #15171F; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-size: 15px; font-weight: 600;">Join the community</a>
+</header>
 
-  <!-- ── LEFT SIDEBAR — Writing ── -->
-  <aside class="sidebar">
-
-    <a href="/" class="logo">Human<span>Yantra</span></a>
-    <p class="sidebar-tagline">AI for human good — tools, ideas, and conversations that genuinely help people.</p>
-
-    <div class="sidebar-section">
-      <div class="sidebar-heading">Writing</div>
-
-      <a href="https://amitabh855045.substack.com/p/personal-health-intelligence-health" target="_blank" class="sidebar-item">
-        <div class="sidebar-item-title">Personal Health Intelligence — Health Advisor App</div>
-        <div class="sidebar-item-desc">Build Log · AI Health</div>
-      </a>
-
-      <a href="https://amitabh855045.substack.com/p/three-futures-a-research-based-hypothesis?r=8ecrx" target="_blank" class="sidebar-item">
-        <div class="sidebar-item-title">Three Futures: AI, Work, and Wealth</div>
-        <div class="sidebar-item-desc">Economics · Future of Work</div>
-      </a>
-
-      <a href="https://amitabh855045.substack.com/p/human-at-the-center-rethinking-intelligence?r=8ecrx" target="_blank" class="sidebar-item">
-        <div class="sidebar-item-title">Human at the Center: Rethinking Intelligence</div>
-        <div class="sidebar-item-desc">Philosophy · AI Design</div>
-      </a>
-
-      <a href="https://amitabh855045.substack.com/p/from-the-information-age-to-the-matter" target="_blank" class="sidebar-item">
-        <div class="sidebar-item-title">The Map Was Never the Territory</div>
-        <div class="sidebar-item-desc">Consciousness · Physics · LLMs</div>
-      </a>
-    </div>
-
-    <div class="sidebar-contact">
-      <p>Reach me at<br>
-        <a href="mailto:amitabhphatak@gmail.com">amitabhphatak@gmail.com</a>
-      </p>
-    </div>
-
-  </aside>
-
-  <!-- ── MAIN CONTENT ── -->
-  <main class="main">
-
-    <!-- Mission -->
-    <div class="mission">
-      <div class="mission-label">Mission</div>
-      <p>The word <em>Yantra</em> in Sanskrit means instrument — a tool built with intention, aligned with a deeper purpose. <em>Human</em> is the reminder of who it serves.</p>
-      <p>HumanYantra was born from a simple observation: the AI revolution is happening fast, and most people are watching from the outside. The benefits are concentrating. The complexity is intimidating. The ethics are an afterthought.</p>
-      <p>The mission is to build and make available AI tools grounded in that question — tools that help real people with real problems.</p>
-    </div>
-
-   <!-- TOOLS -->
-<div class="section">
-  <div class="section-heading">Tools</div>
-
-  <a href="https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/" target="_blank" class="row">
-    <div class="row-left">
-      <div class="row-title">AI Health Advisor</div>
-      <div class="row-desc">Upload your lab report — plain-English analysis, dietary advice, trend tracking, heart risk prediction, ECG analysis.</div>
-    </div>
-    <div class="row-meta">
-      <span class="badge-live">Live-If asleep, wake it up</span>
-      <span class="row-arrow">→</span>
-    </div>
-  </a>
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+<div style="flex: 999 1 560px; min-width: 0;">
+<p style="margin: 0 0 18px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Human at the Center</p>
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.02em; font-weight: 700;">India's AI moment, built by many hands.</h1>
+<p style="margin: 24px 0 0; font-size: 20px; line-height: 1.55; color: #3A3D48; max-width: 620px;">Young builders, experienced mentors and real problems from real people. Together we turn AI into free tools for ordinary people and small businesses.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px;">
+<a href="problems.html" style="background: #0B5E55; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px;">Bring a problem</a>
+<a href="build.html" style="background: #FFFFFF; color: #15171F; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1.5px solid #15171F;">Build a tool</a>
+<a href="mentor.html" style="background: #FFFFFF; color: #15171F; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1.5px solid #15171F;">Become a mentor</a>
 </div>
-  </main>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;">
+<div style="background: #0B5E55; color: #FFFFFF; border-radius: 20px; padding: 24px; grid-column: span 2;">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8;">How it works</p>
+<p style="margin: 10px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.3; font-weight: 600;">A real problem comes in. A builder takes it on. A mentor guides. A free tool goes live.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 22px; border: 1px solid #E3E1DA;">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #B4520F;">Borrow</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #3A3D48;">the frontier models the world already built</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 22px; border: 1px solid #E3E1DA;">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #B4520F;">Build</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #3A3D48;">for the last mile, in our own languages</p>
+</div>
+</div>
+</section>
 
-  <!-- ── FOOTER ── -->
-  <footer class="footer">
-    <span>humanyantra.in</span>
-    <span>2026</span>
-  </footer>
+<section id="problems" style="background: #FFFFFF; border-top: 1px solid #E3E1DA; border-bottom: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px;">
+<h2 style="margin: 0; font-size: 40px; letter-spacing: -0.01em;">Three ways in</h2>
+<p style="margin: 12px 0 40px; font-size: 18px; color: #3A3D48; max-width: 640px;">Everyone has something to give: a problem worth solving, the skills to solve it, or the experience to guide it.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+<div style="border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px; background: #F6F5F1;">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #0B5E55;">01 · Problems</p>
+<h3 style="margin: 12px 0 10px; font-size: 26px;">Bring a problem</h3>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.55; color: #3A3D48;">A shopkeeper losing repeat customers. A family drowning in lab reports. Post what you face in the forum. Real problems decide what we build.</p>
+<a href="problems.html" style="font-weight: 600; font-size: 16px;">Post in the forum →</a>
+</div>
+<div id="build" style="border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px; background: #F6F5F1;">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #0B5E55;">02 · Build</p>
+<h3 style="margin: 12px 0 10px; font-size: 26px;">Build a tool</h3>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.55; color: #3A3D48;">Pick up a problem, ship a working tool, and own it with real users. Contribute code through GitHub or propose a tool with a simple form.</p>
+<a href="build.html" style="font-weight: 600; font-size: 16px;">See open builds →</a>
+</div>
+<div id="mentor" style="border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px; background: #F6F5F1;">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #0B5E55;">03 · Mentor</p>
+<h3 style="margin: 12px 0 10px; font-size: 26px;">Become a mentor</h3>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.55; color: #3A3D48;">Engineers, doctors, teachers, founders: a few hours a month guiding a young builder can change a career. Ask for advice or give it.</p>
+<a href="mentor.html" style="font-weight: 600; font-size: 16px;">Join as a mentor →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px;">
+<div>
+<h2 style="margin: 0; font-size: 40px; letter-spacing: -0.01em;">Tools already live</h2>
+<p style="margin: 12px 0 0; font-size: 18px; color: #3A3D48;">Each started as someone's real problem.</p>
+</div>
+<a href="build.html" style="font-weight: 600; font-size: 16px;">All tools and case studies →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+<a href="https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/" style="display: block; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px;">
+<span style="display: inline-block; font-size: 13px; font-weight: 600; color: #0B5E55; background: #E3F1EE; padding: 6px 12px; border-radius: 999px;">Health</span>
+<h3 style="margin: 16px 0 8px; font-size: 24px;">Medapp</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">Keeps a family's lab reports in one place and tracks key markers over time, in plain language.</p>
+</a>
+<a href="build.html" style="display: block; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px;">
+<span style="display: inline-block; font-size: 13px; font-weight: 600; color: #8A3D08; background: #FBEBDD; padding: 6px 12px; border-radius: 999px;">Small business</span>
+<h3 style="margin: 16px 0 8px; font-size: 24px;">HR-Shilapp</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">Generates clear, correct offer letters for small firms that have no HR team.</p>
+</a>
+<a href="build.html" style="display: flex; flex-direction: column; justify-content: center; text-decoration: none; color: #15171F; border: 1.5px dashed #9A9DA8; border-radius: 20px; padding: 28px;">
+<h3 style="margin: 0 0 8px; font-size: 24px;">Your tool here</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">Have an idea that solves a real problem? Propose it and find a mentor.</p>
+<span style="margin-top: 16px; font-weight: 600; color: #0B5E55;">Propose a tool →</span>
+</a>
+</div>
+</section>
+
+<section id="heritage" style="background: #15171F; color: #F6F5F1;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px;">
+<div style="flex: 1 1 360px; min-width: 0;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F2A766;">Heritage Lab</p>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em;">Ancient knowledge, modern rigour.</h2>
+<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #C9CBD3;">AI makes centuries of Indian texts readable and searchable. Science decides what in them holds up.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+<div style="border: 1px solid #3A3D48; border-radius: 18px; padding: 24px;">
+<h3 style="margin: 0 0 8px; font-size: 20px;">Sanskrit and AI</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">Pāṇini's compact grammar as inspiration for how AI represents meaning.</p>
+</div>
+<div style="border: 1px solid #3A3D48; border-radius: 18px; padding: 24px;">
+<h3 style="margin: 0 0 8px; font-size: 20px;">Testing Ayurveda</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">Pull testable claims from classical texts and rank which deserve proper trials.</p>
+</div>
+<div style="border: 1px solid #3A3D48; border-radius: 18px; padding: 24px;">
+<h3 style="margin: 0 0 8px; font-size: 20px;">Kerala school</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">Translate and annotate the manuscripts that found calculus-level series centuries early.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="principles" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px;">
+<h2 style="margin: 0 0 36px; font-size: 40px; letter-spacing: -0.01em;">What we believe</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px;">
+<div style="border-top: 3px solid #0B5E55; padding-top: 18px;">
+<h3 style="margin: 0 0 8px; font-size: 21px;">Use the wheel, build our own</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">Stand on frontier research today, and grow sovereign capability in parallel.</p>
+</div>
+<div style="border-top: 3px solid #0B5E55; padding-top: 18px;">
+<h3 style="margin: 0 0 8px; font-size: 21px;">Start from real problems</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">A kirana store or a health centre teaches more than any spec.</p>
+</div>
+<div style="border-top: 3px solid #0B5E55; padding-top: 18px;">
+<h3 style="margin: 0 0 8px; font-size: 21px;">Fail openly, learn fast</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">A failed experiment is data, never a penalty. Celebrate the pivot.</p>
+</div>
+<div style="border-top: 3px solid #0B5E55; padding-top: 18px;">
+<h3 style="margin: 0 0 8px; font-size: 21px;">Share freely, credit downward</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">Code, lessons and contacts go to the community. The young builder presents the work.</p>
+</div>
+</div>
+</section>
+
+<section id="read" style="background: #FFFFFF; border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px;">
+<h2 style="margin: 0; font-size: 40px; letter-spacing: -0.01em;">Read</h2>
+<a href="read.html" style="font-weight: 600; font-size: 16px;">All essays →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px;">
+<a href="https://amitabh855045.substack.com/p/indias-ai-opportunity" style="display: block; text-decoration: none; color: #15171F; padding: 22px 0; border-top: 1px solid #E3E1DA;">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #0B5E55;">Latest</p>
+<h3 style="margin: 0 0 6px; font-size: 21px;">India's AI Opportunity</h3>
+<p style="margin: 0; font-size: 15px; color: #575B67;">Young builders, frontier models and a shift from services to innovation.</p>
+</a>
+<a href="https://amitabh855045.substack.com/p/leading-through-the-agentic-shift" style="display: block; text-decoration: none; color: #15171F; padding: 22px 0; border-top: 1px solid #E3E1DA;">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #0B5E55;">Leadership</p>
+<h3 style="margin: 0 0 6px; font-size: 21px;">Leading Through the Agentic Shift</h3>
+<p style="margin: 0; font-size: 15px; color: #575B67;">A framework for the AI-driven workplace.</p>
+</a>
+<a href="https://amitabh855045.substack.com/p/three-futures-a-research-based-hypothesis" style="display: block; text-decoration: none; color: #15171F; padding: 22px 0; border-top: 1px solid #E3E1DA;">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #0B5E55;">Research</p>
+<h3 style="margin: 0 0 6px; font-size: 21px;">Three Futures: AI, Work, and Wealth</h3>
+<p style="margin: 0; font-size: 15px; color: #575B67;">Where human work goes as AI automates cognitive labour.</p>
+</a>
+</div>
+</div>
+</section>
+
+<section id="join" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px;">
+<div style="background: #0B5E55; color: #FFFFFF; border-radius: 28px; padding: 56px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between;">
+<div style="flex: 999 1 480px; min-width: 0;">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.15;">The wave is here. The young builders are ready.</h2>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.55; color: #D6ECE8;">What they need is direction, mentorship and room to fail. Come help.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a href="problems.html" style="background: #FFFFFF; color: #0B5E55; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px;">Bring a problem</a>
+<a href="mentor.html" style="color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1.5px solid #FFFFFF;">Become a mentor</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="problems.html">Forum</a></span>
+</div>
+</footer>
 
 </div>
-
 </body>
 </html>
