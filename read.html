@@ -37,7 +37,7 @@ input,select,textarea{font:inherit}
 <section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 48px;">
 <p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Read</p>
 <h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 860px;">Writing on AI that serves people.</h1>
-<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 700px;">Long-form essays, research and plain-language explainers on what's happening in AI, always through the lens of human agency.</p>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 700px;">Essays and research on AI, from HumanYantra and the community, always through the lens of human agency.</p>
 </section>
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 56px;">
 <a href="https://amitabh855045.substack.com/p/indias-ai-opportunity" style="display: flex; flex-wrap: wrap; gap: 28px; text-decoration: none; color: #F6F5F1; background: #0B5E55; border-radius: 28px; padding: 44px 40px;">
@@ -83,17 +83,20 @@ input,select,textarea{font:inherit}
 </a>
 
 </div>
-<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
-<div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px;">
-<h2 style="margin: 0 0 8px; font-size: 22px;">AI, explained plainly</h2>
-<p style="margin: 0 0 16px; font-size: 15px; line-height: 1.55; color: #3A3D48;">Short takes on the latest AI news: what happened, why it matters to ordinary people, and what you can build with it.</p>
-<div style="border: 1.5px dashed #C9C7BF; border-radius: 14px; padding: 18px; font-size: 15px; color: #575B67;">[Latest explainers appear here]</div>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-<h2 style="margin: 0; font-size: 22px;">Get new essays</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D48;">Every essay lands on Substack first.</p>
-<a href="https://amitabh855045.substack.com" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600;">Subscribe on Substack</a>
-</div>
+<aside style="flex: 1 1 360px; min-width: 0;">
+<form id="submit-article" name="submit-an-article" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" aria-label="Submit an article" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<input type="hidden" name="form-name" value="submit-an-article">
+<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<h2 style="margin: 0; font-size: 24px;">Submit an article</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D48;">Written something on AI that serves people? Share it. Every article is read by a person before it's published here.</p>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Your name<input type="text" name="name" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Email<input type="email" name="email" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Article title<input type="text" name="title" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Link to the article<input type="url" name="link" placeholder="Google Doc, Substack, Medium or your blog" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Or paste the text<textarea name="article-text" rows="5" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; resize: vertical;"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">One-line summary<input type="text" name="summary" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
+<button type="submit" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; border: 0; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 48px;">Submit for review</button>
+</form>
 </aside>
 </section>
 <footer style="border-top: 1px solid #E3E1DA;">
