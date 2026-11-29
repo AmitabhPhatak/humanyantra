@@ -14,3 +14,9 @@ Spam: each form has a hidden honeypot field. Netlify's free tier allows 100 subm
 ## Still to fill in
 - Forum (problems.html): currently a "coming soon" note. Next step is a Supabase forum or a Discord link.
 - "AI, explained plainly" (read.html): placeholder box.
+
+## Publishing a problem
+Approved submissions live in `problems.json`. Add an entry with a new `id`, a short `title`,
+a one-line `detail`, an `area`, and a `status` of `Open`, `Being built` or `Live`
+(add `tool` and an https `link` when a tool exists). Push to main and Netlify publishes it.
+Never copy submitters' emails or private details into this file: it is public.

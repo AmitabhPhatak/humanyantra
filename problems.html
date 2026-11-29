@@ -70,7 +70,7 @@ input,select,textarea{font:inherit}
 <input name="email" id="post-a-problem-email" type="email" placeholder="you@example.com" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px;">
 </label>
 <button type="submit" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; border: 0; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 48px;">Submit your problem</button>
-<p style="margin: 0; font-size: 14px; color: #575B67;">Every problem is read by a person before it goes on the forum. Please don't share medical records or private details.</p>
+<p style="margin: 0; font-size: 14px; color: #575B67;">Every problem is read by a person before it's listed under Open problems. Please don't share medical records or private details.</p>
 </form>
 
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
@@ -92,24 +92,64 @@ input,select,textarea{font:inherit}
 </aside>
 </section>
 
-<section style="background: #FFFFFF; border-top: 1px solid #E3E1DA;">
+<section id="open-problems" style="background: #FFFFFF; border-top: 1px solid #E3E1DA;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 72px;">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px;">
-<h2 style="margin: 0; font-size: 32px;">The forum</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 8px;">
+<h2 style="margin: 0; font-size: 32px;">Open problems</h2>
 <div role="group" aria-label="Filter by area" style="display: flex; flex-wrap: wrap; gap: 8px;">
-<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #15171F; background: #15171F; color: #FFFFFF; font-weight: 600; font-size: 14px;">All</button>
-<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px;">Health</button>
-<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px;">Small business</button>
-<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px;">Learning</button>
-<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px;">Accessibility</button>
+<button type="button" class="pf" data-area="All" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px; cursor: pointer;">All</button>
+<button type="button" class="pf" data-area="Health" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px; cursor: pointer;">Health</button>
+<button type="button" class="pf" data-area="Small business" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px; cursor: pointer;">Small business</button>
+<button type="button" class="pf" data-area="Learning" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px; cursor: pointer;">Learning</button>
+<button type="button" class="pf" data-area="Public safety" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px; cursor: pointer;">Public safety</button>
+<button type="button" class="pf" data-area="Accessibility" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px; cursor: pointer;">Accessibility</button>
 </div>
 </div>
-<div style="border: 1.5px dashed #C9C7BF; border-radius: 20px; padding: 48px 32px; text-align: center;">
-<h3 style="margin: 0 0 8px; font-size: 22px;">The forum opens soon</h3>
-<p style="margin: 0; font-size: 16px; color: #575B67;">Until then, problems you submit above are reviewed and shared with our builders.</p>
-</div>
+<p style="margin: 0 0 28px; font-size: 16px; color: #575B67;">Real problems from the community, reviewed by a person before they're listed. Pick one up, or see what's already been built.</p>
+<div id="problem-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;"></div>
+<p id="problem-empty" hidden style="border: 1.5px dashed #C9C7BF; border-radius: 20px; padding: 40px 32px; text-align: center; font-size: 16px; color: #575B67; margin: 0;">No problems listed in this area yet. Be the first to post one.</p>
 </div>
 </section>
+<style>
+.pf[aria-pressed="true"]{background:#15171F !important;color:#FFFFFF !important;border-color:#15171F !important}
+.pc{border:1px solid #E3E1DA;border-radius:20px;padding:24px;background:#F6F5F1;display:flex;flex-direction:column;gap:10px}
+.pc h3{margin:0;font-size:21px;line-height:1.3}
+.pc p{margin:0;font-size:15px;line-height:1.55;color:#3A3D48}
+.pt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+.s-Open{background:#FBEBDD;color:#8A3D08}.s-Being{background:#E8EEF9;color:#1F3F7A}.s-Live{background:#E3F1EE;color:#0B5E55}
+.area{background:#FFFFFF;color:#3A3D48;border:1px solid #E3E1DA}
+.pc .act{margin-top:auto;font-weight:600;font-size:15px}
+</style>
+<script>
+(function(){
+  var list=document.getElementById('problem-list'), empty=document.getElementById('problem-empty'), data=[];
+  function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
+  function safeUrl(u){return /^https:\/\//.test(u||'')?u:'';}
+  function render(area){
+    var order={"Open":0,"Being built":1,"Live":2};
+    var items=data.filter(function(p){return area==='All'||p.area===area;})
+      .sort(function(a,b){return (order[a.status]-order[b.status])||(b.id-a.id);});
+    list.innerHTML=items.map(function(p){
+      var cls='s-'+String(p.status).split(' ')[0], url=safeUrl(p.link), act;
+      if(p.status==='Live') act=url?'<a class="act" href="'+esc(url)+'">Use '+esc(p.tool)+' →</a>':'<span class="act">Solved by '+esc(p.tool)+'</span>';
+      else if(p.status==='Being built') act='<span class="act">Being built'+(p.tool?' as '+esc(p.tool):'')+'</span>';
+      else act='<a class="act" href="mentor.html">Take this on →</a>';
+      return '<article class="pc"><div class="pt"><span class="chip '+cls+'">'+esc(p.status)+'</span><span class="chip area">'+esc(p.area)+'</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.detail)+'</p>'+act+'</article>';
+    }).join('');
+    empty.hidden=items.length>0;
+  }
+  document.querySelectorAll('.pf').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.pf').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true'); render(b.getAttribute('data-area'));
+    });
+  });
+  fetch('/problems.json',{cache:'no-cache'}).then(function(r){return r.json();})
+    .then(function(d){data=Array.isArray(d)?d:[];render('All');})
+    .catch(function(){empty.hidden=false;empty.textContent='Open problems could not load. Please refresh.';});
+})();
+</script>
 
 <footer style="border-top: 1px solid #E3E1DA;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">

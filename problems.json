@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "title": "Families can't make sense of their lab reports",
+    "detail": "Reports are full of numbers and jargon. People don't know what changed since last time or what to ask their doctor.",
+    "area": "Health",
+    "status": "Live",
+    "tool": "Medapp",
+    "link": "https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/"
+  },
+  {
+    "id": 2,
+    "title": "Communities aren't ready when disaster strikes",
+    "detail": "People don't know what to prepare, where to go or what to do in floods, cyclones and other emergencies.",
+    "area": "Public safety",
+    "status": "Live",
+    "tool": "Saarthi, by Madhura and team",
+    "link": "https://saarthi-agentx-aqzszarfnhvqxtdwknkrcb.streamlit.app/"
+  },
+  {
+    "id": 3,
+    "title": "Small firms struggle to write proper offer letters",
+    "detail": "Without an HR team, small businesses lose time and make mistakes drafting offer letters for new hires.",
+    "area": "Small business",
+    "status": "Live",
+    "tool": "HR-Shilapp",
+    "link": ""
+  }
+]
