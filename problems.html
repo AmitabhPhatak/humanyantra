@@ -28,12 +28,11 @@ input,select,textarea{font:inherit}
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
 <a href="problems.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Problems</a>
 <a href="build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
-<a href="mentor.html" style="color: #3A3D48; text-decoration: none;">Mentor</a>
-<a href="heritage.html" style="color: #3A3D48; text-decoration: none;">Heritage Lab</a>
-<a href="read.html" style="color: #3A3D48; text-decoration: none;">Read</a>
+<a href="advice.html" style="color: #3A3D48; text-decoration: none;">Ask Advice</a>
+<a href="ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
+<a href="blogs.html" style="color: #3A3D48; text-decoration: none;">Blogs</a>
 <a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
 </nav>
-<a href="index.html#join" style="background: #15171F; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-size: 15px; font-weight: 600;">Join the community</a>
 </header>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 48px;">
@@ -44,15 +43,14 @@ input,select,textarea{font:inherit}
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 72px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
 
-<form name="post-a-problem" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" aria-label="Post a problem" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
-<input type="hidden" name="form-name" value="post-a-problem">
-<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<form id="post-form" aria-label="Post a problem" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+<p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <h2 style="margin: 0; font-size: 28px;">Post a problem</h2>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">What's the problem?
-<input name="problem" id="post-a-problem-problem" required type="text" placeholder="e.g. I can't keep track of my parents' lab reports" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;">
+<input name="problem" id="post-a-problem-problem" required maxlength="140" type="text" placeholder="e.g. I can't keep track of my parents' lab reports" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;">
 </label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Tell us more
-<textarea name="tell-us-more" id="post-a-problem-tell-us-more" rows="5" placeholder="Who faces it, how often, what you do today, and what a good fix would look like" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; resize: vertical;"></textarea>
+<textarea name="tell-us-more" id="post-a-problem-tell-us-more" maxlength="1500" rows="5" placeholder="Who faces it, how often, what you do today, and what a good fix would look like" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; resize: vertical;"></textarea>
 </label>
 <div style="display: flex; flex-wrap: wrap; gap: 16px;">
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Area
@@ -66,11 +64,8 @@ input,select,textarea{font:inherit}
 </select>
 </label>
 </div>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Email (optional, so we can follow up)
-<input name="email" id="post-a-problem-email" type="email" placeholder="you@example.com" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px;">
-</label>
 <button type="submit" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; border: 0; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 48px;">Submit your problem</button>
-<p style="margin: 0; font-size: 14px; color: #575B67;">Every problem is read by a person before it's listed under Open problems. Please don't share medical records or private details.</p>
+<p id="post-status" role="status" style="margin: 0; font-size: 14px; color: #575B67;">Your problem is listed under Open problems straight away. It's public, so please don't share medical records, contact details or private information.</p>
 </form>
 
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
@@ -79,7 +74,7 @@ input,select,textarea{font:inherit}
 <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5;">
 <li>The community discusses your problem and asks questions.</li>
 <li>Problems that affect many people get ranked up.</li>
-<li>A builder takes it on, with a mentor guiding.</li>
+<li>A builder takes it on and starts solving it.</li>
 <li>You test the tool and tell us what works.</li>
 <li>It goes live, free, for everyone with the same problem.</li>
 </ol>
@@ -104,7 +99,7 @@ input,select,textarea{font:inherit}
 <button type="button" class="pf" data-area="Accessibility" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #C9C7BF; background: #FFFFFF; color: #15171F; font-weight: 600; font-size: 14px; cursor: pointer;">Accessibility</button>
 </div>
 </div>
-<p style="margin: 0 0 28px; font-size: 16px; color: #575B67;">Real problems from the community, reviewed by a person before they're listed. Pick one up, or see what's already been built.</p>
+<p style="margin: 0 0 28px; font-size: 16px; color: #575B67;">Real problems from the community, listed as soon as they're posted. Pick one up, or see what's already been built.</p>
 <div id="problem-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;"></div>
 <p id="problem-empty" hidden style="border: 1.5px dashed #C9C7BF; border-radius: 20px; padding: 40px 32px; text-align: center; font-size: 16px; color: #575B67; margin: 0;">No problems listed in this area yet. Be the first to post one.</p>
 </div>
@@ -112,21 +107,17 @@ input,select,textarea{font:inherit}
 <section id="take-on" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
 <div style="flex: 1 1 320px; min-width: 0;">
 <h2 style="margin: 0 0 12px; font-size: 32px;">Take on a problem</h2>
-<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.6; color: #3A3D48;">Pick an open problem and tell us how you'd tackle it. Once confirmed, it's marked "Being built" with your name, and we pair you with a mentor.</p>
+<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.6; color: #3A3D48;">Pick an open problem and tell us how you'd solve it. It's marked "Being built" with your name straight away.</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #575B67;">Teams welcome. If you get stuck or need to stop, just tell us. Pivoting or dropping a problem is part of learning, not a failure.</p>
 </div>
-<form name="take-on-a-problem" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" aria-label="Take on a problem" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px;">
-<input type="hidden" name="form-name" value="take-on-a-problem">
-<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<form id="take-form" aria-label="Take on a problem" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px;">
+<p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Problem<select id="take-on-problem" name="problem" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"><option value="">Choose a problem</option></select></label>
-<div style="display: flex; flex-wrap: wrap; gap: 16px;">
-<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Your name (or team name)<input type="text" name="name" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
-<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Email<input type="email" name="email" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
-</div>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">How would you approach it?<textarea name="approach" rows="4" required placeholder="A few lines on your idea, the tools you'd use, and who you'd talk to first" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; resize: vertical;"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Your name (or team name)<input type="text" name="name" required maxlength="80" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">How would you approach it?<textarea name="approach" maxlength="1500" rows="4" required placeholder="A few lines on your idea, the tools you'd use, and who you'd talk to first" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; resize: vertical;"></textarea></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">When could you show a first version?<select name="timeline" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"><option>Within 2 weeks</option><option>Within a month</option><option>Within 2 months</option></select></label>
-<label style="display: flex; gap: 10px; align-items: center; font-size: 15px;"><input type="checkbox" name="wants-mentor" value="yes" checked style="width: 20px; height: 20px;"> I'd like a mentor</label>
 <button type="submit" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; border: 0; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 48px;">Take this on</button>
+<p id="take-status" role="status" style="margin: 0; font-size: 14px; color: #575B67;">Public, so leave out contact details.</p>
 </form>
 </section>
 
@@ -141,52 +132,78 @@ input,select,textarea{font:inherit}
 .area{background:#FFFFFF;color:#3A3D48;border:1px solid #E3E1DA}
 .pc .act{margin-top:auto;font-weight:600;font-size:15px}
 </style>
+<script src="sb.js"></script>
 <script>
 (function(){
-  var list=document.getElementById('problem-list'), empty=document.getElementById('problem-empty'), data=[];
-  function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
+  var list=document.getElementById('problem-list'), empty=document.getElementById('problem-empty'), data=[], area='All', esc=sb.esc;
   function safeUrl(u){return /^https:\/\//.test(u||'')?u:'';}
-  function render(area){
+  function render(){
     var order={"Open":0,"Being built":1,"Live":2};
     var items=data.filter(function(p){return area==='All'||p.area===area;})
       .sort(function(a,b){return (order[a.status]-order[b.status])||(b.id-a.id);});
     list.innerHTML=items.map(function(p){
       var cls='s-'+String(p.status).split(' ')[0], url=safeUrl(p.link), act;
       if(p.status==='Live') act=url?'<a class="act" href="'+esc(url)+'">Use '+esc(p.tool)+' →</a>':'<span class="act">Solved by '+esc(p.tool)+'</span>';
-      else if(p.status==='Being built') act='<span class="act">Being built'+(p.builder?' by '+esc(p.builder):'')+(p.tool?' as '+esc(p.tool):'')+'</span>';
-      else act='<a class="act" href="?take='+encodeURIComponent(p.id)+'#take-on" data-take="'+esc(p.id)+'">Take this on →</a>';
-      return '<article class="pc"><div class="pt"><span class="chip '+cls+'">'+esc(p.status)+'</span><span class="chip area">'+esc(p.area)+'</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.detail)+'</p>'+act+'</article>';
+      else if(p.status==='Being built') act='<span class="act">Being built by '+esc(p.builders.join(', '))+'</span><a href="?take='+p.id+'#take-on" data-take="'+p.id+'" style="font-size:14px;">Join in →</a>';
+      else act='<a class="act" href="?take='+p.id+'#take-on" data-take="'+p.id+'">Take this on →</a>';
+      return '<article class="pc"><div class="pt"><span class="chip '+cls+'">'+esc(p.status)+'</span><span class="chip area">'+esc(p.area)+'</span></div><h3>'+esc(p.title)+'</h3>'+(p.detail?'<p>'+esc(p.detail)+'</p>':'')+act+'</article>';
     }).join('');
     empty.hidden=items.length>0;
   }
   var sel=document.getElementById('take-on-problem');
-  function fillClaim(){
-    var open=data.filter(function(p){return p.status==='Open';});
-    sel.innerHTML='<option value="">Choose a problem</option>'+open.map(function(p){return '<option value="#'+esc(p.id)+' '+esc(p.title)+'">#'+esc(p.id)+' '+esc(p.title)+'</option>';}).join('');
+  function fillClaim(scroll){
+    var open=data.filter(function(p){return p.status!=='Live';});
+    sel.innerHTML='<option value="">Choose a problem</option>'+open.map(function(p){return '<option value="'+p.id+'">#'+p.id+' '+esc(p.title)+'</option>';}).join('');
     var want=new URLSearchParams(location.search).get('take');
-    if(want){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.indexOf('#'+want+' ')===0){sel.selectedIndex=i;}}
-      var t=document.getElementById('take-on'); if(t) t.scrollIntoView();}
+    if(want){sel.value=want; if(scroll){var t=document.getElementById('take-on'); if(t) t.scrollIntoView();}}
+  }
+  function load(scroll){
+    return Promise.all([sb.get('problems?select=*&order=id.desc&limit=500'), sb.get('problem_claims?select=problem_id,builder&order=created_at.asc&limit=2000')])
+      .then(function(r){
+        var claims={}; r[1].forEach(function(c){(claims[c.problem_id]=claims[c.problem_id]||[]).push(c.builder);});
+        data=r[0].map(function(p){p.builders=claims[p.id]||[]; if(p.status==='Open'&&p.builders.length) p.status='Being built'; return p;});
+        render(); fillClaim(scroll);
+      })
+      .catch(function(){empty.hidden=false;empty.textContent='Open problems could not load. Please refresh.';});
   }
   list.addEventListener('click',function(e){
     var a=e.target.closest('a[data-take]'); if(!a) return; e.preventDefault();
-    history.replaceState(null,'','?take='+encodeURIComponent(a.getAttribute('data-take'))+'#take-on'); fillClaim();
+    history.replaceState(null,'','?take='+encodeURIComponent(a.getAttribute('data-take'))+'#take-on'); fillClaim(true);
   });
   document.querySelectorAll('.pf').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('.pf').forEach(function(x){x.setAttribute('aria-pressed','false');});
-      b.setAttribute('aria-pressed','true'); render(b.getAttribute('data-area'));
+      b.setAttribute('aria-pressed','true'); area=b.getAttribute('data-area'); render();
     });
   });
-  fetch('/problems.json',{cache:'no-cache'}).then(function(r){return r.json();})
-    .then(function(d){data=Array.isArray(d)?d:[];render('All');fillClaim();})
-    .catch(function(){empty.hidden=false;empty.textContent='Open problems could not load. Please refresh.';});
+  function wire(form,status,table,row,done){
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); if(form.website.value) return;
+      var b=form.querySelector('button[type=submit]'); b.disabled=true;
+      sb.post(table,row())
+        .then(function(){form.reset(); status.textContent=done; return load(false);})
+        .then(function(){document.getElementById('open-problems').scrollIntoView();})
+        .catch(function(){status.textContent='Something went wrong. Please try again.';})
+        .finally(function(){b.disabled=false;});
+    });
+  }
+  var pf=document.getElementById('post-form');
+  wire(pf,document.getElementById('post-status'),'problems',function(){
+    var who=pf['you-are'].value;
+    return {title:pf.problem.value.trim(),detail:pf['tell-us-more'].value.trim(),area:pf.area.value,posted_by:who};
+  },'Posted. Your problem is now listed under Open problems.');
+  var tf=document.getElementById('take-form');
+  wire(tf,document.getElementById('take-status'),'problem_claims',function(){
+    return {problem_id:+tf.elements['problem'].value,builder:tf.elements['name'].value.trim(),approach:tf.approach.value.trim(),timeline:tf.timeline.value};
+  },'Done. The problem is now marked as being built by you.');
+  load(true);
 })();
 </script>
 
 <footer style="border-top: 1px solid #E3E1DA;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
 <span>HumanYantra · AI that serves human flourishing</span>
-<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="problems.html">Forum</a></span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="advice.html">Ask Advice</a></span>
 </div>
 </footer>
 </div>

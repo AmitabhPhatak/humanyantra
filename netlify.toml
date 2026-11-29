@@ -1,2 +1,16 @@
 [build]
   publish = "."
+
+# Old page names
+[[redirects]]
+  from = "/mentor.html"
+  to = "/advice.html"
+  status = 301
+[[redirects]]
+  from = "/heritage.html"
+  to = "/ideas.html#heritage-lab"
+  status = 301
+[[redirects]]
+  from = "/read.html"
+  to = "/blogs.html"
+  status = 301
