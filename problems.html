@@ -109,6 +109,27 @@ input,select,textarea{font:inherit}
 <p id="problem-empty" hidden style="border: 1.5px dashed #C9C7BF; border-radius: 20px; padding: 40px 32px; text-align: center; font-size: 16px; color: #575B67; margin: 0;">No problems listed in this area yet. Be the first to post one.</p>
 </div>
 </section>
+<section id="take-on" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+<div style="flex: 1 1 320px; min-width: 0;">
+<h2 style="margin: 0 0 12px; font-size: 32px;">Take on a problem</h2>
+<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.6; color: #3A3D48;">Pick an open problem and tell us how you'd tackle it. Once confirmed, it's marked "Being built" with your name, and we pair you with a mentor.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #575B67;">Teams welcome. If you get stuck or need to stop, just tell us. Pivoting or dropping a problem is part of learning, not a failure.</p>
+</div>
+<form name="take-on-a-problem" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" aria-label="Take on a problem" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px;">
+<input type="hidden" name="form-name" value="take-on-a-problem">
+<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Problem<select id="take-on-problem" name="problem" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"><option value="">Choose a problem</option></select></label>
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Your name (or team name)<input type="text" name="name" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Email<input type="email" name="email" required style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">How would you approach it?<textarea name="approach" rows="4" required placeholder="A few lines on your idea, the tools you'd use, and who you'd talk to first" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; resize: vertical;"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">When could you show a first version?<select name="timeline" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF;"><option>Within 2 weeks</option><option>Within a month</option><option>Within 2 months</option></select></label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px;"><input type="checkbox" name="wants-mentor" value="yes" checked style="width: 20px; height: 20px;"> I'd like a mentor</label>
+<button type="submit" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; border: 0; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 48px;">Take this on</button>
+</form>
+</section>
+
 <style>
 .pf[aria-pressed="true"]{background:#15171F !important;color:#FFFFFF !important;border-color:#15171F !important}
 .pc{border:1px solid #E3E1DA;border-radius:20px;padding:24px;background:#F6F5F1;display:flex;flex-direction:column;gap:10px}
@@ -132,12 +153,24 @@ input,select,textarea{font:inherit}
     list.innerHTML=items.map(function(p){
       var cls='s-'+String(p.status).split(' ')[0], url=safeUrl(p.link), act;
       if(p.status==='Live') act=url?'<a class="act" href="'+esc(url)+'">Use '+esc(p.tool)+' →</a>':'<span class="act">Solved by '+esc(p.tool)+'</span>';
-      else if(p.status==='Being built') act='<span class="act">Being built'+(p.tool?' as '+esc(p.tool):'')+'</span>';
-      else act='<a class="act" href="mentor.html">Take this on →</a>';
+      else if(p.status==='Being built') act='<span class="act">Being built'+(p.builder?' by '+esc(p.builder):'')+(p.tool?' as '+esc(p.tool):'')+'</span>';
+      else act='<a class="act" href="?take='+encodeURIComponent(p.id)+'#take-on" data-take="'+esc(p.id)+'">Take this on →</a>';
       return '<article class="pc"><div class="pt"><span class="chip '+cls+'">'+esc(p.status)+'</span><span class="chip area">'+esc(p.area)+'</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.detail)+'</p>'+act+'</article>';
     }).join('');
     empty.hidden=items.length>0;
   }
+  var sel=document.getElementById('take-on-problem');
+  function fillClaim(){
+    var open=data.filter(function(p){return p.status==='Open';});
+    sel.innerHTML='<option value="">Choose a problem</option>'+open.map(function(p){return '<option value="#'+esc(p.id)+' '+esc(p.title)+'">#'+esc(p.id)+' '+esc(p.title)+'</option>';}).join('');
+    var want=new URLSearchParams(location.search).get('take');
+    if(want){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.indexOf('#'+want+' ')===0){sel.selectedIndex=i;}}
+      var t=document.getElementById('take-on'); if(t) t.scrollIntoView();}
+  }
+  list.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-take]'); if(!a) return; e.preventDefault();
+    history.replaceState(null,'','?take='+encodeURIComponent(a.getAttribute('data-take'))+'#take-on'); fillClaim();
+  });
   document.querySelectorAll('.pf').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('.pf').forEach(function(x){x.setAttribute('aria-pressed','false');});
@@ -145,7 +178,7 @@ input,select,textarea{font:inherit}
     });
   });
   fetch('/problems.json',{cache:'no-cache'}).then(function(r){return r.json();})
-    .then(function(d){data=Array.isArray(d)?d:[];render('All');})
+    .then(function(d){data=Array.isArray(d)?d:[];render('All');fillClaim();})
     .catch(function(){empty.hidden=false;empty.textContent='Open problems could not load. Please refresh.';});
 })();
 </script>
