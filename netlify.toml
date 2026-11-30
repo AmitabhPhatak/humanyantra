@@ -4,7 +4,7 @@
 # Old page names
 [[redirects]]
   from = "/mentor.html"
-  to = "/advice.html"
+  to = "/community.html"
   status = 301
 [[redirects]]
   from = "/heritage.html"
@@ -13,4 +13,8 @@
 [[redirects]]
   from = "/read.html"
   to = "/blogs.html"
+  status = 301
+[[redirects]]
+  from = "/advice.html"
+  to = "/community.html"
   status = 301

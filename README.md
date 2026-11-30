@@ -1,6 +1,6 @@
 # HumanYantra site
 
-Plain HTML, no build step. Pages: index, problems, build, advice (Ask Advice), ideas (Heritage Lab), blogs, principles, thanks.
+Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse), blogs, pulse (India AI Pulse), principles, thanks.
 Old URLs (mentor, heritage, read) redirect via netlify.toml.
 
 ## Deploy on Netlify
@@ -13,15 +13,18 @@ Old URLs (mentor, heritage, read) redirect via netlify.toml.
 Spam: each form has a hidden honeypot field. Netlify's free tier allows 100 submissions a month.
 
 ## Open boards (Supabase)
-Problems and Ask Advice read and write directly to the Supabase project `humanyantra-site`
+Problems and Community read and write directly to the Supabase project `humanyantra-site`
 (ref lidvwgbqbuwydffgbgsp) through `sb.js`. No approval step: posts appear immediately.
-Tables: `problems`, `problem_claims` (take-ons), `advice_requests`, `advice_responses`.
+Tables: `problems`, `problem_claims` (take-ons), `community_posts`, `community_replies`,
+`community_helpful` (helpful votes), `community_reports`. `advice_requests` and `advice_responses`
+are retired: kept for the record, no longer shown or writable.
 The browser key in sb.js is the public publishable key. Row-level security lets visitors
 read and insert only; they cannot edit or delete. To moderate (spam, private details),
-delete rows in the Supabase dashboard. To mark a problem solved, set `status = 'Live'`
+delete rows in the Supabase dashboard, or set `hidden = true` on a community post or reply.
+Anything reported by 3 people is hidden automatically. Each visitor can post 5 times and reply
+20 times an hour (`community_rate`, a private table). To mark a help post solved, set `solved = true`. To mark a problem solved, set `status = 'Live'`
 plus `tool` and an https `link` on its row in the dashboard.
 Nothing asks for email on these boards because everything is public.
 
 ## Still to fill in
-- "AI, explained plainly" (blogs.html): placeholder box.
-- Named experts and mentors on Ask Advice (later).
+- Named experts and mentors in the Community (later).

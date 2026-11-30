@@ -1,4 +1,4 @@
-// Tiny Supabase REST client for the public boards (problems, advice).
+// Tiny Supabase REST client for the public boards (problems, community).
 // The key below is the public "publishable" key: it is meant to be in the browser.
 // Row-level security only allows reading and posting; nothing can be edited or deleted from here.
 (function () {

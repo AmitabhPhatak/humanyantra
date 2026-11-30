@@ -28,9 +28,11 @@ input,select,textarea{font:inherit}
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
 <a href="problems.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Problems</a>
 <a href="build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
-<a href="advice.html" style="color: #3A3D48; text-decoration: none;">Ask Advice</a>
+<a href="toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+<a href="community.html" style="color: #3A3D48; text-decoration: none;">Community</a>
 <a href="ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
 <a href="blogs.html" style="color: #3A3D48; text-decoration: none;">Blogs</a>
+<a href="pulse.html" style="color: #3A3D48; text-decoration: none;">AI Pulse</a>
 <a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
 </nav>
 </header>
@@ -203,9 +205,15 @@ input,select,textarea{font:inherit}
 <footer style="border-top: 1px solid #E3E1DA;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
 <span>HumanYantra · AI that serves human flourishing</span>
-<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="advice.html">Ask Advice</a></span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="community.html">Community</a></span>
 </div>
 </footer>
 </div>
+<script>
+(function(){var q=new URLSearchParams(location.search),t=q.get('problem'),d=q.get('details');
+if(!t&&!d)return;var a=document.getElementById('post-a-problem-problem'),b=document.getElementById('post-a-problem-tell-us-more');
+if(a&&t)a.value=t.slice(0,140);if(b&&d)b.value=d.slice(0,1500);
+var f=document.getElementById('post-form');if(f)f.scrollIntoView();if(b)b.focus();})();
+</script>
 </body>
 </html>

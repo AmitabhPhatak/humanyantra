@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanYantra · Toolkit</title>
+<meta name="description" content="Free and low-cost tools to prototype and ship AI apps, plus Indian datasets, models and resources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#0B5E55}a:hover{color:#07433D}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+input,select,textarea{font:inherit}
+</style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}:focus-visible{outline:3px solid #B4520F;outline-offset:2px}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="problems.html" style="color: #3A3D48; text-decoration: none;">Problems</a>
+<a href="build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
+<a href="toolkit.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Toolkit</a>
+<a href="community.html" style="color: #3A3D48; text-decoration: none;">Community</a>
+<a href="ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
+<a href="blogs.html" style="color: #3A3D48; text-decoration: none;">Blogs</a>
+<a href="pulse.html" style="color: #3A3D48; text-decoration: none;">AI Pulse</a>
+<a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
+</nav>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 32px;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Toolkit</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 880px;">Free and low-cost tools to build and ship.</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 720px;">You don't need a budget to turn an idea into a working app. Here's what you can use to prototype and deploy, and where to find Indian data and models.</p>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 16px 32px 40px;">
+<div style="background: #0B5E55; color: #FFFFFF; border-radius: 24px; padding: 36px; display: flex; flex-wrap: wrap; gap: 32px;">
+<div style="flex: 999 1 460px; min-width: 0;">
+<h2 style="margin: 0 0 16px; font-size: 28px;">Idea to live app in a weekend</h2>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.5; color: #E6F2EF;">
+<li><strong style="color: #FFFFFF;">Start with a real problem.</strong> Talk to one person who has it.</li>
+<li><strong style="color: #FFFFFF;">Plan and code with an AI assistant.</strong> Describe the problem and build a first version together.</li>
+<li><strong style="color: #FFFFFF;">Put the code on GitHub.</strong></li>
+<li><strong style="color: #FFFFFF;">Deploy it free.</strong> Streamlit for Python apps, or Netlify for websites.</li>
+<li><strong style="color: #FFFFFF;">Add a database only if you need one,</strong> then share the link and listen.</li>
+</ol>
+</div>
+<div style="flex: 1 1 300px; min-width: 0;">
+<h2 style="margin: 0 0 16px; font-size: 22px;">Three rules</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #E6F2EF;">
+<li><strong style="color: #FFFFFF;">Never paste API keys or passwords</strong> into a chat or your code. Use each tool's secrets settings.</li>
+<li><strong style="color: #FFFFFF;">Free apps sleep.</strong> The first visit after a quiet spell can be slow, so warn your users.</li>
+<li><strong style="color: #FFFFFF;">Check the terms</strong> before you charge money. Some free plans don't allow commercial use.</li>
+</ul>
+</div>
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 64px;">
+<h2 style="margin: 0; font-size: 32px;">Tools to prototype and deploy</h2>
+<p style="margin: 8px 0 0; font-size: 15px; color: #575B67;">Free tiers change often. Details checked December 2026, so confirm on each tool's own pricing page.</p>
+<h3 style="margin: 36px 0 14px; font-size: 22px;">Think, design and write code</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<a href="https://claude.ai" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Claude</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">An AI assistant for working through a problem, writing and reviewing code, and drafting text.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> A free plan to start; paid plans give more usage.</p>
+</a>
+<a href="https://github.com" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">GitHub</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">Stores your code, tracks every change, and connects to most hosting tools for one-click deploys.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Free for public and private repositories.</p>
+</a>
+<a href="https://colab.research.google.com" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Google Colab</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">Python notebooks in the browser, good for exploring data and testing models.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Free to use, with limited free GPU time when available.</p>
+</a>
+</div>
+<h3 style="margin: 36px 0 14px; font-size: 22px;">Build and host apps</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<a href="https://streamlit.io/cloud" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Streamlit Community Cloud</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">Turn a Python script into a shareable web app, deployed straight from GitHub.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Free. Apps sleep after about 12 hours without visitors and wake when someone opens them.</p>
+</a>
+<a href="https://www.netlify.com" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Netlify</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">Hosting for websites, with simple form handling built in.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Free plan, and commercial use is allowed.</p>
+</a>
+<a href="https://vercel.com" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Vercel</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">Hosting for websites and web apps, especially Next.js.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Free Hobby plan, for personal, non-commercial projects only.</p>
+</a>
+<a href="https://pages.cloudflare.com" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Cloudflare Pages</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">Fast hosting for websites on a global network.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Free plan with generous bandwidth.</p>
+</a>
+<a href="https://huggingface.co" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Hugging Face</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">The main hub for open AI models and datasets, including many Indian ones. Spaces can host demos.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Free to browse and download models. Static Spaces are free; Spaces that run code need a paid plan.</p>
+</a>
+</div>
+<h3 style="margin: 36px 0 14px; font-size: 22px;">Store data and sign users in</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<a href="https://supabase.com" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Supabase</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">A Postgres database with sign-in, file storage and APIs, all in one.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Two free projects. A free project pauses after a week with no activity, so it suits prototypes.</p>
+</a>
+<a href="https://neon.com" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #15171F; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 22px;">
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Neon</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3D48;">A serverless Postgres database that scales down to zero when idle.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;"><strong style="color: #0B5E55;">Free tier:</strong> Free plan with many small projects.</p>
+</a>
+</div>
+</section>
+<section style="background: #15171F; color: #F6F5F1;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 80px;">
+<h2 style="margin: 0 0 8px; font-size: 32px;">Indian datasets, models and resources</h2>
+<p style="margin: 0 0 28px; font-size: 17px; line-height: 1.55; color: #C9CBD3; max-width: 720px;">Built in India, often free, and made for Indian languages and problems.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+<a href="https://aikosh.indiaai.gov.in" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #F6F5F1; border: 1px solid #3A3D48; border-radius: 18px; padding: 22px;">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #F2A766; letter-spacing: 0.04em; text-transform: uppercase;">Datasets and models</span>
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">AIKosh</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">The government's shared AI platform under the IndiaAI Mission: thousands of India-relevant datasets, plus models, toolkits and competitions.</p>
+</a>
+<a href="https://data.gov.in" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #F6F5F1; border: 1px solid #3A3D48; border-radius: 18px; padding: 22px;">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #F2A766; letter-spacing: 0.04em; text-transform: uppercase;">Open data</span>
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">data.gov.in</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">India's Open Government Data platform, with thousands of public datasets from ministries and states.</p>
+</a>
+<a href="https://ai4bharat.iitm.ac.in" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #F6F5F1; border: 1px solid #3A3D48; border-radius: 18px; padding: 22px;">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #F2A766; letter-spacing: 0.04em; text-transform: uppercase;">Languages</span>
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">AI4Bharat</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">IIT Madras's open-source work for Indian languages. Its IndicTrans2 model translates across all 22 scheduled languages under an MIT licence.</p>
+</a>
+<a href="https://bhashini.gov.in" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #F6F5F1; border: 1px solid #3A3D48; border-radius: 18px; padding: 22px;">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #F2A766; letter-spacing: 0.04em; text-transform: uppercase;">Languages</span>
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">Bhashini</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">The national language-technology mission, offering translation and speech services for Indian languages, including API access.</p>
+</a>
+<a href="https://analyticsindiamag.com/ai-news/bharatgen-launches-patram-15-a-7b-vision-language-model-for-document-processing" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #F6F5F1; border: 1px solid #3A3D48; border-radius: 18px; padding: 22px;">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #F2A766; letter-spacing: 0.04em; text-transform: uppercase;">Open models</span>
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">BharatGen</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">Government-backed Indian foundation models. Patram 1.5, for reading scanned and handwritten documents, is free on Hugging Face.</p>
+</a>
+<a href="https://aikosh.indiaai.gov.in" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #F6F5F1; border: 1px solid #3A3D48; border-radius: 18px; padding: 22px;">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #F2A766; letter-spacing: 0.04em; text-transform: uppercase;">Compute</span>
+<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px;">IndiaAI Compute</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD3;">Subsidised access to GPUs for Indian startups, researchers and students, reachable through AIKosh.</p>
+</a>
+</div>
+</div>
+</section>
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="community.html">Community</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>
