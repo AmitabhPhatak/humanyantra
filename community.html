@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanYantra · Community</title>
+<meta name="description" content="Ask for help, show what you built, discuss ideas and share AI events with the HumanYantra community.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#0B5E55}a:hover{color:#07433D}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+input,select,textarea{font:inherit}
+</style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}:focus-visible{outline:3px solid #B4520F;outline-offset:2px}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="problems.html" style="color: #3A3D48; text-decoration: none;">Problems</a>
+<a href="build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
+<a href="toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+<a href="community.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Community</a>
+<a href="ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
+<a href="blogs.html" style="color: #3A3D48; text-decoration: none;">Blogs</a>
+<a href="pulse.html" style="color: #3A3D48; text-decoration: none;">AI Pulse</a>
+<a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
+</nav>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 40px;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Community</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 880px;">Ask, share and build together.</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 720px;">Stuck? Ask for help. Built something? Show it. Have an idea or an event to share? Post it. Anyone can reply, and the most helpful answers rise to the top.</p>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 56px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+<form id="post-form" aria-label="Start a post" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px;">
+<p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<h2 style="margin: 0; font-size: 26px;">Start a post</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<label style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Type of post<select name="kind" id="post-kind" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box;">
+<option value="help">Ask for help</option><option value="show">Show what I built</option><option value="idea">Ideas and discussion</option><option value="event">Meetups and events</option>
+</select></label>
+<label style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Your name (or team name)<input name="author" required maxlength="80" type="text" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box;"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Title<input name="title" required minlength="3" maxlength="160" type="text" placeholder="One line that sums it up" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Details<textarea name="body" maxlength="3000" rows="5" placeholder="What you're stuck on, what you built, or what you'd like to discuss" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box; resize: vertical;"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600;">Link (optional)<input name="link" type="url" maxlength="500" placeholder="https:// a demo, repo, event page or article" style="padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box;"></label>
+<button type="submit" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; border: 0; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 48px;">Post</button>
+<p id="post-status" role="status" style="margin: 0; font-size: 14px; color: #575B67;">Posts are public and appear straight away, so leave out emails, phone numbers and private details.</p>
+</form>
+<aside style="flex: 1 1 320px; min-width: 0; background: #0B5E55; color: #FFFFFF; border-radius: 24px; padding: 28px;">
+<h2 style="margin: 0 0 16px; font-size: 22px;">Community guidelines</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #E6F2EF;">
+<li>Be kind and specific. Everyone here is learning.</li>
+<li>Share what you know freely, including what didn't work.</li>
+<li>Mark answers that helped you, so others find them.</li>
+<li>No private details, no selling, no spam.</li>
+<li>See something wrong? Tap Report. Posts reported by several people are hidden automatically.</li>
+</ul>
+</aside>
+</section>
+
+<section id="posts" style="background: #FFFFFF; border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 72px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px;">
+<h2 style="margin: 0; font-size: 32px;">Latest posts</h2>
+<div role="group" aria-label="Filter posts" id="filters" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" class="cf" data-kind="all" aria-pressed="true">All</button>
+<button type="button" class="cf" data-kind="help" aria-pressed="false">Ask for help</button>
+<button type="button" class="cf" data-kind="show" aria-pressed="false">Show what I built</button>
+<button type="button" class="cf" data-kind="idea" aria-pressed="false">Ideas</button>
+<button type="button" class="cf" data-kind="event" aria-pressed="false">Events</button>
+</div>
+</div>
+<div id="post-list" style="display: flex; flex-direction: column; gap: 20px;"><p style="margin:0;color:#575B67;">Loading posts…</p></div>
+</div>
+</section>
+<style>
+.cf{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #C9C7BF;background:#FFFFFF;color:#15171F;font-weight:600;font-size:14px;cursor:pointer}
+.cf[aria-pressed="true"]{background:#15171F;color:#FFFFFF;border-color:#15171F}
+.cp{border:1px solid #E3E1DA;border-radius:20px;padding:24px;background:#F6F5F1}
+.cp h3{margin:8px 0 6px;font-size:21px;line-height:1.3}
+.cp .meta{margin:0 0 10px;font-size:14px;color:#575B67}
+.cp .b{margin:0;font-size:16px;line-height:1.55;color:#3A3D48;white-space:pre-wrap;overflow-wrap:anywhere}
+.cp .lnk{display:inline-block;margin-top:10px;font-weight:600;overflow-wrap:anywhere}
+.k{display:inline-block;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;margin-right:6px}
+.k-help{background:#FBEBDD;color:#8A3D08}.k-show{background:#E3F1EE;color:#0B5E55}.k-idea{background:#EFEDFF;color:#4B3FA0}.k-event{background:#E7F1FB;color:#1F3F7A}
+.k-solved{background:#0B5E55;color:#FFFFFF}
+.rl{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.rl li{background:#FFFFFF;border-left:3px solid #0B5E55;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5}
+.rl li b{display:block;font-size:14px;margin-bottom:2px}
+.rl li .t{white-space:pre-wrap;color:#3A3D48;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mini{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #C9C7BF;background:#FFFFFF;color:#3A3D48;font-size:13px;font-weight:600;cursor:pointer}
+.mini[disabled]{opacity:.7;cursor:default}
+.cp details{margin-top:14px}
+.cp summary{cursor:pointer;font-weight:600;color:#0B5E55;min-height:44px;display:flex;align-items:center}
+.rf{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.rf input,.rf textarea{padding: 14px 16px; border: 1px solid #C9C7BF; border-radius: 12px; font-weight: 400; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box;}
+.rf button{align-self:flex-start;background:#0B5E55;color:#FFFFFF;border:0;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
+.rf .err{margin:0;font-size:14px;color:#8A3D08}
+</style>
+<script src="sb.js"></script>
+<script>
+(function(){
+  var esc=sb.esc, list=document.getElementById('post-list'), current='all', posts=[], replies=[], helpful={};
+  var LABEL={help:'Ask for help',show:'Show what I built',idea:'Ideas and discussion',event:'Meetups and events'};
+  function store(k){try{return JSON.parse(localStorage.getItem(k)||'[]');}catch(e){return [];}}
+  function remember(k,id){try{var a=store(k);a.push(id);localStorage.setItem(k,JSON.stringify(a));}catch(e){}}
+  function safe(u){return /^https:\/\//.test(u||'')?u:'';}
+  function msg(e){return /Too many/.test(String(e&&e.message))?'Too many posts from you in the last hour. Please try again later.':'Something went wrong. Please try again.';}
+  function render(){
+    var voted=store('hy-helpful'), reported=store('hy-reported');
+    var by={}; replies.forEach(function(r){(by[r.post_id]=by[r.post_id]||[]).push(r);});
+    var items=posts.filter(function(p){return current==='all'||p.kind===current;});
+    if(!items.length){list.innerHTML='<p style="margin:0;color:#575B67;">No posts here yet. Start one above.</p>';return;}
+    list.innerHTML=items.map(function(p){
+      var rs=(by[p.id]||[]).slice().sort(function(a,b){return (helpful[b.id]||0)-(helpful[a.id]||0)||(a.id-b.id);});
+      var u=safe(p.link);
+      return '<article class="cp" id="post-'+p.id+'"><div><span class="k k-'+esc(p.kind)+'">'+esc(LABEL[p.kind]||p.kind)+'</span>'+(p.solved?'<span class="k k-solved">Solved</span>':'')+'</div>'+
+        '<h3>'+esc(p.title)+'</h3><p class="meta">'+esc(p.author)+' · '+sb.when(p.created_at)+' · '+rs.length+(rs.length===1?' reply':' replies')+'</p>'+
+        (p.body?'<p class="b">'+esc(p.body)+'</p>':'')+(u?'<a class="lnk" href="'+esc(u)+'" rel="nofollow noopener">'+esc(u)+'</a>':'')+
+        (rs.length?'<ul class="rl">'+rs.map(function(r){var n=helpful[r.id]||0, v=voted.indexOf(r.id)>-1, rp=reported.indexOf('r'+r.id)>-1;
+          return '<li><b>'+esc(r.author)+' · '+sb.when(r.created_at)+'</b><span class="t">'+esc(r.body)+'</span>'+
+          '<div class="acts"><button type="button" class="mini" data-helpful="'+r.id+'"'+(v?' disabled':'')+'>'+(v?'Marked helpful':'Helpful')+(n?' · '+n:'')+'</button>'+
+          '<button type="button" class="mini" data-report="reply" data-id="'+r.id+'"'+(rp?' disabled':'')+'>'+(rp?'Reported':'Report')+'</button></div></li>';}).join('')+'</ul>':'')+
+        '<div class="acts"><button type="button" class="mini" data-report="post" data-id="'+p.id+'"'+(reported.indexOf('p'+p.id)>-1?' disabled>Reported':'>Report post')+'</button></div>'+
+        '<details><summary>Reply</summary><form class="rf" data-id="'+p.id+'">'+
+        '<input name="author" required maxlength="80" placeholder="Your name" aria-label="Your name">'+
+        '<textarea name="body" required minlength="2" maxlength="2000" rows="3" placeholder="Your reply" aria-label="Your reply"></textarea>'+
+        '<button type="submit">Post reply</button><p class="err" role="status"></p></form></details></article>';
+    }).join('');
+  }
+  function load(){
+    Promise.all([
+      sb.get('community_posts?select=id,kind,title,body,author,link,solved,created_at&order=created_at.desc&limit=200'),
+      sb.get('community_replies?select=id,post_id,author,body,created_at&order=created_at.asc&limit=2000'),
+      sb.get('community_helpful?select=reply_id&limit=10000')
+    ]).then(function(r){posts=r[0];replies=r[1];helpful={};r[2].forEach(function(h){helpful[h.reply_id]=(helpful[h.reply_id]||0)+1;});render();})
+      .catch(function(){list.innerHTML='<p style="margin:0;color:#8A3D08;">Posts could not load. Please refresh.</p>';});
+  }
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('.cf'); if(!b) return;
+    document.querySelectorAll('.cf').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    current=b.getAttribute('data-kind'); render();
+  });
+  list.addEventListener('click',function(e){
+    var h=e.target.closest('[data-helpful]'), r=e.target.closest('[data-report]');
+    if(h&&!h.disabled){var id=+h.getAttribute('data-helpful'); h.disabled=true;
+      sb.post('community_helpful',{reply_id:id}).then(function(){remember('hy-helpful',id);helpful[id]=(helpful[id]||0)+1;render();}).catch(function(){h.disabled=false;});}
+    if(r&&!r.disabled){var t=r.getAttribute('data-report'), tid=+r.getAttribute('data-id'); r.disabled=true; r.textContent='Reporting…';
+      sb.post('community_reports',{target_type:t,target_id:tid}).then(function(){remember('hy-reported',(t==='post'?'p':'r')+tid);r.textContent='Reported, thanks';}).catch(function(){r.disabled=false;r.textContent='Try again';});}
+  });
+  list.addEventListener('submit',function(e){
+    var f=e.target.closest('form.rf'); if(!f) return; e.preventDefault();
+    var b=f.querySelector('button'), er=f.querySelector('.err'); b.disabled=true; b.textContent='Posting…'; er.textContent='';
+    sb.post('community_replies',{post_id:+f.dataset.id,author:f.author.value.trim(),body:f.body.value.trim()})
+      .then(load).catch(function(x){b.disabled=false;b.textContent='Post reply';er.textContent=msg(x);});
+  });
+  var form=document.getElementById('post-form'), st=document.getElementById('post-status');
+  var q=new URLSearchParams(location.search).get('kind'); if(q&&LABEL[q]) document.getElementById('post-kind').value=q;
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); if(form.website.value) return;
+    var b=form.querySelector('button[type=submit]'); b.disabled=true;
+    var link=form.link.value.trim();
+    if(link&&!/^https:\/\//.test(link)){st.textContent='Links must start with https://';b.disabled=false;return;}
+    sb.post('community_posts',{kind:form.kind.value,title:form.title.value.trim(),body:form.body.value.trim(),author:form.author.value.trim(),link:link||null})
+      .then(function(){form.reset();st.textContent='Posted. You can see it below.';current='all';document.querySelectorAll('.cf').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-kind')==='all'?'true':'false');});load();document.getElementById('posts').scrollIntoView();})
+      .catch(function(x){st.textContent=msg(x);})
+      .finally(function(){b.disabled=false;});
+  });
+  load();
+})();
+</script>
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="community.html">Community</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>
