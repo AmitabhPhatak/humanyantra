@@ -1,0 +1,150 @@
+[
+  {
+    "id": "dogs-and-ai-to-screen-for-cancer",
+    "date": "2026-11-29",
+    "topic": "Health",
+    "title": "Dogs and AI to screen for cancer",
+    "summary": "Bengaluru startup Dognosis pairs trained dogs' sense of smell with AI to screen breath samples for signs of cancer. It aims for a non-invasive test people could take at home, and says the method has been validated in clinical trials.",
+    "why": "Cheap, early screening could matter enormously where specialists are scarce. It's an early-stage company claim, though, so wait for independent results before treating it as proven.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-startups/this-bengaluru-start-up-is-detecting-cancer-early-because-of-dogs"
+  },
+  {
+    "id": "tribal-languages-get-an-ai-voice",
+    "date": "2026-11-28",
+    "topic": "Languages",
+    "title": "Tribal languages get an AI voice",
+    "summary": "IIT Delhi and the Ministry of Tribal Affairs have built Adi Vaani, an AI platform that translates speech to speech in 10 tribal languages. It also offers language tools to help communities communicate and market their products.",
+    "why": "Languages with little written or digital data are usually the last to get AI. Building from community-written data is how they stop being left out.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-features/adivaani-builds-ai-for-tribal-languages-from-community-written-data",
+    "build": "Collect and label audio in your own language or dialect, with your community's consent. Small, careful datasets are what tools like this need."
+  },
+  {
+    "id": "openai-says-india-will-be-voice-first",
+    "date": "2026-11-28",
+    "topic": "Adoption",
+    "title": "OpenAI says India will be voice-first",
+    "summary": "OpenAI India's managing director said at an IIT Bombay event that Indian AI adoption will be voice-first, multilingual and mostly on Android phones. He added that the cost of running AI has fallen to about a hundredth of what it was 18 months ago.",
+    "why": "Tools built for English typing on laptops miss most of India. Lower costs make free, voice-based tools far more realistic.",
+    "source": "Elets CIO",
+    "url": "https://cio.eletsonline.com/artificial-intelligence/openai-india-voice-first-ai/77221/",
+    "build": "Design your next tool voice-first in a regional language, and test it on a cheap Android phone."
+  },
+  {
+    "id": "data-centres-come-to-the-north-east",
+    "date": "2026-11-27",
+    "topic": "Infrastructure",
+    "title": "Data centres come to the North-East",
+    "summary": "Airtel plans to invest ₹1,200 crore in three data centres across Assam.",
+    "why": "Computing capacity is starting to spread beyond the big metros, which could mean faster, cheaper services for the region.",
+    "source": "Analytics India Magazine",
+    "url": "https://dailyartifact.ai/story/airtel-to-invest-1-200-cr-in-three-data-centres-across-assam-1qs6s"
+  },
+  {
+    "id": "patram",
+    "date": "2026-11-26",
+    "topic": "Open models",
+    "title": "An open model that reads messy documents",
+    "summary": "BharatGen has released Patram 1.5, a 7-billion-parameter model that reads scanned, handwritten and multilingual documents as images. It pulls out the information you ask for and flags fields it can't read. It's free to download on Hugging Face.",
+    "why": "Handwritten forms, prescriptions and records are everywhere in India. A free, Indian-built model that reads them lowers the cost of building useful tools.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-news/bharatgen-launches-patram-15-a-7b-vision-language-model-for-document-processing",
+    "build": "A helper that reads a handwritten prescription or form and explains it in plain language, in the reader's own language.",
+    "idea": "ideas.html#idea-prescription"
+  },
+  {
+    "id": "pine-labs",
+    "date": "2026-11-26",
+    "topic": "Small business",
+    "title": "AI agents for shopkeepers",
+    "summary": "Pine Labs has added two AI agents to its merchant app. One answers questions about a shop's own sales in plain conversation. The other creates and runs Google ad campaigns once the owner approves them.",
+    "why": "Data analysis and marketing used to need a specialist. Now they're arriving inside apps small merchants already use, with the owner still in control.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-news/pine-labs-adds-ai-agents-to-merchant-app-for-sales-insights-ad-campaigns",
+    "build": "A simple version for small shops not on these platforms: a WhatsApp bot that sums up the week's sales from a photo of the ledger.",
+    "idea": "ideas.html#idea-ledger"
+  },
+  {
+    "id": "india-at-the-un-humans-must-stay-account",
+    "date": "2026-11-25",
+    "topic": "Policy",
+    "title": "India at the UN: humans must stay accountable",
+    "summary": "At the United Nations, India warned against the misuse of AI in conflicts and stressed that humans must stay accountable for AI's decisions.",
+    "why": "Keeping people responsible for what AI does is a principle that applies just as much to the tools we build for everyday life.",
+    "source": "Analytics India Magazine",
+    "url": "https://dailyartifact.ai/story/at-un-india-warns-of-ai-misuse-in-conflicts-stresses-human-accountability-1pih0"
+  },
+  {
+    "id": "sovereign-models",
+    "date": "2026-11-03",
+    "when": "Feb–Nov 2026",
+    "topic": "Sovereign models",
+    "title": "India starts training its own models from scratch",
+    "summary": "Sarvam released 30-billion and 105-billion parameter models trained from scratch on government-backed IndiaAI compute. Later in the year, Soket Labs and ZenteiQ added their own foundation models under the same mission, joining earlier releases from BharatGen and Gnani.",
+    "why": "Models built for Indian languages and needs give builders an alternative to foreign models, especially for public services and sensitive data.",
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/?p=3093889",
+    "key": true
+  },
+  {
+    "id": "indic-funding",
+    "date": "2026-10-28",
+    "when": "Oct 2026",
+    "topic": "Startups",
+    "title": "Indian-language AI funding went mostly to one company",
+    "summary": "Startups building AI for Indian languages raised $399 million in 2026, and Sarvam took about 87% of it. Everyone else shared roughly $54 million.",
+    "why": "One strong national champion is good, but a healthy ecosystem needs many small teams solving local problems. That's the gap open communities can help fill.",
+    "source": "Business Standard (Tracxn data)",
+    "url": "https://www.business-standard.com/s/2gA9FtR",
+    "key": true
+  },
+  {
+    "id": "compute-pledges",
+    "date": "2026-10-07",
+    "when": "2026",
+    "topic": "Infrastructure",
+    "title": "Big pledges for compute",
+    "summary": "At the summit, Reliance said it was ready to invest $110 billion over seven years in AI infrastructure, and TCS was expected to build AI data centre capacity with OpenAI. India's operational data centre capacity was on track to reach about 2 GW by year-end.",
+    "why": "More compute at home means cheaper, faster AI services. The catch: the government's own Economic Survey warns that power and water are real limits.",
+    "source": "ISAS and IBEF (CBRE data)",
+    "url": "https://www.ibef.org/news/india-likely-to-add-more-than-200-mw-of-new-data-centre-capacity-in-h2-2026-pushing-total-capacity-to-2-gw-cbre",
+    "key": true
+  },
+  {
+    "id": "summit-2026",
+    "date": "2026-02-20",
+    "when": "Feb 2026",
+    "topic": "Global stage",
+    "title": "India hosts the world's AI summit",
+    "summary": "In February, New Delhi hosted the India AI Impact Summit, the first in the global series held in the Global South. Delegations came from more than 80 countries, and the summit ended with the non-binding New Delhi Declaration on safe, trustworthy AI and fair access to its benefits.",
+    "why": "India moved from attending these conversations to setting part of the agenda, with a clear 'AI for all' message focused on development.",
+    "source": "ISAS, National University of Singapore",
+    "url": "https://www.isas.nus.edu.sg/papers/india-ai-impact-summit-2026-a-technological-turning-point",
+    "key": true
+  },
+  {
+    "id": "aikosh",
+    "date": "2026-02-10",
+    "when": "Feb 2026",
+    "topic": "Open data",
+    "title": "A national shelf of datasets and models",
+    "summary": "AIKosh, the government's shared AI platform, grew to more than 7,500 datasets and 270 models by early 2026, covering many sectors and Indian languages.",
+    "why": "Good data is often the hardest part of building something useful. Much of it is now free to explore.",
+    "source": "PIB",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026210784401.pdf",
+    "key": true
+  },
+  {
+    "id": "indiaai-spending",
+    "date": "2026-02-01",
+    "when": "Feb 2026",
+    "topic": "Public money",
+    "title": "The IndiaAI Mission spent less than planned",
+    "summary": "Of ₹2,000 crore set aside for the IndiaAI Mission in 2025–26, revised estimates showed about ₹800 crore spent. The 2026–27 Budget allocated ₹1,000 crore.",
+    "why": "Announcements are easy; spending well is hard. Watch whether compute, datasets and startup support actually reach builders in 2027.",
+    "source": "Inc42",
+    "url": "https://inc42.com/?p=547269",
+    "key": true
+  }
+]
