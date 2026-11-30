@@ -40,15 +40,6 @@ input,select,textarea{font:inherit}
 <h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 860px;">Indian AI news, for people who build.</h1>
 <p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 700px;">What's happening in Indian AI, why it matters to ordinary people, and what you could build from it. New stories are added every Friday, newest first.</p>
 </section>
-<section id="subscribe" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 40px;">
-<div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;">
-<div style="flex: 999 1 420px; min-width: 0;">
-<h2 style="margin: 0 0 6px; font-size: 24px;">Get India AI Pulse in your inbox</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">One short email a week: the news, why it matters, and what you could build. Free, and you can unsubscribe any time.</p>
-</div>
-<a href="https://amitabh855045.substack.com/s/india-ai-pulse" style="background: #0B5E55; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px;">Subscribe free</a>
-</div>
-</section>
 <section id="key" style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 40px;">
 <div style="background: #15171F; color: #F6F5F1; border-radius: 24px; padding: 32px 36px;">
 <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #F2A766;">Key stories of 2026</p>
@@ -65,6 +56,11 @@ input,select,textarea{font:inherit}
 </div>
 </div>
 </section>
+<section id="events" style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 64px;">
+<h2 style="margin: 0 0 6px; font-size: 30px;">Upcoming AI events in India</h2>
+<p id="events-note" style="margin: 0 0 18px; font-size: 16px; color: #575B67;">Dates come from event listings, so check with the organiser before you go.</p>
+<ul id="events-list" style="list-style: none; margin: 0; padding: 0;"></ul>
+</section>
 <section id="news" style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 48px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px;">
 <h2 style="margin: 0; font-size: 30px;">All news</h2>
@@ -73,38 +69,6 @@ input,select,textarea{font:inherit}
 <p style="margin: 0 0 8px; font-size: 14px; color: #575B67;">Summaries are written by HumanYantra with AI assistance and reviewed before publishing. They are short and in our own words, so read the original source for the full story.</p>
 <div id="news-list"><p style="color:#575B67;">Loading news…</p></div>
 </section>
-<section id="from-humanyantra" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 56px;">
-<h2 style="margin: 0 0 6px; font-size: 30px;">From HumanYantra this year</h2>
-<p style="margin: 0 0 24px; font-size: 16px; color: #575B67;">Free tools, built for real problems.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px;">
-<div style="border-top: 3px solid #0B5E55; padding-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-<h3 style="margin: 0; font-size: 20px;">A new humanyantra.in</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D48;">Post a real problem, take one on, ask the Community for help, find free tools in the Toolkit, and get this Pulse every week.</p>
-<a href="index.html" style="font-weight: 600; font-size: 15px;">Explore the site →</a>
-</div>
-<div style="border-top: 3px solid #0B5E55; padding-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-<h3 style="margin: 0; font-size: 20px;">Medapp: AI Health Advisor</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D48;">Keeps a family's lab reports in one place, highlights the markers to watch and how they're trending, explains results in plain language, and tracks vitals and medicines.</p>
-<a href="https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/" style="font-weight: 600; font-size: 15px;">Try Medapp →</a>
-</div>
-<div style="border-top: 3px solid #0B5E55; padding-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-<h3 style="margin: 0; font-size: 20px;">HR-Shilapp</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D48;">Drafts clear, country-aware offer letters for small firms without an HR team, for India, the US, the UK and the UAE, ready to download as Word or PDF.</p>
-<a href="build.html" style="font-weight: 600; font-size: 15px;">See it on Build →</a>
-</div>
-<div style="border-top: 3px solid #0B5E55; padding-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-<h3 style="margin: 0; font-size: 20px;">Saarthi, by Madhura and team</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D48;">A student-built AI assistant that helps communities prepare for disasters. Proof that young builders can ship real tools.</p>
-<a href="https://saarthi-agentx-aqzszarfnhvqxtdwknkrcb.streamlit.app/" style="font-weight: 600; font-size: 15px;">Open Saarthi →</a>
-</div>
-</div>
-<p style="margin: 24px 0 0; font-size: 16px;">Tried one of these? Tell us what's missing in the <a href="community.html">Community</a>.</p>
-</section>
-<section id="events" style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 64px;">
-<h2 style="margin: 0 0 6px; font-size: 30px;">Upcoming AI events in India</h2>
-<p id="events-note" style="margin: 0 0 18px; font-size: 16px; color: #575B67;">Dates come from event listings, so check with the organiser before you go.</p>
-<ul id="events-list" style="list-style: none; margin: 0; padding: 0;"></ul>
-</section>
 <section style="background: #FFFFFF; border-top: 1px solid #E3E1DA;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: space-between;">
 <div style="flex: 1 1 320px; min-width: 0;">
@@ -112,6 +76,15 @@ input,select,textarea{font:inherit}
 <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.55; color: #3A3D48;">Turned a news item into a problem worth solving? Post it, and someone might build it.</p>
 <a href="problems.html" style="display: inline-block; background: #0B5E55; color: #FFFFFF; text-decoration: none; padding: 14px 22px; border-radius: 999px; font-weight: 600;">Post a problem</a>
 </div>
+</div>
+</section>
+<section id="subscribe" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 64px;">
+<div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;">
+<div style="flex: 999 1 420px; min-width: 0;">
+<h2 style="margin: 0 0 6px; font-size: 24px;">Get India AI Pulse in your inbox</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3D48;">One short email a week: the news, why it matters, and what you could build. Free, and you can unsubscribe any time.</p>
+</div>
+<a href="https://amitabh855045.substack.com/s/india-ai-pulse" style="background: #0B5E55; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px;">Subscribe free</a>
 </div>
 </section>
 <style>
