@@ -208,5 +208,11 @@ input,select,textarea{font:inherit}
 </div>
 </footer>
 </div>
+<script>
+(function(){var q=new URLSearchParams(location.search),t=q.get('problem'),d=q.get('details');
+if(!t&&!d)return;var a=document.getElementById('post-a-problem-problem'),b=document.getElementById('post-a-problem-tell-us-more');
+if(a&&t)a.value=t.slice(0,140);if(b&&d)b.value=d.slice(0,1500);
+var f=document.getElementById('post-form');if(f)f.scrollIntoView();if(b)b.focus();})();
+</script>
 </body>
 </html>
