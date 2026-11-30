@@ -1,0 +1,33 @@
+{
+  "updated": "2026-12-01",
+  "events": [
+    {
+      "dates": "3–5 Dec",
+      "name": "IDEA 2026: Intelligent Data Engineering & AI",
+      "where": "Navi Mumbai · Jio Institute",
+      "what": "Research conference on data engineering and AI.",
+      "url": "https://allai.events/ai-governance-events/india"
+    },
+    {
+      "dates": "8–9 Dec",
+      "name": "BGLS AI Conference",
+      "where": "Bengaluru",
+      "what": "Where AI meets law, governance and industry.",
+      "url": "https://allai.events/ai-governance-events/india"
+    },
+    {
+      "dates": "9–10 Dec",
+      "name": "GAINS AI Engineering Conference India",
+      "where": "Bengaluru",
+      "what": "Two days on building and shipping AI systems, for engineers.",
+      "url": "https://10times.com/e1gh-dsz1-3x3g-3-gains-ai-engineering-conference-india"
+    },
+    {
+      "dates": "18–20 Dec",
+      "name": "Odisha AI Conference (OAIC 2026)",
+      "where": "Bhubaneswar · SOA University",
+      "what": "Theme: sovereignty in AI. A student AI/ML workshop runs on 18 Dec, before the main conference.",
+      "url": "https://www.oaic.in/"
+    }
+  ]
+}

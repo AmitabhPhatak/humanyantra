@@ -28,3 +28,10 @@ Nothing asks for email on these boards because everything is public.
 
 ## Still to fill in
 - Named experts and mentors in the Community (later).
+
+## India AI Pulse
+pulse.html is a running news feed, newest first, rendered from `pulse-news.json`. Each story has
+id, date (YYYY-MM-DD), topic, title, summary, why, source, url, and optionally when (display date),
+build (build idea), idea (link to its Ideas card) and key (true = shown in Key stories).
+Upcoming events live in `pulse-events.json` and are replaced each week.
+Weekly email versions for Substack live in pulse/email-YYYY-MM-DD.html.
