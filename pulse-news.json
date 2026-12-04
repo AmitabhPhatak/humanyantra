@@ -1,5 +1,70 @@
 [
   {
+    "id": "gnani-evon-3-5",
+    "date": "2026-12-03",
+    "topic": "Languages",
+    "title": "A phone-call model for 30 Indian languages",
+    "summary": "Bengaluru's Gnani AI has launched Evon v3.5, a 31.6-billion-parameter model built for live customer calls and automated workflows in 30 Indian languages, hosted in India. The company says its own tests show fast replies, better safety scores and more consistent answers in the caller's language than a similar-sized Indian model. Its earlier version, v3.3, remains free to download.",
+    "why": "Most Indians who deal with a bank, insurer or helpline do it by phone, often not in English. Better voice AI in their own language could mean fewer frustrating calls, but these are the company's own benchmarks, so real-world results will tell.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-news/gnani-ai-launches-evon-35-language-model-supporting-30-indian-languages"
+  },
+  {
+    "id": "anthropic-india-lab",
+    "date": "2026-12-03",
+    "topic": "Global stage",
+    "title": "Anthropic plans an applied AI lab in India",
+    "summary": "Anthropic, the company behind Claude, says it will set up a small applied AI lab in India where local engineers work with government agencies, national institutions and non-profits on problems those partners choose. Its India head mentioned citizen services, cyber defence, and help for health workers, farmers and teachers in their own languages. Location, size and investment were not disclosed.",
+    "why": "Global AI companies usually come to India to sell. A lab aimed at public problems could be useful if it works openly with Indian partners, so watch what it actually ships.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-news/anthropic-to-bring-indias-engineers-government-and-non-profits-together-to-solve-local-problems"
+  },
+  {
+    "id": "health-a-thon-2026",
+    "date": "2026-12-02",
+    "topic": "Health",
+    "title": "Students build 30 AI tools for everyday healthcare",
+    "summary": "IIT Bombay's Health-a-thon 2026 ended with 30 finalist teams showing AI prototypes in cancer care, diabetes care, and mother and child health. The teams worked on non-clinical jobs such as patient follow-ups, paperwork, referrals and care coordination, and shared a prize pool of over ₹57 lakh. Organisers included the National Cancer Grid, diabetes and gynaecology associations, and IIT Bombay's Koita Centre for Digital Health.",
+    "why": "Much of healthcare breaks down in the boring parts: missed follow-ups, lost referrals, piles of forms. That's where student and small-team builders can help without making medical decisions.",
+    "source": "The Indian Practitioner",
+    "url": "https://theindianpractitioner.com/health-a-thon-2026-iit-bombay-showcases-30-ai-solutions-to-transform-everyday-healthcare-delivery/",
+    "build": "A WhatsApp reminder that checks in with patients after a clinic visit in their own language, and alerts the clinic when someone misses a follow-up.",
+    "idea": "ideas.html#idea-followup"
+  },
+  {
+    "id": "catch-2",
+    "date": "2026-12-01",
+    "topic": "Health",
+    "title": "Grants for AI in cancer care, round two",
+    "summary": "The IndiaAI Mission and the National Cancer Grid have opened CATCH 2.0, inviting AI solutions across cancer care. Up to 10 teams can get pilot grants of up to ₹50 lakh each, and up to seven of them may then get up to ₹1 crore to scale. It favours tools already close to clinical testing, with ICMR overseeing evaluation.",
+    "why": "Cancer care in India is stretched thin, and testing AI inside a real hospital network is how claims get checked. Any benefit to patients still has to be shown in those trials.",
+    "source": "ETV Bharat (IANS)",
+    "url": "https://www.etvbharat.com/en/technology/indiaai-mission-launches-second-edition-of-the-cancer-ai-and-technology-challenge-to-spur-ai-driven-cancer-care-solutions-enn26120205869"
+  },
+  {
+    "id": "soket-eka-1",
+    "date": "2026-12-01",
+    "topic": "Open models",
+    "title": "Government backing for an open Indian model",
+    "summary": "TechCrunch reports that Bengaluru startup Soket AI has a $27 million seed package, about $21 million of it from the IndiaAI Mission, mostly as computing time. Its first model, Eka-1, has 26.3 billion parameters and is free to download under an open licence, and is small enough to run on a high-end laptop. Some outlets describe the funding differently, so treat the exact split as reported, not settled.",
+    "why": "When private investors hesitated, public money kept a home-grown model going, and the result is free for anyone to use. Open weights let colleges and small teams build on it without paying per query.",
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+    "build": "A private assistant for a small office, such as a CA or lawyer, that runs an open model on a laptop so client files never leave the room."
+  },
+  {
+    "id": "delhi-hc-face-data",
+    "date": "2026-11-28",
+    "topic": "Privacy",
+    "title": "Court limits how a lender uses face scans",
+    "summary": "In an interim order, the Delhi High Court barred Bajaj Finance and two group companies from using data from facial recognition cameras in their branches and dealer stores for anything except KYC checks, or sharing it, even within the group. The petitioner had challenged the profiling of people by matching their faces with Aadhaar-linked data. Wider questions about consent rules for all lenders have gone to a bench that hears public interest cases.",
+    "why": "Cameras that recognise faces are spreading into shops and offices, often without people knowing. The court treated misuse of face data as harm that money can't undo, which matters for anyone walking into a store.",
+    "source": "Bar & Bench",
+    "url": "https://www.barandbench.com/news/delhi-high-court-bars-bajaj-finance-from-using-ai-facial-recognition-cameras-to-profile-visitors-without-consent",
+    "build": "A plain-language explainer: photograph a consent form or privacy notice and see, in your own language, what it lets the company do with your face and data.",
+    "idea": "ideas.html#idea-consent"
+  },
+  {
     "id": "dogs-and-ai-to-screen-for-cancer",
     "date": "2026-11-29",
     "topic": "Health",
