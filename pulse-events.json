@@ -1,26 +1,33 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "events": [
-    {
-      "dates": "3–5 Dec",
-      "name": "IDEA 2026: Intelligent Data Engineering & AI",
-      "where": "Navi Mumbai · Jio Institute",
-      "what": "Research conference on data engineering and AI.",
-      "url": "https://allai.events/ai-governance-events/india"
-    },
     {
       "dates": "8–9 Dec",
       "name": "BGLS AI Conference",
       "where": "Bengaluru",
       "what": "Where AI meets law, governance and industry.",
-      "url": "https://allai.events/ai-governance-events/india"
+      "url": "https://allai.events/event/bgls-ai-conference-2026-bengaluru"
     },
     {
       "dates": "9–10 Dec",
       "name": "GAINS AI Engineering Conference India",
       "where": "Bengaluru",
       "what": "Two days on building and shipping AI systems, for engineers.",
-      "url": "https://10times.com/e1gh-dsz1-3x3g-3-gains-ai-engineering-conference-india"
+      "url": "https://dev.events/conferences/great-international-ai-native-summit-gains-l-kceytw"
+    },
+    {
+      "dates": "11–12 Dec",
+      "name": "NIELIT Conclave on Bio-AI",
+      "where": "Guwahati",
+      "what": "Two days on where biology and AI meet, from NIELIT, the electronics ministry's training institute.",
+      "url": "https://allai.events/event/1st-international-conclave-of-nielit-on-bio-ai"
+    },
+    {
+      "dates": "12 Dec",
+      "name": "TechAI India Summit",
+      "where": "Ahmedabad",
+      "what": "One-day summit on AI, technology and investment, for founders and business leaders.",
+      "url": "https://allai.events/event/techai-india-summit--ahmedabad-2026"
     },
     {
       "dates": "18–20 Dec",
@@ -28,6 +35,34 @@
       "where": "Bhubaneswar · SOA University",
       "what": "Theme: sovereignty in AI. A student AI/ML workshop runs on 18 Dec, before the main conference.",
       "url": "https://www.oaic.in/"
+    },
+    {
+      "dates": "19 Dec",
+      "name": "AI Vibeathon 1.0",
+      "where": "Delhi NCR",
+      "what": "Free one-day AI hackathon for students, teams of up to four. Apply by 17 Dec.",
+      "url": "https://techsnap.in/hackathons/ai-vibeathon-1-0-7f86c229"
+    },
+    {
+      "dates": "19 Dec",
+      "name": "Goa AI Governance Hackathon",
+      "where": "Goa",
+      "what": "Free hackathon on using AI for governance.",
+      "url": "https://techsnap.in/hackathons/goa-ai-governance-hackathon-52c948f0"
+    },
+    {
+      "dates": "Until 31 Dec",
+      "name": "Lexatron India 2027 (registration)",
+      "where": "Online, then New Delhi",
+      "what": "Free AI hackathon for law students, no coding needed. Teams of 2–3; registration closes 31 Dec.",
+      "url": "https://www.republicworld.com/initiatives/lexatron-india-2027-a-one-of-a-kind-ai-hackathon-for-india-s-law-students-2026-11-30-142246"
+    },
+    {
+      "dates": "2 Jan",
+      "name": "Hack For Tomorrow 2026",
+      "where": "Kochi · Government Model Engineering College",
+      "what": "Free student hackathon.",
+      "url": "https://techsnap.in/hackathons/hack-for-tomorrow-2026-f4f7f0df"
     }
   ]
 }
