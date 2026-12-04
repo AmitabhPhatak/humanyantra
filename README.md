@@ -1,6 +1,6 @@
 # HumanYantra site
 
-Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse, Consciousness map), consciousness (full write-up linked from Ideas), blogs, pulse (India AI Pulse), principles, thanks.
+Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse), consciousness (standalone write-up, no longer linked from Ideas), blogs, pulse (India AI Pulse), principles, thanks.
 Old URLs (mentor, heritage, read) redirect via netlify.toml.
 
 ## Deploy on Netlify
