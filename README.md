@@ -36,14 +36,3 @@ build (build idea), idea (link to its Ideas card) and key (true = shown in Key s
 Upcoming events live in `pulse-events.json` and are replaced each week.
 Weekly email versions for Substack live in pulse/email-YYYY-MM-DD.html.
 
-## Network Agent (network.html)
-Not linked from the nav yet. Anyone can create an account (Supabase Auth, email + password, confirmed by email),
-add up to 10 people and get a weekly brief. Tables in `humanyantra-site`:
-`network_people` (each user's people, max 10 by trigger), `network_members` (sign-off name, weekly email on/off),
-`network_briefs` (weekly briefs, shown on the page). Row-level security: users see and change only their own rows;
-visitors who are not signed in see nothing. Private preview: only amitabhphatak@gmail.com can create an account (database trigger `only_owner_signup`);
-the create-account form shows only at network.html#setup. The weekly brief is written by a scheduled Claude task,
-saved to `network_briefs`, and emailed from Amitabh's Gmail to his own address. Nobody on the list is ever contacted.
-The page has `noindex` and no nav link.
-Supabase dashboard > Authentication > URL Configuration must have Site URL `https://humanyantra.in`
-and `https://humanyantra.in/network.html` under Redirect URLs, or confirmation links land on the wrong page.
