@@ -41,10 +41,9 @@ Not linked from the nav yet. Anyone can create an account (Supabase Auth, email 
 add up to 10 people and get a weekly brief. Tables in `humanyantra-site`:
 `network_people` (each user's people, max 10 by trigger), `network_members` (sign-off name, weekly email on/off),
 `network_briefs` (weekly briefs, shown on the page). Row-level security: users see and change only their own rows;
-visitors who are not signed in see nothing. The weekly brief is written by a scheduled Claude task, which reads these
-tables and saves each brief to `network_briefs`. A database trigger then emails it to the user's own confirmed
-address from noreply@humanyantra.in through Resend (pg_net), using the Vault secret `resend_api_key`. Without that
-secret, briefs only show on the page (`email_status` says why). Nobody on the lists is ever contacted.
-The page has `noindex` and no nav link while it is being tested.
+visitors who are not signed in see nothing. Private preview: only amitabhphatak@gmail.com can create an account (database trigger `only_owner_signup`);
+the create-account form shows only at network.html#setup. The weekly brief is written by a scheduled Claude task,
+saved to `network_briefs`, and emailed from Amitabh's Gmail to his own address. Nobody on the list is ever contacted.
+The page has `noindex` and no nav link.
 Supabase dashboard > Authentication > URL Configuration must have Site URL `https://humanyantra.in`
 and `https://humanyantra.in/network.html` under Redirect URLs, or confirmation links land on the wrong page.
