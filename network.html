@@ -66,7 +66,7 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}:focus-visible{outline:3px s
 </header>
 
 <section class="wrap" style="padding-top: 56px; padding-bottom: 32px;">
-<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Network Agent · free</p>
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Network Agent · private preview</p>
 <h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 900px;">Keep the people who matter warm.</h1>
 <p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 760px;">Most of us only reach out when we need something. Add up to 10 people: mentors, old managers, friends from past teams. Every week an AI agent looks for their public news (a new role, a launch, a talk) and emails you a short brief with notes you could send. Notes never ask for anything.</p>
 </section>
@@ -81,10 +81,11 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}:focus-visible{outline:3px s
 
 <section class="wrap" style="padding-bottom: 64px;">
 <div id="auth" class="card" style="max-width: 640px;">
-<div class="tabs" role="tablist">
+<div class="tabs" role="tablist" id="tabs" hidden>
 <button type="button" role="tab" id="tab-in" aria-selected="true">Sign in</button>
 <button type="button" role="tab" id="tab-up" aria-selected="false">Create account</button>
 </div>
+<p style="margin:0 0 16px;color:#575B67;font-size:15px">Private preview: sign-in only. New accounts are not open yet.</p>
 <form id="f-in" class="f" aria-label="Sign in">
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
@@ -95,7 +96,7 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}:focus-visible{outline:3px s
 <form id="f-up" class="f" aria-label="Create account" hidden>
 <label>Email<small>Your weekly brief goes here.</small><input name="email" type="email" required autocomplete="email"></label>
 <label>Password<small>At least 8 characters.</small><input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
-<label class="check"><input name="consent" type="checkbox" required><span>I understand that the names and details I add are stored on HumanYantra, that an AI agent searches public web news about these people once a week, and that my weekly brief is emailed to me from noreply@humanyantra.in. Nothing is ever sent to the people I add. I can delete everything at any time.</span></label>
+<label class="check"><input name="consent" type="checkbox" required><span>I understand that the names and details I add are stored on HumanYantra, that an AI agent searches public web news about these people once a week, and that my weekly brief is emailed to me. Nothing is ever sent to the people I add. I can delete everything at any time.</span></label>
 <button class="btn">Create account</button>
 <p class="msg" id="m-up" role="status"></p>
 </form>
@@ -192,6 +193,7 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}:focus-visible{outline:3px s
     $('tab-in').setAttribute('aria-selected', !up); $('tab-up').setAttribute('aria-selected', up);
     $('f-in').hidden = up; $('f-up').hidden = !up; $('f-reset').hidden = true;
   }
+  if (location.hash === '#setup') { $('tabs').hidden = false; tab(true); }
   $('tab-in').onclick = function(){ tab(false); };
   $('tab-up').onclick = function(){ tab(true); };
 
@@ -210,7 +212,7 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}:focus-visible{outline:3px s
     e.preventDefault(); var f=e.target;
     if (!f.consent.checked) { say('m-up', 'Please tick the box to continue.'); return; }
     db.auth.signUp({ email: f.email.value.trim(), password: f.password.value, options: { emailRedirectTo: PAGE } }).then(function(r){
-      if (r.error) { say('m-up', r.error.message); return; }
+      if (r.error) { say('m-up', /closed/i.test(r.error.message) ? 'Sign-ups are closed for now.' : r.error.message); return; }
       say('m-up', 'Almost done: open the confirmation link we just emailed you, then sign in here.', true);
       try { localStorage.setItem('hy-net-consent', '1'); } catch(_) {}
     });
