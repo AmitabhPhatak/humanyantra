@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanYantra · Network Agent</title>
+<meta name="description" content="Keep the people who matter warm. Add up to 10 people; every week you get a short brief with their public news and notes you could send. Nothing is ever sent to them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#0B5E55}a:hover{color:#07433D}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+input,select,textarea,button{font:inherit}
+html{scroll-behavior:smooth}*{box-sizing:border-box}:focus-visible{outline:3px solid #B4520F;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.card{background:#FFFFFF;border:1px solid #E3E1DA;border-radius:24px;padding:32px}
+.f{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.f label{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
+.f label small{font-weight:400;color:#575B67}
+.f input,.f select,.f textarea{padding:14px 16px;border:1px solid #C9C7BF;border-radius:12px;font-weight:400;font-size:16px;background:#FFFFFF;width:100%}
+.f label.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;line-height:1.5}
+.f label.check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.btn{align-self:flex-start;background:#0B5E55;color:#FFFFFF;border:0;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
+.btn.ghost{background:#FFFFFF;color:#0B5E55;border:1px solid #0B5E55}
+.btn.danger{background:#FFFFFF;color:#8A3D08;border:1px solid #8A3D08}
+.btn[disabled]{opacity:.6;cursor:default}
+.mini{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #C9C7BF;background:#FFFFFF;color:#3A3D48;font-size:13px;font-weight:600;cursor:pointer}
+.msg{margin:0;font-size:15px}.msg.err{color:#8A3D08}.msg.ok{color:#0B5E55}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #C9C7BF;background:#FFFFFF;font-weight:600;cursor:pointer;color:#3A3D48}
+.tabs button[aria-selected=true]{background:#0B5E55;color:#FFFFFF;border-color:#0B5E55}
+.people{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.people li{border:1px solid #E3E1DA;border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
+.people h3{margin:0 0 4px;font-size:18px}
+.people p{margin:0;color:#3A3D48;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#E6F0EE;color:#0B5E55;margin-left:6px;vertical-align:middle}
+.brief{white-space:pre-wrap;font-size:14px;line-height:1.55;background:#F6F5F1;border-radius:16px;padding:18px;margin:0;overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.steps li{background:#FFFFFF;border:1px solid #E3E1DA;border-radius:20px;padding:22px}
+.steps b{display:block;font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:6px}
+.steps span{color:#3A3D48;font-size:15px;line-height:1.5}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="problems.html" style="color: #3A3D48; text-decoration: none;">Problems</a>
+<a href="build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
+<a href="toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+<a href="community.html" style="color: #3A3D48; text-decoration: none;">Community</a>
+<a href="ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
+<a href="blogs.html" style="color: #3A3D48; text-decoration: none;">Blogs</a>
+<a href="pulse.html" style="color: #3A3D48; text-decoration: none;">AI Pulse</a>
+<a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
+</nav>
+</header>
+
+<section class="wrap" style="padding-top: 56px; padding-bottom: 32px;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Network Agent · free</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 900px;">Keep the people who matter warm.</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 760px;">Most of us only reach out when we need something. Add up to 10 people: mentors, old managers, friends from past teams. Every week an AI agent looks for their public news (a new role, a launch, a talk) and emails you a short brief with notes you could send. Notes never ask for anything.</p>
+</section>
+
+<section class="wrap" style="padding-bottom: 40px;">
+<ul class="steps">
+<li><b>1. Add your people</b><span>Name, how you know them, and their company or LinkedIn so the agent finds the right person.</span></li>
+<li><b>2. Weekly brief</b><span>Every Saturday morning (India time) you get an email with who had news and a short note for each.</span></li>
+<li><b>3. You send it</b><span>Copy the note and send it yourself, by email, LinkedIn or WhatsApp. The agent never contacts your people.</span></li>
+</ul>
+</section>
+
+<section class="wrap" style="padding-bottom: 64px;">
+<div id="auth" class="card" style="max-width: 640px;">
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="tab-in" aria-selected="true">Sign in</button>
+<button type="button" role="tab" id="tab-up" aria-selected="false">Create account</button>
+</div>
+<form id="f-in" class="f" aria-label="Sign in">
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+<button class="btn">Sign in</button>
+<button type="button" id="forgot" class="mini" style="align-self:flex-start">Forgot password?</button>
+<p class="msg" id="m-in" role="status"></p>
+</form>
+<form id="f-up" class="f" aria-label="Create account" hidden>
+<label>Email<small>Your weekly brief goes here.</small><input name="email" type="email" required autocomplete="email"></label>
+<label>Password<small>At least 8 characters.</small><input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+<label class="check"><input name="consent" type="checkbox" required><span>I understand that the names and details I add are stored on HumanYantra, that an AI agent searches public web news about these people once a week, and that my brief is emailed to me from Amitabh Phatak's Gmail address. Nothing is ever sent to the people I add. I can delete everything at any time.</span></label>
+<button class="btn">Create account</button>
+<p class="msg" id="m-up" role="status"></p>
+</form>
+<form id="f-reset" class="f" aria-label="Set a new password" hidden>
+<label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+<button class="btn">Save new password</button>
+<p class="msg" id="m-reset" role="status"></p>
+</form>
+</div>
+
+<div id="app" hidden style="display:flex;flex-direction:column;gap:32px;">
+<div class="card f">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+<h2 style="margin:0;font-size:26px">Your settings</h2>
+<span style="font-size:14px;color:#575B67">Signed in as <b id="who"></b> · <button type="button" id="out" class="mini">Sign out</button></span>
+</div>
+<form id="f-set" class="f">
+<div class="row">
+<label>Name to sign notes with<input name="sign_name" maxlength="80" placeholder="e.g. Amitabh"></label>
+<label class="check" style="align-self:flex-end"><input name="weekly_email" type="checkbox" checked><span>Email me the weekly brief</span></label>
+</div>
+<button class="btn ghost">Save settings</button>
+<p class="msg" id="m-set" role="status"></p>
+</form>
+</div>
+
+<div class="card f">
+<h2 style="margin:0;font-size:26px">Your people <span id="count" style="font-size:16px;color:#575B67;font-weight:500"></span></h2>
+<ul class="people" id="people"></ul>
+<details id="add-box">
+<summary style="cursor:pointer;font-weight:600;color:#0B5E55;min-height:44px;display:flex;align-items:center">+ Add a person</summary>
+<form id="f-add" class="f" style="margin-top:12px">
+<input type="hidden" name="id">
+<div class="row">
+<label>Full name<input name="name" required maxlength="120"></label>
+<label>How you know them<input name="relationship" maxlength="300" placeholder="e.g. my first manager, mentor"></label>
+</div>
+<div class="row">
+<label>Company and role<small>Helps the agent find the right person.</small><input name="company" maxlength="200" placeholder="e.g. Infosys, Head of Data"></label>
+<label>LinkedIn link<input name="linkedin_url" type="url" maxlength="300" placeholder="https://www.linkedin.com/in/..."></label>
+</div>
+<div class="row">
+<label>Their email<small>Optional. Only used in the brief so you know where to send.</small><input name="email" type="email" maxlength="200"></label>
+<label>Type
+<select name="tier">
+<option value="close">Close: draft a note when they have news</option>
+<option value="wider">Wider: draft a note for big news only</option>
+<option value="work">Current colleague: heads-up only, no note</option>
+<option value="want-to-know">Want to know: suggest a LinkedIn comment</option>
+</select></label>
+<label>Last spoke<small>Optional, roughly.</small><input name="last_spoke" type="date"></label>
+</div>
+<label>Notes for the agent<small>Something you did together, to make notes personal. Keep it to what you'd be fine with them reading.</small><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="add-btn">Add person</button><button type="button" class="mini" id="cancel-edit" hidden>Cancel edit</button></div>
+<p class="msg" id="m-add" role="status"></p>
+</form>
+</details>
+</div>
+
+<div class="card f">
+<h2 style="margin:0;font-size:26px">Latest brief</h2>
+<div id="brief"><p style="margin:0;color:#575B67">Your first brief arrives on the next Saturday after you add people.</p></div>
+</div>
+
+<div class="card f">
+<h2 style="margin:0;font-size:22px">Delete my data</h2>
+<p style="margin:0;color:#3A3D48;line-height:1.5">Removes your people, settings and briefs. Your sign-in stays so you can come back; ask on the Community page if you want it removed too.</p>
+<button type="button" id="wipe" class="btn danger">Delete everything I added</button>
+<p class="msg" id="m-wipe" role="status"></p>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="community.html">Community</a></span>
+</div>
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var PAGE = location.origin + location.pathname;
+  var db = supabase.createClient('https://lidvwgbqbuwydffgbgsp.supabase.co', 'sb_publishable__IM2nGE75dwczxlGv5Rj-A_LIEi1oBf');
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(t){ var d=document.createElement('div'); d.textContent = t==null?'':String(t); return d.innerHTML; }
+  function say(id, text, ok){ var m=$(id); m.textContent=text||''; m.className='msg '+(ok?'ok':'err'); }
+  var TIER = {close:'Close', wider:'Wider', work:'Colleague', 'want-to-know':'Want to know'};
+  var people = [], user = null;
+
+  function tab(up){
+    $('tab-in').setAttribute('aria-selected', !up); $('tab-up').setAttribute('aria-selected', up);
+    $('f-in').hidden = up; $('f-up').hidden = !up; $('f-reset').hidden = true;
+  }
+  $('tab-in').onclick = function(){ tab(false); };
+  $('tab-up').onclick = function(){ tab(true); };
+
+  $('f-in').onsubmit = function(e){
+    e.preventDefault(); var f=e.target;
+    db.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value }).then(function(r){
+      if (r.error) say('m-in', /confirm/i.test(r.error.message) ? 'Please confirm your email first: check your inbox for the link.' : 'Email or password is wrong.');
+    });
+  };
+  $('forgot').onclick = function(){
+    var em = $('f-in').email.value.trim();
+    if (!em) { say('m-in', 'Type your email above first.'); return; }
+    db.auth.resetPasswordForEmail(em, { redirectTo: PAGE }).then(function(){ say('m-in', 'If that email has an account, a reset link is on its way.', true); });
+  };
+  $('f-up').onsubmit = function(e){
+    e.preventDefault(); var f=e.target;
+    if (!f.consent.checked) { say('m-up', 'Please tick the box to continue.'); return; }
+    db.auth.signUp({ email: f.email.value.trim(), password: f.password.value, options: { emailRedirectTo: PAGE } }).then(function(r){
+      if (r.error) { say('m-up', r.error.message); return; }
+      say('m-up', 'Almost done: open the confirmation link we just emailed you, then sign in here.', true);
+      try { localStorage.setItem('hy-net-consent', '1'); } catch(_) {}
+    });
+  };
+  $('f-reset').onsubmit = function(e){
+    e.preventDefault();
+    db.auth.updateUser({ password: e.target.password.value }).then(function(r){
+      if (r.error) say('m-reset', r.error.message); else { say('m-reset', 'Password saved.', true); setTimeout(function(){ show(r.data.user); }, 600); }
+    });
+  };
+  $('out').onclick = function(){ db.auth.signOut(); };
+
+  function show(u){
+    user = u;
+    $('auth').hidden = !!u; $('app').hidden = !u;
+    if (!u) return;
+    $('who').textContent = u.email;
+    loadAll();
+  }
+
+  function loadAll(){
+    db.from('network_members').select('*').maybeSingle().then(function(r){
+      var m = r.data;
+      if (!m) { db.from('network_members').insert({}).then(function(){}); m = { sign_name:'', weekly_email:true }; }
+      $('f-set').sign_name.value = m.sign_name || '';
+      $('f-set').weekly_email.checked = m.weekly_email !== false;
+    });
+    loadPeople();
+    db.from('network_briefs').select('brief,created_at').order('created_at', {ascending:false}).limit(1).then(function(r){
+      if (r.data && r.data.length) {
+        var b = r.data[0];
+        $('brief').innerHTML = '<p style="margin:0 0 10px;color:#575B67;font-size:14px">'+esc(new Date(b.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))+'</p><pre class="brief">'+esc(b.brief)+'</pre>';
+      }
+    });
+  }
+
+  function loadPeople(){
+    db.from('network_people').select('*').order('created_at').then(function(r){
+      people = r.data || [];
+      $('count').textContent = '(' + people.length + ' of 10)';
+      $('add-box').hidden = people.length >= 10 && !$('f-add').id.value;
+      $('people').innerHTML = people.length ? people.map(function(p){
+        var bits = [p.relationship, p.company].filter(Boolean).map(esc).join(' · ');
+        var link = /^https:\/\//.test(p.linkedin_url||'') ? ' · <a href="'+esc(p.linkedin_url)+'" target="_blank" rel="noopener">LinkedIn</a>' : '';
+        return '<li><div style="flex:1 1 320px;min-width:0"><h3>'+esc(p.name)+'<span class="tag">'+esc(TIER[p.tier]||p.tier)+'</span></h3><p>'+(bits||'<i>No details yet</i>')+link+'</p>'+(p.email?'<p>'+esc(p.email)+'</p>':'')+'</div>'+
+          '<div style="display:flex;gap:8px"><button class="mini" data-edit="'+p.id+'">Edit</button><button class="mini" data-del="'+p.id+'">Remove</button></div></li>';
+      }).join('') : '<li style="border-style:dashed"><p>No one yet. Add the first person below.</p></li>';
+      if (!people.length) $('add-box').open = true;
+    });
+  }
+
+  $('people').onclick = function(e){
+    var ed = e.target.getAttribute('data-edit'), del = e.target.getAttribute('data-del');
+    if (del) {
+      var p = people.find(function(x){ return String(x.id)===del; });
+      if (p && confirm('Remove ' + p.name + '?')) db.from('network_people').delete().eq('id', del).then(loadPeople);
+    }
+    if (ed) {
+      var q = people.find(function(x){ return String(x.id)===ed; }), f = $('f-add');
+      ['id','name','relationship','company','linkedin_url','email','tier','last_spoke','notes'].forEach(function(k){ f[k].value = q[k] || (k==='tier'?'close':''); });
+      $('add-btn').textContent = 'Save changes'; $('cancel-edit').hidden = false;
+      $('add-box').hidden = false; $('add-box').open = true; f.name.focus();
+    }
+  };
+  function resetForm(){ var f=$('f-add'); f.reset(); f.id.value=''; $('add-btn').textContent='Add person'; $('cancel-edit').hidden=true; }
+  $('cancel-edit').onclick = function(){ resetForm(); say('m-add',''); };
+
+  $('f-add').onsubmit = function(e){
+    e.preventDefault(); var f=e.target;
+    var li = f.linkedin_url.value.trim();
+    if (li && !/^https:\/\//.test(li)) { say('m-add', 'The LinkedIn link should start with https://'); return; }
+    var row = { name:f.name.value.trim(), relationship:f.relationship.value.trim()||null, company:f.company.value.trim()||null,
+      linkedin_url:li||null, email:f.email.value.trim()||null, tier:f.tier.value, last_spoke:f.last_spoke.value||null, notes:f.notes.value.trim()||null };
+    var q = f.id.value ? db.from('network_people').update(row).eq('id', f.id.value) : db.from('network_people').insert(row);
+    q.then(function(r){
+      if (r.error) { say('m-add', /up to 10/.test(r.error.message) ? 'You can track up to 10 people. Remove someone first.' : 'Could not save. Please check the fields.'); return; }
+      say('m-add', f.id.value ? 'Saved.' : 'Added.', true); resetForm(); loadPeople();
+    });
+  };
+
+  $('f-set').onsubmit = function(e){
+    e.preventDefault(); var f=e.target;
+    db.from('network_members').update({ sign_name: f.sign_name.value.trim()||null, weekly_email: f.weekly_email.checked }).eq('user_id', user.id)
+      .then(function(r){ say('m-set', r.error ? 'Could not save settings.' : 'Saved.', !r.error); });
+  };
+
+  $('wipe').onclick = function(){
+    if (!confirm('Delete all your people, settings and briefs? This cannot be undone.')) return;
+    Promise.all([
+      db.from('network_people').delete().eq('user_id', user.id),
+      db.from('network_members').delete().eq('user_id', user.id),
+      db.from('network_briefs').delete().eq('user_id', user.id)
+    ]).then(function(){ say('m-wipe', 'Deleted. Briefs stop from next week.', true); loadAll(); });
+  };
+
+  db.auth.onAuthStateChange(function(ev, session){
+    if (ev === 'PASSWORD_RECOVERY') { $('auth').hidden=false; $('app').hidden=true; $('f-in').hidden=true; $('f-up').hidden=true; $('f-reset').hidden=false; return; }
+    show(session ? session.user : null);
+  });
+})();
+</script>
+</body>
+</html>
