@@ -1,5 +1,69 @@
 [
   {
+    "id": "chariot-indic-shift",
+    "date": "2026-12-10",
+    "topic": "Open models",
+    "title": "A free tokenizer that makes Indian languages cheaper for AI",
+    "summary": "Chariot, one of the first teams backed by the IndiaAI Mission, has released Indic Shift, a free tokenizer for India's 22 scheduled languages under the Apache 2.0 licence. A tokenizer splits text into the pieces, or tokens, that an AI model reads and bills for, and Chariot says Indian-language text often needs two to five times as many tokens as the same text in English. In the company's own tests, Indic Shift used far fewer tokens than the tokenizers of several Indian and global models, but those figures have not been independently checked.",
+    "why": "AI services charge by the token, so the same question in Hindi or Tamil can cost more and run slower than in English. Cheaper tokens could make Indian-language apps more affordable for the small businesses and students who build them.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-news/chariot-open-sources-indic-shift-to-reduce-token-use-across-22-indian-languages",
+    "build": "A token-cost checker: paste a message in your language and see what it would cost to send to different AI models, so a small business can pick the cheapest one that still works.",
+    "idea": "ideas.html#idea-token-cost"
+  },
+  {
+    "id": "hcg-ai-cancer-website",
+    "date": "2026-12-10",
+    "topic": "Health",
+    "title": "Cancer hospital chain adds AI search in 80-plus languages",
+    "summary": "HCG, which runs cancer hospitals across India, has launched a new website with an AI search that takes plain-language questions about symptoms, doctors and locations, plus a round-the-clock chatbot and WhatsApp service for finding doctors and booking appointments. The company says the site works in more than 80 languages, and stresses that the AI does not replace a consultation. These are the company's own descriptions, and how well it works for patients is yet to be seen.",
+    "why": "Finding the right cancer specialist quickly is hard, especially for families from smaller towns. Tools that help with finding doctors and booking are useful, as long as they steer people to a doctor rather than act as one.",
+    "source": "Health Dialogues (Medical Dialogues)",
+    "url": "https://health.medicaldialogues.in/health/hcg-launches-ai-powered-website-to-help-patients-access-cancer-care-services-185089"
+  },
+  {
+    "id": "maharashtra-data-centre-review",
+    "date": "2026-12-09",
+    "topic": "Infrastructure",
+    "title": "Maharashtra puts data centres through a water and noise check",
+    "summary": "Maharashtra's Industries Minister Uday Samant told the Legislative Council that new data centre projects will be cleared only after an expert review and after local concerns about water, power, heat and noise are addressed. Thane residents have been protesting a proposed Amazon data centre, and Amazon says it will follow environmental rules and not draw on local water and power. The expert committee reviewing these issues has suggested that data centres use treated or desalinated water, keeping municipal supply for drinking.",
+    "why": "AI runs in huge data centres that need water and electricity, the same resources nearby homes and farms depend on. How Maharashtra handles this could set the pattern for other states competing for data centre investment.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-news/maharashtra-to-clear-data-centre-projects-only-after-expert-review-addressing-local-concerns-minister"
+  },
+  {
+    "id": "meity-ai-liability-paper",
+    "date": "2026-12-08",
+    "topic": "Policy",
+    "title": "Who answers when AI goes wrong? A government paper is coming",
+    "summary": "Several outlets, citing unnamed officials, report that the IT ministry is finishing a consultation paper on AI rules that would spread responsibility beyond the companies that build models to those that fine-tune, integrate and deploy them. A risk-based approach is expected, with extra checks such as testing and incident reporting for high-risk systems, and reports say no blanket AI law or pre-release approval is planned for now. Nothing has been published yet, so the details could change.",
+    "why": "If a bank's chatbot or a hospital's AI tool causes harm, people need to know who is responsible. A public consultation is also a chance for small firms, students and citizens to send in their views before rules are set.",
+    "source": "Communications Today",
+    "url": "https://www.communicationstoday.co.in/if-systems-go-rogue-everyone-in-ai-chain-to-be-made-accountable/"
+  },
+  {
+    "id": "bhashini-lic",
+    "date": "2026-12-07",
+    "topic": "Languages",
+    "title": "LIC to try Indian-language voice AI with Bhashini",
+    "summary": "The government's Bhashini language platform signed an agreement with Life Insurance Corporation of India on 7 December to explore speech recognition, translation and voice-to-voice tools across LIC's digital services. Ideas include voice-based sign-up, complaints handled in the customer's own language, and reading printed and handwritten insurance documents. It is an agreement to explore and to build shared resources such as insurance glossaries, and no timeline or launch date was given.",
+    "why": "Many LIC policyholders are more at ease in their own language than with English forms. If this works, people could ask about a policy or a claim by voice, but for now it is a plan, not a product.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-news/bhashini-signs-mou-with-lic-to-bring-indic-language-ai-to-insurance",
+    "build": "A policy explainer by voice: send a photo of an insurance policy, ask questions by voice note in your own language, and hear what is covered, what isn't, and when the premium is due.",
+    "idea": "ideas.html#idea-policy-voice"
+  },
+  {
+    "id": "bhashini-dialect-consent",
+    "date": "2026-12-04",
+    "topic": "Privacy",
+    "title": "Bhashini widens dialect recordings as experts ask about consent",
+    "summary": "At Carnegie India's Global Technology Summit, Bhashini head Amitabh Nag said the next state-led drives will record dialects such as Garhwali and Kumaoni in Uttarakhand, about 100 dialects in Maharashtra, and Awadhi, Braj, Bhojpuri and Bundelkhandi. Asked about consent, he said those safeguards would be worked out over time. Other speakers argued that communities should agree first and share in the value, and MediaNama notes that the consent rules in India's data protection law take effect only in May 2027.",
+    "why": "Recording more dialects could bring AI to people who don't speak a major language. But voice recordings can identify people, so how consent and community control work will decide whether this effort is trusted.",
+    "source": "MediaNama",
+    "url": "https://www.medianama.com/2026/12/223-bhashini-dialect-data-collection-consent/"
+  },
+  {
     "id": "gnani-evon-3-5",
     "date": "2026-12-03",
     "topic": "Languages",

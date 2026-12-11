@@ -1,20 +1,6 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-11",
   "events": [
-    {
-      "dates": "8–9 Dec",
-      "name": "BGLS AI Conference",
-      "where": "Bengaluru",
-      "what": "Where AI meets law, governance and industry.",
-      "url": "https://allai.events/event/bgls-ai-conference-2026-bengaluru"
-    },
-    {
-      "dates": "9–10 Dec",
-      "name": "GAINS AI Engineering Conference India",
-      "where": "Bengaluru",
-      "what": "Two days on building and shipping AI systems, for engineers.",
-      "url": "https://dev.events/conferences/great-international-ai-native-summit-gains-l-kceytw"
-    },
     {
       "dates": "11–12 Dec",
       "name": "NIELIT Conclave on Bio-AI",
@@ -28,6 +14,13 @@
       "where": "Ahmedabad",
       "what": "One-day summit on AI, technology and investment, for founders and business leaders.",
       "url": "https://allai.events/event/techai-india-summit--ahmedabad-2026"
+    },
+    {
+      "dates": "Until 15 Dec",
+      "name": "Bhashini internships (applications)",
+      "where": "Noida",
+      "what": "30 paid internships at the government's language AI platform, ₹20,000 a month for 2–3 months. Needs your college to forward the application.",
+      "url": "https://www.sightsinplus.com/news/internship/meitys-bhashini-opens-30-internships-with-rs-20000-monthly-stipend/"
     },
     {
       "dates": "18–20 Dec",
@@ -51,6 +44,20 @@
       "url": "https://techsnap.in/hackathons/goa-ai-governance-hackathon-52c948f0"
     },
     {
+      "dates": "19 Dec",
+      "name": "DevFest Nagpur 2026",
+      "where": "Nagpur",
+      "what": "Community developer conference covering AI, cloud and open source.",
+      "url": "https://allai.events/event/devfest-nagpur-2026"
+    },
+    {
+      "dates": "20 Dec",
+      "name": "Google Cloud Community Days Udaipur",
+      "where": "Udaipur",
+      "what": "Community day on generative AI, AI agents and cloud tools, run by the local Google developer group.",
+      "url": "https://allai.events/event/google-cloud-community-days-udaipur-2026"
+    },
+    {
       "dates": "Until 31 Dec",
       "name": "Lexatron India 2027 (registration)",
       "where": "Online, then New Delhi",
@@ -63,6 +70,13 @@
       "where": "Kochi · Government Model Engineering College",
       "what": "Free student hackathon.",
       "url": "https://techsnap.in/hackathons/hack-for-tomorrow-2026-f4f7f0df"
+    },
+    {
+      "dates": "8–9 Jan",
+      "name": "Gen AI-ML Summit 2027",
+      "where": "Chennai",
+      "what": "Fifth edition of a summit on building generative AI that is safe and works at scale.",
+      "url": "https://allai.events/event/gen-ai-ml-summit-2027"
     }
   ]
 }
