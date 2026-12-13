@@ -1,6 +1,6 @@
 # HumanYantra site
 
-Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse), consciousness (standalone write-up, no longer linked from Ideas), blogs, pulse (India AI Pulse), principles, thanks.
+Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse), consciousness (standalone write-up, no longer linked from Ideas), blogs (with one page per post in blogs/), pulse (India AI Pulse), principles, thanks.
 Old URLs (mentor, heritage, read) redirect via netlify.toml.
 
 ## Deploy on Netlify
@@ -25,6 +25,25 @@ Anything reported by 3 people is hidden automatically. Each visitor can post 5 t
 20 times an hour (`community_rate`, a private table). To mark a help post solved, set `solved = true`. To mark a problem solved, set `status = 'Live'`
 plus `tool` and an https `link` on its row in the dashboard.
 Nothing asks for email on these boards because everything is public.
+
+## Blogs
+Every post lives on the site as its own page: `blogs/<slug>.html` (for example
+`blogs/indias-ai-opportunity.html`). Each page is self-contained HTML that shares
+`blogs/post.css` for the article text. The posts first published on Substack were copied here
+in December 2026; each one links back to its Substack original under the title.
+
+To edit a post, open its file in blogs/ and change the text between `<article class="post">`
+and `</article>`. Commit, and Netlify publishes it.
+
+To add a post:
+1. Copy `blogs/_template.html` to `blogs/your-post-slug.html` (lowercase, words joined by hyphens).
+2. Follow the notes at the top of the template: title, summary, category, date, then the post
+   itself in plain HTML (paragraphs, headings, lists, quotes, code, tables, images in blogs/images/).
+3. On blogs.html, copy one card in the "Blogs and research" list, point it at the new page and
+   update its category, date, title and summary. Newest first. To feature a post, change the big
+   green card at the top instead.
+
+India AI Pulse editions stay on pulse.html and are not listed under Blogs.
 
 ## Still to fill in
 - Named experts and mentors in the Community (later).
