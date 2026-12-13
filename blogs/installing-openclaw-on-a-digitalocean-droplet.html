@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing OpenClaw on a DigitalOcean Droplet · HumanYantra</title>
+<meta name="description" content="A step-by-step guide to running the OpenClaw AI agent gateway on a DigitalOcean droplet, with Tailscale HTTPS access, Telegram, and every error met along the way.">
+<link rel="canonical" href="https://humanyantra.in/blogs/installing-openclaw-on-a-digitalocean-droplet.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Installing OpenClaw on a DigitalOcean Droplet">
+<meta property="og:description" content="A step-by-step guide to running the OpenClaw AI agent gateway on a DigitalOcean droplet, with Tailscale HTTPS access, Telegram, and every error met along the way.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blogs/post.css">
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="/problems.html" style="color: #3A3D48; text-decoration: none;">Problems</a>
+<a href="/build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
+<a href="/toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+<a href="/community.html" style="color: #3A3D48; text-decoration: none;">Community</a>
+<a href="/ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
+<a href="/blogs.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Blogs</a>
+<a href="/pulse.html" style="color: #3A3D48; text-decoration: none;">AI Pulse</a>
+<a href="/principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
+</nav>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 24px;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;"><a href="/blogs.html" style="color: #0B5E55; text-decoration: none;">Blogs</a> · Build</p>
+<h1 style="margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; max-width: 900px;">Installing OpenClaw on a DigitalOcean Droplet</h1>
+<p style="margin: 20px 0 0; font-size: 15px; color: #575B67;"><time datetime="2026-03-20">20 March 2026</time> · Originally published on <a href="https://amitabh855045.substack.com/p/installing-openclaw-on-a-digitalocean">Substack</a></p>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 88px;">
+<article class="post">
+<p>I spent a few days getting OpenClaw running on a DigitalOcean droplet. There were token mismatches, ghost processes, wrong config paths, permission errors, broken npm installs, and a hidden <code>.env</code> file I didn’t know existed. This guide documents every step and every error so you don’t have to go through the same pain. And Claude guided me the entire way..</p>
+<p>By the end of this guide you’ll have:</p>
+<ul>
+<li>OpenClaw running as a systemd service on Ubuntu 24.04</li>
+<li>Secure HTTPS access to the web console via Tailscale from any device, including mobile</li>
+<li>A working Telegram bot responding to messages</li>
+</ul>
+<h2>What is OpenClaw?</h2>
+<p>OpenClaw is an AI agent gateway. It connects your AI model (GPT-4o, Claude, etc.) to messaging channels like WhatsApp, Telegram, Discord, and Slack. You manage everything through a web console, and your contacts chat with your bot naturally on the apps they already use.</p>
+<h2>Architecture</h2>
+<p>Before diving in, understand how the pieces fit together:</p>
+<pre><code>Your Mobile / Browser
+        ↕  HTTPS via Tailscale Serve (*.ts.net)
+Tailscale Private Network (This is optional. I used it)
+        ↕  Proxied to loopback
+OpenClaw Gateway (127.0.0.1:18789)
+        ↕  WebSocket + REST
+AI Model (OpenAI / Anthropic)
+        ↕
+Messaging Channels (WhatsApp, Telegram, etc.)</code></pre>
+<p>The gateway binds to <strong>loopback only</strong> (127.0.0.1) for security. Tailscale Serve provides automatic HTTPS via its Magic DNS, making it accessible from any device on your Tailnet — without exposing it to the public internet.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>A DigitalOcean droplet: <strong>Ubuntu 24.04 LTS</strong>, minimum 1 vCPU / 2 GB RAM</li>
+<li>Root SSH access to the droplet</li>
+<li>A free <strong>Tailscale account</strong> at tailscale.com</li>
+<li>Tailscale installed on your devices (phone, laptop) for console access</li>
+<li>An <strong>OpenAI or Anthropic API key</strong></li>
+<li>For Telegram: a bot token from <strong>@BotFather</strong></li>
+<li>For WhatsApp: a phone with WhatsApp installed for QR scanning(Whatsapp channel i linked but have not tested yet)</li>
+</ul>
+<blockquote><p><em><strong>Critical:</strong> OpenClaw installs as a dedicated </em><code>openclaw</code><em> system user. The service reads config from </em><code>/home/openclaw/.openclaw/openclaw.json</code><em> — <strong>not</strong> </em><code>/root/.openclaw/openclaw.json</code><em>. This single fact is the root cause of most configuration errors in this guide.</em></p></blockquote>
+<h2>Step 1 — Add Swap Space First</h2>
+<p>The DigitalOcean 2GB droplet doesn’t have enough RAM to run npm installs comfortably. Add swap before doing anything else — this prevents the dreaded <code>Killed</code> error mid-install.</p>
+<pre><code>fallocate -l 2G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile</code></pre>
+<pre><code># Make it permanent across reboots
+echo '/swapfile none swap sw 0 0' &gt;&gt; /etc/fstab
+
+# Verify
+free -h</code></pre>
+<h2>Step 2 — Install OpenClaw</h2>
+<pre><code># Install globally via npm
+npm install -g openclaw</code></pre>
+<pre><code># Verify
+which openclaw
+openclaw --version</code></pre>
+<p>Then run the setup wizard:</p>
+<pre><code>openclaw doctor</code></pre>
+<p>The wizard walks you through AI provider keys, channel setup, and gateway settings. Complete it fully before moving on.</p>
+<h2>Step 3 — Understand the Two Config Files</h2>
+<p>This is the most important thing to understand before touching any configuration.</p>
+<pre><code>/root/.openclaw/openclaw.json            ← written by CLI when run as root
+/home/openclaw/.openclaw/openclaw.json   ← read by the systemd service
+/root/.openclaw/.env                     ← hidden env file (also read by CLI)
+/opt/openclaw.env                        ← systemd environment file</code></pre>
+<p><strong>Every time you make a config change as root, you must sync it:</strong></p>
+<pre><code>cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<p>Skipping this step is the #1 cause of “my changes aren’t working” issues.</p>
+<h2>Step 4 — Configure the Gateway Token</h2>
+<p>After the initial setup, make sure your gateway auth token and remote token match:</p>
+<pre><code># Check the current token shown by the service
+/opt/status-openclaw.sh
+# Look for "=== Gateway Token ==="</code></pre>
+<pre><code># Set both tokens to match
+openclaw config set gateway.auth.token &lt;token-from-above&gt;
+openclaw config set gateway.remote.token &lt;token-from-above&gt;
+
+# Sync and restart
+cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h2>Step 5 — Install and Configure Tailscale</h2>
+<p>Tailscale works on mobile data, and restrictive firewalls — because it tunnels over port 443.</p>
+<p><strong>On the server:</strong></p>
+<pre><code># Install
+curl -fsSL https://tailscale.com/install.sh | sh</code></pre>
+<pre><code># Authenticate — visit the URL it gives you in your browser
+tailscale up
+
+# Get your Tailscale IP
+tailscale ip
+# Returns: 100.x.x.x</code></pre>
+<p><strong>Enable Tailscale Serve for HTTPS:</strong></p>
+<pre><code>tailscale serve --bg 18789
+# If you get "Serve is not enabled on your tailnet":
+# Visit the URL it provides, enable Serve, then run again</code></pre>
+<p><strong>Grant the openclaw service user permission to manage Tailscale Serve:</strong></p>
+<pre><code>sudo tailscale set --operator=openclaw</code></pre>
+<p>Without this, the service starts but Tailscale Serve silently fails.</p>
+<p><strong>Install Tailscale on your devices</strong> from tailscale.com/download and log in with the same account.</p>
+<h2>Step 6 — Configure the Systemd Service</h2>
+<p>The service file is at <code>/etc/systemd/system/openclaw.service</code>. Update the <code>ExecStart</code> line to include <code>--tailscale serve</code>:</p>
+<pre><code>ExecStart=/usr/bin/openclaw gateway \
+  --port ${OPENCLAW_GATEWAY_PORT} \
+  --allow-unconfigured \
+  --tailscale serve</code></pre>
+<p>Also fix the <code>OPENCLAW_VERSION</code> line in <code>/opt/openclaw.env</code> — the default value <code>${APP_VERSION}</code> causes systemd to fail loading the env file silently:</p>
+<pre><code>sed -i 's/OPENCLAW_VERSION=\${APP_VERSION}/OPENCLAW_VERSION=2026.2.26/' /opt/openclaw.env</code></pre>
+<p>Reload and restart:</p>
+<pre><code>systemctl daemon-reload
+systemctl restart openclaw
+sleep 10
+journalctl -u openclaw -n 10 --no-pager</code></pre>
+<p>You’re looking for:</p>
+<pre><code>[gateway] listening on ws://127.0.0.1:18789 (PID xxxxx)
+[tailscale] serve enabled: https://your-droplet.taile9ece9.ts.net/</code></pre>
+<h2>Step 7 — Set Your AI Provider API Key</h2>
+<p>The API key needs to be in the right place. There are three locations OpenClaw checks — and if the wrong one wins, you’ll get 401 errors even with a valid key.</p>
+<p><strong>The correct approach — use the interactive wizard:</strong></p>
+<pre><code>openclaw configure</code></pre>
+<p>Select <strong>Model</strong> → <strong>OpenAI API key</strong> → <strong>Use existing OPENAI_API_KEY</strong> (or paste a new one) → select <strong>openai/gpt-4o</strong> as your model.</p>
+<p>Then sync:</p>
+<pre><code>cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+
+# Also sync the hidden .env file
+cp /root/.openclaw/.env /home/openclaw/.openclaw/.env
+chown openclaw:openclaw /home/openclaw/.openclaw/.env
+systemctl restart openclaw</code></pre>
+<blockquote><p><em><strong>Important:</strong> Use </em><code>openai/gpt-4o</code><em> or </em><code>openai/gpt-4</code><em> as your model. Many model names listed (like </em><code>gpt-5.1-codex</code><em>) don’t exist on standard OpenAI accounts and will return 401/404 errors.</em></p></blockquote>
+<h2>Step 8 — Access the Console</h2>
+<p>Get your console URL:</p>
+<pre><code>openclaw dashboard --no-open</code></pre>
+<p>Open the HTTPS Tailscale URL on any Tailscale-connected device:</p>
+<pre><code>https://your-droplet-name.taile9ece9.ts.net/#token=&lt;your-gateway-token&gt;</code></pre>
+<p>To allow console access without device pairing (recommended for personal use):</p>
+<pre><code>openclaw config set gateway.controlUi.allowInsecureAuth true
+cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h2>Step 9 — Set Up Telegram</h2>
+<p><strong>Create your bot:</strong></p>
+<ol>
+<li>Open Telegram and search for <strong>@BotFather</strong></li>
+<li>Send <code>/newbot</code> and follow the prompts</li>
+<li>Copy the bot token (format: <code>123456789:ABCdef...</code>)</li>
+</ol>
+<p><strong>Configure in OpenClaw:</strong></p>
+<pre><code>openclaw config set channels.telegram.botToken &lt;your-bot-token&gt;
+openclaw config set channels.telegram.dmPolicy allowlist
+openclaw config set channels.telegram.allowFrom '["&lt;your-telegram-user-id&gt;"]'
+openclaw config set plugins.entries.telegram.enabled true</code></pre>
+<blockquote><p><em><strong>How to find your Telegram user ID:</strong> Send any message to the bot after adding the token, then check the logs: </em><code>tail -f /tmp/openclaw/openclaw-$(date +%Y-%m-%d).log | grep "chatId"</code><em>. Your user ID appears as </em><code>chatId</code><em>.</em></p></blockquote>
+<p>Then sync and restart:</p>
+<pre><code>cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<p>Send <code>/start</code> to your bot on Telegram — it should respond.</p>
+<h2>Step 10 — Set Up WhatsApp</h2>
+<pre><code># Start the login process
+openclaw channels login</code></pre>
+<p>This generates a QR code. Scan it from WhatsApp on your phone: <strong>WhatsApp → Settings → Linked Devices → Link a Device</strong></p>
+<p>Once linked you’ll see:</p>
+<pre><code>[whatsapp] WhatsApp gateway connected.</code></pre>
+<h2>Keeping Everything In Sync — The Golden Rule</h2>
+<p>Every config change follows the same pattern:</p>
+<pre><code># 1. Make the change
+openclaw config set &lt;key&gt; &lt;value&gt;</code></pre>
+<pre><code># 2. Sync to service user
+cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+
+# 3. Restart
+systemctl restart openclaw</code></pre>
+<h2>Troubleshooting Reference</h2>
+<p>Every error encountered during this setup, with root cause and fix.</p>
+<h3>❌ <code>npm install -g openclaw</code> — Killed</h3>
+<p><strong>Root cause:</strong> Not enough RAM. npm’s install process requires more than 2GB.</p>
+<p><strong>Fix:</strong> Add swap space before installing (see Step 1).</p>
+<h3>❌ <code>disconnected (1008): pairing required</code></h3>
+<p><strong>Root cause:</strong> Remote browser connections require device pairing. WebCrypto (needed for pairing) only works over HTTPS, so plain HTTP connections fail immediately.</p>
+<p><strong>Fix A — Approve the device:</strong></p>
+<pre><code>openclaw devices list
+openclaw devices approve &lt;requestId&gt;</code></pre>
+<p><strong>Fix B — Disable pairing for trusted Tailnet:</strong></p>
+<pre><code>openclaw config set gateway.controlUi.allowInsecureAuth true
+cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h3>❌ <code>gateway token mismatch (set gateway.remote.token to match gateway.auth.token)</code></h3>
+<p><strong>Root cause:</strong> The token the CLI uses to connect doesn’t match what the gateway expects. Happens after reinstalls or when the token regenerates.</p>
+<p><strong>Fix:</strong></p>
+<pre><code>TOKEN=$(grep -o '"token": "[^"]*"' /home/openclaw/.openclaw/openclaw.json | head -1 | cut -d'"' -f4)
+openclaw config set gateway.auth.token $TOKEN
+openclaw config set gateway.remote.token $TOKEN
+cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h3>❌ <code>Gateway failed to start: another gateway instance is already listening on ws://127.0.0.1:18789</code></h3>
+<p><strong>Root cause:</strong> A stale gateway process is holding port 18789. There may also be a user-level systemd service running alongside the system service.</p>
+<p><strong>Fix:</strong></p>
+<pre><code>systemctl --user stop openclaw-gateway.service
+systemctl stop openclaw
+pkill -9 -f openclaw
+sleep 3
+ss -tlnp | grep 18789
+# Should be empty</code></pre>
+<pre><code># If something still shows:
+kill -9 $(ss -tlnp | grep 18789 | grep -oP 'pid=\K[0-9]+')
+systemctl start openclaw</code></pre>
+<h3>❌ <code>tailscale serve/funnel requires gateway bind=loopback (127.0.0.1)</code></h3>
+<p><strong>Root cause:</strong> The <code>--tailscale serve</code> flag requires <code>bind=loopback</code>. If <code>gateway.bind</code> was changed to <code>tailnet</code> or another value, it conflicts.</p>
+<p><strong>Fix:</strong></p>
+<pre><code>sed -i 's/"bind": "tailnet"/"bind": "loopback"/' \
+  /home/openclaw/.openclaw/openclaw.json
+sed -i 's/"bind": "tailnet"/"bind": "loopback"/' \
+  /root/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h3>❌ <code>sending serve config: Access denied: serve config denied</code></h3>
+<p><strong>Root cause:</strong> The <code>openclaw</code> system user doesn’t have permission to run <code>tailscale serve</code>.</p>
+<p><strong>Fix:</strong></p>
+<pre><code>sudo tailscale set --operator=openclaw
+systemctl restart openclaw</code></pre>
+<h3>❌ <code>Control UI requires https or localhost (secure context)</code></h3>
+<p><strong>Root cause:</strong> WebCrypto only works in secure browser contexts (HTTPS or localhost). Plain HTTP from a remote device blocks it.</p>
+<p><strong>Fix:</strong> Always use the <code>https://</code> Tailscale URL, never plain <code>http://</code>. Tailscale Serve provides the certificate automatically.</p>
+<h3>❌ Config changes not taking effect after restart</h3>
+<p><strong>Root cause:</strong> <code>openclaw config set</code> as root writes to <code>/root/.openclaw/openclaw.json</code>. The service reads <code>/home/openclaw/.openclaw/openclaw.json</code>. They are different files.</p>
+<p><strong>Fix — always sync:</strong></p>
+<pre><code>cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h3>❌ <code>Config validation failed: gateway.bind: Invalid input</code></h3>
+<p><strong>Root cause:</strong> Wrong value for <code>gateway.bind</code>. Valid values are: <code>loopback</code>, <code>lan</code>, <code>tailnet</code>, <code>auto</code>, <code>custom</code>. Common wrong values: <code>tailscale</code>, <code>public</code>.</p>
+<h3>❌ <code>Serve is not enabled on your tailnet</code></h3>
+<p><strong>Root cause:</strong> Tailscale Serve must be explicitly enabled on your account — it’s off by default.</p>
+<p><strong>Fix:</strong> Run <code>tailscale serve --bg 18789</code>. It outputs a URL to enable Serve. Visit it, enable it, then run the command again.</p>
+<h3>❌ Telegram bot not responding — no logs on message</h3>
+<p><strong>Root cause:</strong> Either <code>dmPolicy</code> is blocking your user ID, or the bot token hasn’t fully initialized.</p>
+<p><strong>Fix:</strong></p>
+<pre><code># Check your user ID from the logs after sending any message
+tail -f /tmp/openclaw/openclaw-$(date +%Y-%m-%d).log | grep chatId</code></pre>
+<pre><code># Add yourself to the allowlist
+openclaw config set channels.telegram.dmPolicy allowlist
+openclaw config set channels.telegram.allowFrom '["&lt;your-user-id&gt;"]'
+cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h3>❌ Telegram plugin fails to load — <code>EACCES: permission denied /tmp/jiti/</code></h3>
+<p><strong>Root cause:</strong> The <code>/tmp/jiti</code> directory was created by root during a previous run. The <code>openclaw</code> service user can’t write to it.</p>
+<p><strong>Fix:</strong></p>
+<pre><code>systemctl stop openclaw
+rm -rf /tmp/jiti
+systemctl start openclaw
+# Let the service create /tmp/jiti itself as the openclaw user</code></pre>
+<h3>❌ <code>401: Incorrect API key</code> from the bot</h3>
+<p><strong>Root cause:</strong> There are multiple places OpenClaw stores the API key. Even if you updated <code>/opt/openclaw.env</code>, the hidden file <code>/root/.openclaw/.env</code> may have an old key that takes precedence.</p>
+<p><strong>Fix — check all locations:</strong></p>
+<pre><code># Check the hidden .env file
+cat /root/.openclaw/.env | grep OPENAI</code></pre>
+<pre><code># Update it
+sed -i 's|OPENAI_API_KEY=.*|OPENAI_API_KEY=&lt;your-new-key&gt;|' /root/.openclaw/.env
+
+# Sync to service user
+cp /root/.openclaw/.env /home/openclaw/.openclaw/.env
+chown openclaw:openclaw /home/openclaw/.openclaw/.env
+
+# Also use the configure wizard to set it in the config
+openclaw configure
+# Select: Model → OpenAI API key → paste key → select gpt-4o
+
+# Sync and restart
+cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h3>❌ <code>EACCES: permission denied, mkdir '/root/.openclaw/workspace'</code></h3>
+<p><strong>Root cause:</strong> The workspace path in the config points to <code>/root/.openclaw/workspace</code>, but the service runs as <code>openclaw</code> and can’t write there.</p>
+<p><strong>Fix:</strong></p>
+<pre><code>mkdir -p /home/openclaw/.openclaw/workspace
+chown -R openclaw:openclaw /home/openclaw/.openclaw/workspace</code></pre>
+<pre><code>sed -i 's|/root/.openclaw/workspace|/home/openclaw/.openclaw/workspace|g' \
+  /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h3>❌ OpenClaw binary missing after update (<code>/usr/bin/openclaw: No such file or directory</code>)</h3>
+<p><strong>Root cause:</strong> The <code>openclaw update</code> command or the <code>/opt/update-openclaw.sh</code> script (which has a broken <code>${APP_VERSION}</code> placeholder) can leave the installation in a broken state.</p>
+<p><strong>Fix:</strong></p>
+<pre><code># Add swap if not already done
+swapon /swapfile</code></pre>
+<pre><code># Clean broken installation
+rm -rf /usr/lib/node_modules/openclaw
+rm -rf /usr/lib/node_modules/.openclaw-*
+
+# Reinstall
+npm install -g openclaw
+
+# Verify
+which openclaw
+openclaw --version</code></pre>
+<h3>❌ OPENCLAW_VERSION=${APP_VERSION} in env file</h3>
+<p><strong>Root cause:</strong> The <code>/opt/openclaw.env</code> file ships with an unresolved placeholder. Systemd may silently fail to load the env file because of this.</p>
+<p><strong>Fix:</strong></p>
+<pre><code>sed -i 's/OPENCLAW_VERSION=\${APP_VERSION}/OPENCLAW_VERSION=2026.2.26/' /opt/openclaw.env
+systemctl daemon-reload
+systemctl restart openclaw</code></pre>
+<h2>Quick Reference — Useful Commands</h2>
+<pre><code># Check gateway status and token
+/opt/status-openclaw.sh</code></pre>
+<pre><code># View live logs
+journalctl -u openclaw -f
+
+# View last 20 log lines
+journalctl -u openclaw -n 20 --no-pager
+
+# Check what's listening on port 18789
+ss -tlnp | grep 18789
+
+# Check detailed log file
+tail -f /tmp/openclaw/openclaw-$(date +%Y-%m-%d).log
+
+# List paired devices
+openclaw devices list
+
+# Approve a device
+openclaw devices approve &lt;requestId&gt;
+
+# Get console URL
+openclaw dashboard --no-open
+
+# Kill all openclaw processes
+pkill -9 -f openclaw
+
+# Check Tailscale status
+tailscale ip
+tailscale status
+
+# Run health checks
+openclaw doctor
+
+# Interactive configure wizard
+openclaw configure
+
+# Sync config from root to service user (run after every config change)
+cp /root/.openclaw/openclaw.json /home/openclaw/.openclaw/openclaw.json
+chown openclaw:openclaw /home/openclaw/.openclaw/openclaw.json
+systemctl restart openclaw</code></pre>
+<h2>Security Checklist</h2>
+<p>Before going to production:</p>
+<ul>
+<li>Regenerate your gateway token: <code>/opt/status-openclaw.sh</code> shows the current one — store it securely</li>
+<li>Regenerate your OpenAI API key at platform.openai.com/api-keys after setup</li>
+<li>Regenerate your Telegram bot token via @BotFather → <code>/revoke</code></li>
+<li>Never share <code>/opt/openclaw.env</code> or any <code>.env</code> files publicly</li>
+<li>Consider removing <code>allowInsecureAuth: true</code> and using proper device pairing instead</li>
+<li>Run <code>openclaw security audit</code> periodically</li>
+</ul>
+<h2>Video References</h2>
+<p>These videos are helpful companions to this guide:</p>
+<ul>
+<li><a href="https://youtu.be/n2MrUtIT1m4?si=Z7WFK24I6zJ20C6W">OpenClaw Setup &amp; Configuration</a></li>
+<li><a href="https://youtu.be/0LnLn2MK62A?si=PHxKtMaxAC5UTReu">OpenClaw Walkthrough</a></li>
+</ul>
+<p>Official documentation:</p>
+<ul>
+<li><a href="https://docs.openclaw.ai/gateway/remote">docs.openclaw.ai/gateway/remote</a></li>
+<li><a href="https://docs.openclaw.ai/web/control-ui">docs.openclaw.ai/web/control-ui</a></li>
+</ul>
+</article>
+<p style="max-width: 760px; margin: 56px 0 0; padding-top: 24px; border-top: 1px solid #E3E1DA; font-size: 16px;"><a href="/blogs.html">← All blogs</a></p>
+</section>
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="/community.html">Community</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>

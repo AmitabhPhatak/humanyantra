@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Health Intelligence: the Health Advisor App · HumanYantra</title>
+<meta name="description" content="Most people don&#x27;t understand their lab reports. A free AI app that explains them in plain language and tracks results over time.">
+<link rel="canonical" href="https://humanyantra.in/blogs/personal-health-intelligence.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Personal Health Intelligence: the Health Advisor App">
+<meta property="og:description" content="Most people don&#x27;t understand their lab reports. A free AI app that explains them in plain language and tracks results over time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blogs/post.css">
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="/problems.html" style="color: #3A3D48; text-decoration: none;">Problems</a>
+<a href="/build.html" style="color: #3A3D48; text-decoration: none;">Build</a>
+<a href="/toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+<a href="/community.html" style="color: #3A3D48; text-decoration: none;">Community</a>
+<a href="/ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
+<a href="/blogs.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Blogs</a>
+<a href="/pulse.html" style="color: #3A3D48; text-decoration: none;">AI Pulse</a>
+<a href="/principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
+</nav>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 24px;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;"><a href="/blogs.html" style="color: #0B5E55; text-decoration: none;">Blogs</a> · Build</p>
+<h1 style="margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; max-width: 900px;">Personal Health Intelligence: the Health Advisor App</h1>
+<p style="margin: 20px 0 0; font-size: 15px; color: #575B67;"><time datetime="2026-03-20">20 March 2026</time> · Originally published on <a href="https://amitabh855045.substack.com/p/personal-health-intelligence-health">Substack</a></p>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 88px;">
+<article class="post">
+<p>Most people don’t understand their lab reports. They get a PDF from Thyrocare or SRL, see a column of numbers with asterisks next to some of them, and either panic or ignore it entirely. They wait for a 10-minute doctor appointment to decode what took a lab two days to produce.</p>
+<p>That gap — between data and understanding — is exactly what the AI Health Advisor was built to close.</p>
+<p>What started as a simple experiment: <em>can I upload a PDF and get a plain-English summary?</em> i seek to grow into a full health intelligence platform which is freely accessible to general public. This post is the story of what the <a href="https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/">Health advisor app</a> does now, how it’s put together, and where it’s going.</p>
+<hr>
+<h2>What It Does Today</h2>
+<h3>Understand Your Report Instantly</h3>
+<p>Upload a lab report and within seconds the app reads it, identifies every abnormal value, explains what each one means in plain language, and tells you what to do about it. Not in medical jargon — in the kind of language a knowledgeable friend would use.</p>
+<p>The visual health dashboard shows all your markers colour-coded: green for normal, amber for borderline, red for abnormal. An organ system overview — Liver, Kidney, Heart, Thyroid, Blood, Nutrition — gives you an immediate sense of which parts of your body need attention and which are doing fine.</p>
+<h3>See How You’re Changing Over Time</h3>
+<p>Every report you upload is remembered. Come back three months later with a new report and the app shows you trend charts — is your haemoglobin recovering? Is your cholesterol still climbing? Is the medication working? Longitudinal tracking turns a series of snapshots into a health story.</p>
+<h3>Analyze Your ECG</h3>
+<p>Upload an ECG image or PDF and the app uses vision AI to interpret it — rhythm, rate, axis, intervals, ST and T-wave changes, and an overall impression. Not a replacement for a cardiologist, but a useful first read.</p>
+<h3>Find Relevant Research</h3>
+<p>For your abnormal markers, the app searches PubMed — the world’s largest medical research database — and synthesizes recent findings into a plain-language summary with links to the original papers. In initial version, there might come articles which are unrelated.</p>
+<h3>Get Spiritual Guidance</h3>
+<p>A quiet corner in a noisy world. Share what's on your mind — the app responds with gentle wisdom rooted in Vedanta, helping you reconnect with awareness beyond the anxiety that health results can sometimes bring.</p>
+<h3>Email Reports</h3>
+<p>Get your full analysis delivered to your inbox — summary, research insights, and trend analysis in one clean email. Useful for sharing with your doctor or keeping a personal health record.</p>
+<hr>
+<h2>How It’s Built</h2>
+<p>The app is built on a small set of well-chosen tools, each doing what it does best.</p>
+<h3>The Intelligence Layer</h3>
+<p>The core AI runs on OpenAI’s language models via LangChain — a framework for building structured, reliable AI pipelines. Rather than one giant prompt doing everything, the app uses a set of specialised AI chains, each with a focused job: one for analysing the report, one for extracting marker values, one for the action plan, one for medication checking, one for the doctor prep sheet, one for research synthesis, and one for the conversational chat.</p>
+<p>This separation matters. A single prompt trying to do everything tends to do nothing well. Specialised chains produce more reliable, more focused outputs.</p>
+<p>For chat, the app uses retrieval-augmented generation (RAG) — a technique where the AI searches through your actual report text to find relevant passages before answering your question. This grounds every answer in your specific data rather than general medical knowledge.</p>
+<h3>The Memory Layer</h3>
+<p>Every report upload is saved to a Supabase database, linked to your Google account. This is what makes trend tracking possible — the app remembers your reports across sessions, across devices, across months.</p>
+<p>Data is isolated per user with row-level security, meaning no one else can access your health data. Only the numeric values and AI summaries are stored — the original PDF is never retained.</p>
+<h3>The Parsing Layer</h3>
+<p>Getting reliable information out of lab report PDFs is harder than it sounds. Different labs format their PDFs differently. Some are clean digital documents; others are scanned images; others are structured forms. The app uses a layered extraction approach — multiple methods working in sequence, each filling gaps the previous one missed — to produce a reliable set of values regardless of which lab produced the report.</p>
+<h3>The Frontend</h3>
+<p>The interface runs on Streamlit — a Python framework that makes it possible to build interactive data applications quickly. It handles the file uploads, the visual dashboard, the chat interface, the charts, and the forms.</p>
+<h3>Email</h3>
+<p>Email configuration setup using Zapier Gmail Workflow</p>
+<hr>
+<h2>What’s Next</h2>
+<p>The core loop — upload, understand, act — works well. The next phase is about reach and depth.</p>
+<p><strong>Regional languages.</strong> Analysis in Hindi, Tamil, Telugu, Bengali, and other major languages would make the app useful to a much wider group of people. Most Indians don’t read complex English comfortably, and health information especially needs to land clearly.</p>
+<p><strong>Wearable integration.</strong> Connecting Apple Health, Google Fit, or Fitbit data would add continuous context — sleep, activity, heart rate — alongside the periodic lab snapshot.</p>
+<p><strong>Check medication against conditions: </strong>If you’re on regular medications, the app cross-references them with your lab values. Metformin can deplete Vitamin B12 over time. PPIs (common antacids) can lower Magnesium. Statins interact with certain liver markers. The app surfaces these connections and gives you specific questions to raise with your doctor.</p>
+<p><strong>Specialist matching.</strong> Given a set of abnormal markers and a location, the app could suggest the right type of specialist to see and why. It will also schedule an appointment for you.</p>
+<p>Prepare for Dr visit: The app generates a printable preparation sheet — the key findings your doctor needs to see, five smart questions to ask, follow-up tests worth requesting, and the emergency signs that warrant immediate attention. It turns a 10-minute appointment into a productive conversation.</p>
+<p>Get a personalized action plan: Knowing something is wrong is only useful if you know what to do. The app generates a 30-day week-by-week plan based on your specific abnormal markers — morning routines, foods to add, foods to cut, exercise suggestions, and the warning signs that should send you back to a doctor sooner.</p>
+<p>Gamification for good habits</p>
+<p>Forum to discuss and feedback</p>
+<hr>
+<h2>The Bigger Idea</h2>
+<p>The AI Health Advisor is one piece of a larger project — HumanYantra — built around a single conviction: AI should be a tool that amplifies human capability, not one that replaces human judgment or remains accessible only to the technically privileged.</p>
+<p>A lab report is data. Data without understanding is anxiety. Understanding without guidance is frustrating. The app tries to close all three gaps at once — and to do it in a way that’s practical, grounded, and honest about what AI can and can’t reliably tell you.</p>
+<p>Try it : <a href="https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/">Health Advisor</a> More at <strong><a href="https://humanyantra.in">humanyantra.in</a></strong></p>
+<p>A note on limitations: This app is for informational and educational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. AI interpretations may have limitations — particularly with scanned, image-heavy, or non-standard report formats. The features including ECG analysis features are experimental. Always consult a qualified healthcare professional before making any health decisions based on this app.</p>
+</article>
+<p style="max-width: 760px; margin: 56px 0 0; padding-top: 24px; border-top: 1px solid #E3E1DA; font-size: 16px;"><a href="/blogs.html">← All blogs</a></p>
+</section>
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="/community.html">Community</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>

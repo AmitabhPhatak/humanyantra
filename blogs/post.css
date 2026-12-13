@@ -1,0 +1,28 @@
+/* Shared styles for blog posts in /blogs/. Pages also use the site's inline header and footer. */
+body{margin:0;background:#F6F5F1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+img{max-width:100%;height:auto}
+a{color:#0B5E55}a:hover{color:#07433D}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+:focus-visible{outline:3px solid #B4520F;outline-offset:2px}
+.post{max-width:760px}
+.post p,.post li{font-size:18px;line-height:1.7;color:#3A3D48}
+.post p{margin:0 0 20px}
+.post h2{margin:48px 0 14px;font-size:28px;line-height:1.2;color:#15171F}
+.post h3{margin:36px 0 10px;font-size:22px;line-height:1.25;color:#15171F}
+.post ul,.post ol{margin:0 0 20px;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.post li p{margin:0}
+.post strong{color:#15171F}
+.post .lede{font-size:21px;line-height:1.55;color:#15171F}
+.post blockquote{margin:0 0 24px;padding:4px 0 4px 20px;border-left:3px solid #0B5E55}
+.post blockquote p{margin:0 0 12px}
+.post blockquote p:last-child{margin:0}
+.post hr{border:0;border-top:1px solid #E3E1DA;margin:40px 0}
+.post code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.88em;background:#EFEDE6;border-radius:5px;padding:1px 5px}
+.post pre{margin:0 0 24px;padding:16px 18px;background:#15171F;color:#F6F5F1;border-radius:12px;overflow-x:auto;line-height:1.55}
+.post pre code{background:none;padding:0;color:inherit;font-size:14px;white-space:pre}
+.post .tbl{overflow-x:auto;margin:0 0 24px}
+.post table{border-collapse:collapse;width:100%;background:#FFFFFF;border:1px solid #E3E1DA;font-size:16px;line-height:1.5}
+.post th,.post td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #E3E1DA;color:#3A3D48}
+.post th{background:#EFEDE6;color:#15171F;font-weight:600}
