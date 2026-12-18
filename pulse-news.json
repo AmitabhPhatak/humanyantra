@@ -1,5 +1,69 @@
 [
   {
+    "id": "bajaj-vaani-speech",
+    "date": "2026-12-16",
+    "topic": "Languages",
+    "title": "A lender backs a small Indian speech-AI startup",
+    "summary": "Bajaj Finance has put $1 million into Bengaluru's Vaani AI Research, which is building its own speech models and live voice systems for many languages. Vaani says it covers more than 22 Indian languages and needs far less recorded speech to train than rival models, though those are the company's own claims. Bajaj says speech AI can help bring financial services to people who find apps and forms hard to use.",
+    "why": "For millions of Indians, speaking is easier than typing or reading English forms. If lenders can talk to customers in their own language, more people can understand a loan before signing, but the quality has to hold up on real calls.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-news/bajaj-finance-invests-1-million-in-vaani-ai-to-build-multilingual-speech-models"
+  },
+  {
+    "id": "modi-g20-compute",
+    "date": "2026-12-15",
+    "topic": "Global stage",
+    "title": "India proposes shared AI computing for the Global South at the G20",
+    "summary": "At the G20 leaders' summit in Miami, Prime Minister Narendra Modi proposed an AI compute access partnership, in which governments and tech companies would give computing credits to researchers and startups in developing countries. He said India would offer computing facilities, datasets and models, and also suggested AI training for young people, a G20 startup fund and concrete steps towards child-safe AI. These are proposals for now, with no amounts or timelines announced.",
+    "why": "Access to expensive computing is one of the biggest barriers for small AI teams in India and other developing countries. If other G20 members sign on, students and startups could get credits they can't afford today, but it depends on what is actually agreed.",
+    "source": "NewKerala (ANI)",
+    "url": "https://www.newkerala.com/news/a/human-welfare-should-remain-centre-ai-progress-pm-646.htm"
+  },
+  {
+    "id": "allahabad-hc-speech-to-text",
+    "date": "2026-12-15",
+    "topic": "Policy",
+    "title": "Court tells UP Police to use speech-to-text AI for witness statements",
+    "summary": "In an order dated 2 December and reported this week, Justice Arun Kumar Singh Deshwal of the Allahabad High Court told Uttar Pradesh Police to start using the National Informatics Centre's existing speech-to-text tool to record witness statements during investigations, without delay. The court also said investigators must get DNA reports matching blood on weapons with the accused and the victim. The state is due to report on compliance at a hearing on 22 December.",
+    "why": "What a witness actually said can decide a criminal case, and handwritten police notes are often disputed. Recording statements with speech-to-text could make them more accurate, as long as people can check the transcript in their own language.",
+    "source": "LawBeat",
+    "url": "https://lawbeat.in/news-updates/allahabad-high-court-directs-up-police-to-use-ai-for-witness-statements-mandates-dna-matching-1660842",
+    "build": "A simple app that lets a person record their complaint in their own language, then gives them a clean typed copy to read, correct and carry to the police station.",
+    "idea": "ideas.html#idea-complaint-copy"
+  },
+  {
+    "id": "aiims-ai-tools",
+    "date": "2026-12-15",
+    "topic": "Health",
+    "title": "AIIMS Delhi shows its home-grown health AI tools",
+    "summary": "During Health Minister J.P. Nadda's review of AIIMS New Delhi, its Centre for AI demonstrated tools it built: a mammography app the government says is used in four medical colleges, Madhunetra AI for spotting diabetic eye damage, a chat-based app to help people quit tobacco, and AI for skin conditions including leprosy. The government release calls them clinically validated, but it gives few deployment details, and independent evidence on how well they work in everyday clinics is still needed.",
+    "why": "Screening for breast cancer and diabetic eye disease often reaches small towns late or not at all. Tools built inside a public hospital could be cheaper to spread, if they prove reliable outside AIIMS.",
+    "source": "PIB (Ministry of Health and Family Welfare)",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2350013"
+  },
+  {
+    "id": "elevenlabs-karnataka",
+    "date": "2026-12-14",
+    "topic": "Startups",
+    "title": "Free voice-AI credits for 1,000 Karnataka startups",
+    "summary": "ElevenLabs, the voice AI company, has opened its first India office in Bengaluru and signed a second agreement with the Karnataka government. Over the next 12 months it will give free platform credits to up to 1,000 Karnataka startups for voice agents, speech and transcription, with joint masterclasses planned. The company says Indian-language agents now make up nearly half of its agent minutes in India; eligibility rules for the credits have not been published yet.",
+    "why": "Building a voice assistant in Kannada, Hindi or Tamil usually costs money small teams don't have. Free credits let a startup or student team test a voice idea with real users before spending anything.",
+    "source": "Inc42",
+    "url": "https://inc42.com/buzz/elevenlabs-opens-first-india-office-in-bengaluru/",
+    "build": "A voice line for a small shop or clinic that answers common calls in Kannada or Hindi, such as timings, prices and order status, when the owner is busy or closed.",
+    "idea": "ideas.html#idea-shop-voice-line"
+  },
+  {
+    "id": "nvidia-ltn-compute",
+    "date": "2026-12-14",
+    "topic": "Infrastructure",
+    "title": "Nvidia buys a stake in L&T's AI computing arm",
+    "summary": "Nvidia is investing about ₹219 crore for a 14% stake in LTN Compute, the AI data-centre unit of Larsen & Toubro, according to L&T's filing. L&T's Vyoma.AI keeps about 86% and control of the board, and is putting in about ₹1,239 crore more of its own. The deal is still subject to the usual conditions, and LTN Compute won a large order to deploy Nvidia chips in November.",
+    "why": "More Indian-owned AI computing capacity can mean lower costs and data kept in the country for startups, colleges and government services. It also shows how closely Indian infrastructure is tied to one American chip maker.",
+    "source": "Business Recorder (Reuters)",
+    "url": "https://www.brecorder.com/news/40453575"
+  },
+  {
     "id": "gnani-evon-3-5",
     "date": "2026-12-03",
     "topic": "Languages",
