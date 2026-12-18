@@ -1,34 +1,6 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-18",
   "events": [
-    {
-      "dates": "8–9 Dec",
-      "name": "BGLS AI Conference",
-      "where": "Bengaluru",
-      "what": "Where AI meets law, governance and industry.",
-      "url": "https://allai.events/event/bgls-ai-conference-2026-bengaluru"
-    },
-    {
-      "dates": "9–10 Dec",
-      "name": "GAINS AI Engineering Conference India",
-      "where": "Bengaluru",
-      "what": "Two days on building and shipping AI systems, for engineers.",
-      "url": "https://dev.events/conferences/great-international-ai-native-summit-gains-l-kceytw"
-    },
-    {
-      "dates": "11–12 Dec",
-      "name": "NIELIT Conclave on Bio-AI",
-      "where": "Guwahati",
-      "what": "Two days on where biology and AI meet, from NIELIT, the electronics ministry's training institute.",
-      "url": "https://allai.events/event/1st-international-conclave-of-nielit-on-bio-ai"
-    },
-    {
-      "dates": "12 Dec",
-      "name": "TechAI India Summit",
-      "where": "Ahmedabad",
-      "what": "One-day summit on AI, technology and investment, for founders and business leaders.",
-      "url": "https://allai.events/event/techai-india-summit--ahmedabad-2026"
-    },
     {
       "dates": "18–20 Dec",
       "name": "Odisha AI Conference (OAIC 2026)",
@@ -38,31 +10,73 @@
     },
     {
       "dates": "19 Dec",
-      "name": "AI Vibeathon 1.0",
-      "where": "Delhi NCR",
-      "what": "Free one-day AI hackathon for students, teams of up to four. Apply by 17 Dec.",
-      "url": "https://techsnap.in/hackathons/ai-vibeathon-1-0-7f86c229"
+      "name": "National Humain AI Hackathon",
+      "where": "New Delhi · Dr. Ambedkar International Centre",
+      "what": "One-day, in-person AI hackathon aimed at students.",
+      "url": "https://allai.events/event/national-humain-ai-hackathon"
     },
     {
       "dates": "19 Dec",
+      "name": "Gemini 4 Build Day",
+      "where": "Bengaluru",
+      "what": "A day of building with Google's Gemini models, run by OSCode with Google for Developers.",
+      "url": "https://allai.events/event/gemini-4-build-day"
+    },
+    {
+      "dates": "19–20 Dec",
       "name": "Goa AI Governance Hackathon",
-      "where": "Goa",
-      "what": "Free hackathon on using AI for governance.",
-      "url": "https://techsnap.in/hackathons/goa-ai-governance-hackathon-52c948f0"
+      "where": "Panaji",
+      "what": "In-person hackathon on using AI for governance.",
+      "url": "https://allai.events/event/goa-ai-governance-hackathon"
+    },
+    {
+      "dates": "26 Dec",
+      "name": "JarvisLabs x Tamilpreneur Buildathon",
+      "where": "Online",
+      "what": "Online build day with up to ₹5 lakh in computing credits on offer.",
+      "url": "https://allai.events/event/jarvislabs-x-tamilpreneur-buildathon"
+    },
+    {
+      "dates": "26–27 Dec",
+      "name": "iQOO Builders Cup, India Edition",
+      "where": "Bengaluru",
+      "what": "In-person hackathon run with Reskilll.",
+      "url": "https://allai.events/event/iqoo-builders-cup--india-edition"
     },
     {
       "dates": "Until 31 Dec",
       "name": "Lexatron India 2027 (registration)",
-      "where": "Online, then New Delhi",
-      "what": "Free AI hackathon for law students, no coding needed. Teams of 2–3; registration closes 31 Dec.",
-      "url": "https://www.republicworld.com/initiatives/lexatron-india-2027-a-one-of-a-kind-ai-hackathon-for-india-s-law-students-2026-11-30-142246"
+      "where": "Online, then Delhi NCR",
+      "what": "Free AI hackathon for law students, no coding needed. Registration closes 31 Dec.",
+      "url": "https://techsnap.in/hackathons/lexatron-india-2027-ai-hackathon-ee15ba1c"
     },
     {
-      "dates": "2 Jan",
+      "dates": "2–3 Jan",
       "name": "Hack For Tomorrow 2026",
       "where": "Kochi · Government Model Engineering College",
-      "what": "Free student hackathon.",
-      "url": "https://techsnap.in/hackathons/hack-for-tomorrow-2026-f4f7f0df"
+      "what": "24-hour inter-college student hackathon, part of the Excel tech fest.",
+      "url": "https://allai.events/event/hack-for-tomorrow-2026"
+    },
+    {
+      "dates": "9–10 Jan",
+      "name": "Goa AI Hackathon 2027",
+      "where": "Goa",
+      "what": "24-hour build across five AI tracks, run by AICNI. Ticket price is on the organiser's site.",
+      "url": "https://allai.events/event/goa-ai-hackathon"
+    },
+    {
+      "dates": "15–16 Jan",
+      "name": "CodeBuild 2.0",
+      "where": "New Delhi · Delhi Technological University",
+      "what": "24-hour in-person hackathon.",
+      "url": "https://allai.events/event/codebuild-20"
+    },
+    {
+      "dates": "16 Jan",
+      "name": "Genisys agentic AI hackathon",
+      "where": "Jaipur",
+      "what": "In-person hackathon on building AI agents.",
+      "url": "https://techsnap.in/hackathons/genisys-world-s-largest-agentic-ai-hackathon-2ed71183"
     }
   ]
 }
