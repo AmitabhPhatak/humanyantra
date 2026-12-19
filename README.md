@@ -1,6 +1,6 @@
 # HumanYantra site
 
-Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse), consciousness (standalone write-up, no longer linked from Ideas), blogs (with one page per post in blogs/), pulse (India AI Pulse), principles, thanks.
+Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse), consciousness (standalone write-up, no longer linked from Ideas), blogs (with one page per post in blogs/), pulse (India AI Pulse, including the Indian datasets, models and resources section), principles, thanks.
 Old URLs (mentor, heritage, read) redirect via netlify.toml.
 
 ## Deploy on Netlify
@@ -58,3 +58,7 @@ Global stories use the topic "World": 2–3 a week, only when the "why" can say 
 In the weekly email they go in a "From the world, for India" section after the India stories.
 Weekly email versions for Substack live in pulse/email-YYYY-MM-DD.html.
 
+
+
+## Navigation
+Top nav order: Blogs, India AI Pulse, Ideas, Principles, Toolkit, Build & Community. Build & Community is one tab: Problems, Build and Community stay as three pages with a shared sub-nav (`#involve-subnav`) under the header. Indian datasets, models and resources live on pulse.html (`#india-resources`). When changing the nav, update every page including blogs/*.html (links there start with `/`).
