@@ -61,4 +61,4 @@ Weekly email versions for Substack live in pulse/email-YYYY-MM-DD.html.
 
 
 ## Navigation
-Top nav order: Blogs, India AI Pulse, Ideas, Principles, Toolkit, Build & Community. Build & Community is one tab: Problems, Build and Community stay as three pages with a shared sub-nav (`#involve-subnav`) under the header. Indian datasets, models and resources live on pulse.html (`#india-resources`). When changing the nav, update every page including blogs/*.html (links there start with `/`).
+Top nav order: Ideas, India AI Pulse, Build & Community, Blogs, Toolkit, Principles (ideation first, publication and distribution second). Build & Community is one tab: Problems, Build and Community stay as three pages with a shared sub-nav (`#involve-subnav`) under the header. Indian datasets, models and resources live on pulse.html (`#india-resources`). When changing the nav, update every page including blogs/*.html (links there start with `/`).

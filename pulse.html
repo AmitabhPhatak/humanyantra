@@ -25,12 +25,12 @@ input,select,textarea{font:inherit}
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
 </a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
-<a href="blogs.html" style="color: #3A3D48; text-decoration: none;">Blogs</a>
-<a href="pulse.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">India AI Pulse</a>
 <a href="ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
-<a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
-<a href="toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+<a href="pulse.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">India AI Pulse</a>
 <a href="build.html" style="color: #3A3D48; text-decoration: none;">Build &amp; Community</a>
+<a href="blogs.html" style="color: #3A3D48; text-decoration: none;">Blogs</a>
+<a href="toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+<a href="principles.html" style="color: #3A3D48; text-decoration: none;">Principles</a>
 </nav>
 </header>
 <section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 32px;">
@@ -154,7 +154,7 @@ input,select,textarea{font:inherit}
   var items=[],topic='All';
   function card(n){
     var u=safe(n.url), idea=local(n.idea);
-    return '<article class="nc" id="'+esc(n.id)+'"><div class="top"><span class="tag">'+esc(n.topic)+'</span><span class="dt">'+esc(n.when||fmt(n.date))+'</span></div>'+
+    return '<article class="nc" id="'+esc(n.id)+'"><div class="top"><span style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">'+esc(n.topic)+'</span>'+(idea?'<span class="tag" style="background:#FBEBDD;color:#8A3D08;">Became an idea</span>':'')+'</span><span class="dt">'+esc(n.when||fmt(n.date))+'</span></div>'+
       '<h3>'+esc(n.title)+'</h3><p>'+esc(n.summary)+'</p><p class="why"><b>Why it matters:</b> '+esc(n.why)+'</p>'+
       (n.build?'<p class="why bi"><b>Build idea:</b> '+esc(n.build)+(idea?' <a href="'+esc(idea)+'">See it in Ideas →</a>':'')+'</p>':'')+
       (u?'<a class="src" href="'+esc(u)+'">Read at '+esc(n.source)+' →</a>':'')+'</article>';
