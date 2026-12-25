@@ -1,40 +1,19 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "events": [
-    {
-      "dates": "18–20 Dec",
-      "name": "Odisha AI Conference (OAIC 2026)",
-      "where": "Bhubaneswar · SOA University",
-      "what": "Theme: sovereignty in AI. A student AI/ML workshop runs on 18 Dec, before the main conference.",
-      "url": "https://www.oaic.in/"
-    },
-    {
-      "dates": "19 Dec",
-      "name": "National Humain AI Hackathon",
-      "where": "New Delhi · Dr. Ambedkar International Centre",
-      "what": "One-day, in-person AI hackathon aimed at students.",
-      "url": "https://allai.events/event/national-humain-ai-hackathon"
-    },
-    {
-      "dates": "19 Dec",
-      "name": "Gemini 4 Build Day",
-      "where": "Bengaluru",
-      "what": "A day of building with Google's Gemini models, run by OSCode with Google for Developers.",
-      "url": "https://allai.events/event/gemini-4-build-day"
-    },
-    {
-      "dates": "19–20 Dec",
-      "name": "Goa AI Governance Hackathon",
-      "where": "Panaji",
-      "what": "In-person hackathon on using AI for governance.",
-      "url": "https://allai.events/event/goa-ai-governance-hackathon"
-    },
     {
       "dates": "26 Dec",
       "name": "JarvisLabs x Tamilpreneur Buildathon",
       "where": "Online",
       "what": "Online build day with up to ₹5 lakh in computing credits on offer.",
       "url": "https://allai.events/event/jarvislabs-x-tamilpreneur-buildathon"
+    },
+    {
+      "dates": "26 Dec",
+      "name": "DevFest Vizag 2026",
+      "where": "Visakhapatnam · VMRDA Children's Arena",
+      "what": "Developer conference run by Google Developer Group Vizag.",
+      "url": "https://allai.events/event/devfest-vizag-2026"
     },
     {
       "dates": "26–27 Dec",
@@ -58,11 +37,25 @@
       "url": "https://allai.events/event/hack-for-tomorrow-2026"
     },
     {
+      "dates": "3 Jan",
+      "name": "Code Conquest, Shaastra 2027",
+      "where": "Chennai · IIT Madras",
+      "what": "Coding contest at IIT Madras's student tech festival.",
+      "url": "https://techsnap.in/hackathons/code-conquest-shaastra-2027-iit-madras-7ff721c2"
+    },
+    {
       "dates": "9–10 Jan",
       "name": "Goa AI Hackathon 2027",
       "where": "Goa",
-      "what": "24-hour build across five AI tracks, run by AICNI. Ticket price is on the organiser's site.",
-      "url": "https://allai.events/event/goa-ai-hackathon"
+      "what": "24-hour build across five AI tracks for teams of 2–4, run by AICNI. Paid pass; the organiser's page also says registration may be closed, so check first.",
+      "url": "https://www.aicni.in/hackathon-goa"
+    },
+    {
+      "dates": "9–10 Jan",
+      "name": "World Models Overnight Hackathon",
+      "where": "Bengaluru",
+      "what": "Overnight hackathon focused on training AI models.",
+      "url": "https://allai.events/event/world-models-overnight-hackathon"
     },
     {
       "dates": "15–16 Jan",
@@ -77,6 +70,27 @@
       "where": "Jaipur",
       "what": "In-person hackathon on building AI agents.",
       "url": "https://techsnap.in/hackathons/genisys-world-s-largest-agentic-ai-hackathon-2ed71183"
+    },
+    {
+      "dates": "17 Jan",
+      "name": "BYOA: Bring Your Own Agent",
+      "where": "Bhopal",
+      "what": "Community meetup on building AI agents, run by GDG Cloud Bhopal.",
+      "url": "https://allai.events/event/byoa-bring-your-own-agent"
+    },
+    {
+      "dates": "21 Jan",
+      "name": "Mozilla CHRIST Human Scale AI Buildathon",
+      "where": "Delhi NCR · CHRIST University",
+      "what": "Eight-hour AI build event with a ₹3.5 lakh prize pool.",
+      "url": "https://hackindia.org/2027/mozilla-christ-human-scale-ai-buildathon-2026"
+    },
+    {
+      "dates": "23 Jan",
+      "name": "Builders & Brews: Hack Edition Delhi",
+      "where": "New Delhi",
+      "what": "Community hack evening for AI builders.",
+      "url": "https://allai.events/event/builders--brews-hack-edition-delhi"
     }
   ]
 }
