@@ -6,8 +6,8 @@ Old URLs (mentor, heritage, read) redirect via netlify.toml.
 ## Deploy on Netlify
 1. Netlify > Add new site > Deploy manually, and drag this folder in (or connect the GitHub repo, publish directory `/`).
 2. Point humanyantra.in at the site under Domain management (update DNS at GoDaddy).
-3. Netlify > Forms > enable form detection, then redeploy once. Two Netlify forms remain:
-   propose-a-tool and submit-an-article (both still reviewed by hand).
+3. Netlify > Forms > enable form detection, then redeploy once. Three Netlify forms:
+   propose-a-tool, submit-an-article and ai-consultation-feedback (all read by hand).
 4. Forms > Form notifications > add an email alert so you see each submission.
 
 Spam: each form has a hidden honeypot field. Netlify's free tier allows 100 submissions a month.
@@ -51,7 +51,7 @@ India AI Pulse editions stay on pulse.html and are not listed under Blogs.
 ## India AI Pulse
 pulse.html is a running news feed, newest first, rendered from `pulse-news.json`. Each story has
 id, date (YYYY-MM-DD), topic, title, summary, why, source, url, and optionally when (display date),
-build (build idea), idea (link to its Ideas card) and key (true = shown in Key stories).
+build (build idea), idea (link to its Ideas card), blog (link to a related post) and key (true = shown in Key stories).
 Upcoming events live in `pulse-events.json` and are replaced each week.
 Global stories use the topic "World": 2–3 a week, only when the "why" can say plainly what changes for people in India.
 "Global stage" is for global companies or forums acting in India; "World" is for things that happen elsewhere but reach India.
