@@ -1,5 +1,89 @@
 [
   {
+    "id": "meity-ai-rules-consultation",
+    "date": "2026-12-24",
+    "topic": "Policy",
+    "title": "The government asks the public how AI should be regulated",
+    "summary": "The Ministry of Electronics and IT (MeitY) has released a consultation paper on regulating AI and is inviting comments from companies, startups, researchers and the public until 31 January 2027. It weighs options from enforcing existing laws better to a dedicated AI law, proposes an AI Safety Institute and an AI Safety Fund, and asks how to handle AI agents that make payments, share personal data or give consent on someone's behalf. The paper says it is not a final government decision, and it contains no draft law or penalties yet.",
+    "why": "Rules written now will decide who is responsible when an AI tool cheats, leaks data or pays the wrong person, and how much paperwork small builders face. Anyone can comment before 31 January, so students, startups and small businesses can be heard, not only big companies.",
+    "source": "Inc42",
+    "url": "https://inc42.com/buzz/meity-proposes-rules-for-ai-agents-making-payments-sharing-data",
+    "build": "A simple guide that explains the consultation's questions in Hindi, Tamil and other Indian languages and helps a person write and send their own comment before the deadline.",
+    "idea": "ideas.html#idea-ai-rules-say"
+  },
+  {
+    "id": "indiaai-data-labs-status",
+    "date": "2026-12-24",
+    "topic": "Public money",
+    "title": "Only 27 of 244 planned IndiaAI training labs are open",
+    "summary": "Replying in the Lok Sabha, Minister of State Jitin Prasada said 244 IndiaAI Data and AI Labs have been set up across 23 states and union territories at ITIs, polytechnics and NIELIT centres, mainly in smaller cities. Only 27, all at NIELIT centres, are running, with courses such as data annotation and data curation; the other 217 are still in procurement after ₹42.80 crore was released to states. Each lab gets about ₹69 lakh over three years.",
+    "why": "These labs are meant to give young people outside big cities entry-level AI jobs skills. Until the remaining labs open, most of that promise is on paper, so students near an ITI or polytechnic should ask when theirs will start.",
+    "source": "IANS",
+    "url": "https://ianslive.in/indiaai-mission-establishes-244-data-and-ai-labs-to-prepare-ai-ready-talent--20261224111435"
+  },
+  {
+    "id": "sarvam-fy26-results",
+    "date": "2026-12-24",
+    "topic": "Startups",
+    "title": "Sarvam AI's accounts show what building Indian models costs",
+    "summary": "Filings for the year to March 2026 show Sarvam AI's revenue rose to about ₹45 crore from ₹1.5 crore, while its loss grew to about ₹366 crore. Spending on GPUs and computing infrastructure jumped to about ₹340 crore, and government grants made up more than ₹104 crore of its income. The company also has a ₹130 crore IndiaAI term loan.",
+    "why": "Training models for Indian languages from scratch is very expensive, and public money is carrying much of the cost. Whether companies like Sarvam can earn enough to keep going will decide if India has home-grown alternatives to foreign models.",
+    "source": "Elets CIO",
+    "url": "https://cio.eletsonline.com/artificial-intelligence/sarvam-ai-fy26-revenue-loss/77423/"
+  },
+  {
+    "id": "chatgpt-india-largest",
+    "date": "2026-12-22",
+    "topic": "Global stage",
+    "title": "OpenAI says India is now ChatGPT's biggest market",
+    "summary": "In its first public benefit impact report, OpenAI says India had more weekly ChatGPT users than any other country as of September 2026, out of more than 1.2 billion weekly users worldwide, most of them on the free tier. The report also points to education deals with IIM Ahmedabad, AIIMS New Delhi and Manipal covering more than 100,000 ChatGPT Edu licences. These are OpenAI's own figures, and it did not give a user count for India.",
+    "why": "Millions of Indians now use a foreign AI tool every week for study, work and health questions. That gives India weight in how these tools treat Indian languages, prices and data, and it raises the stakes for Indian-built alternatives.",
+    "source": "Business Standard",
+    "url": "https://www.business-standard.com/technology/artificial-intelligence/india-chatgpt-s-largest-market-by-weekly-active-users-openai-report-126122200004_1.html"
+  },
+  {
+    "id": "esanjeevani-ai-cdss",
+    "date": "2026-12-22",
+    "topic": "Health",
+    "title": "AI help for doctors added to the government's telemedicine service",
+    "summary": "A clinical decision support tool built by AIIMS Rishikesh with Wadhwani AI and C-DAC Mohali has been added to eSanjeevani, the national free telemedicine platform. It asks patients and health workers structured symptom questions in 12 Indian languages, then suggests possible diagnoses and which outpatient department to go to; doctors keep the final say. The developers report about 90% accuracy for its top three suggestions in testing and cite a published implementation study, but independent evidence on how it performs in everyday consultations is still needed.",
+    "why": "eSanjeevani is often the first doctor a patient in a small town or village can reach. A tool that collects symptoms properly in the patient's own language could make short teleconsultations safer, if it holds up outside testing.",
+    "source": "eHealth (Elets)",
+    "url": "https://ehealth.eletsonline.com/2026/12/esanjeevani-aiims-rishikesh-ai-cdss/"
+  },
+  {
+    "id": "ap-ai-tutor-schools",
+    "date": "2026-12-22",
+    "topic": "Education",
+    "title": "Andhra Pradesh plans an AI tutor in every government school",
+    "summary": "At a parent-teacher meeting in Kurnool district, Chief Minister N. Chandrababu Naidu launched the Bodhan AI Tutor, which runs through classroom smart boards, and said it will reach all state schools from the academic year starting June 2027. He also said 3,000 more teacher posts will be filled, though reports differ on when. No details on cost or how the tutor's results will be measured have been published.",
+    "why": "An AI tutor could give extra practice to children whose parents can't afford tuition, but only if it works in their language and supports teachers rather than replacing them. Hiring more teachers alongside it is the right signal.",
+    "source": "Deccan Chronicle",
+    "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/naidu-announces-recruitment-of-3000-teachers-ai-tutors-in-schools-2016416"
+  },
+  {
+    "id": "pymilvus-supply-chain",
+    "date": "2026-12-22",
+    "topic": "World",
+    "title": "A popular AI developer library briefly shipped a password stealer",
+    "summary": "Version 3.0.6 of PyMilvus, the official Python library for the Milvus vector database, was published to PyPI with hidden code that tried to collect cloud keys, passwords and settings for AI coding tools. It was live for about half an hour before being pulled, and security firms say a bug appears to have stopped the data from being sent. They advise staying on 3.0.5, rebuilding affected environments and changing any keys on machines that installed 3.0.6.",
+    "why": "Many Indian students and startups build AI apps with open-source libraries like this one. Pinning versions and keeping cloud keys out of laptops and shared notebooks protects you and your users when a trusted package is hijacked.",
+    "source": "Socket",
+    "url": "https://socket.dev/blog/pymilvus-compromise"
+  },
+  {
+    "id": "kapture-kalam-asr",
+    "date": "2026-12-21",
+    "topic": "Languages",
+    "title": "A small, free speech-to-text model for Hindi and Hinglish",
+    "summary": "Bengaluru's Kapture CX has released Kalam, a 74-million-parameter speech recognition model for Hindi, Indian English and Hinglish that runs on ordinary computer processors without a GPU. The company says it trained Kalam on about 55,000 hours of Indian speech, including noisy and phone-quality audio, and that it beats OpenAI's Whisper-base of the same size on Hindi tests; these are its own results. It is free to download for research, so check the licence before using it in a product.",
+    "why": "Most Indian businesses take orders and complaints over the phone in mixed Hindi and English. A small model that runs on a basic laptop makes it cheaper for students and small teams to turn those calls into text, without sending audio abroad.",
+    "source": "CXOToday",
+    "url": "https://cxotoday.com/media-coverage/kapture-cx-launches-kalam-an-ai-speech-recognition-model-built-for-india/",
+    "build": "A phone-order notebook for a kirana shop or small supplier: record the customer's order in Hindi or Hinglish and get a clean typed list of items and quantities to check and pack.",
+    "idea": "ideas.html#idea-phone-order-notebook"
+  },
+  {
     "id": "bajaj-vaani-speech",
     "date": "2026-12-16",
     "topic": "Languages",
