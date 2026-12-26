@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanYantra · Health</title>
+<meta name="description" content="Check today's air quality, open Medapp for your family's lab reports, and read evidence-labelled articles on complementary and everyday health.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#0B5E55}a:hover{color:#07433D}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+input,select,textarea{font:inherit}
+</style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}:focus-visible{outline:3px solid #B4520F;outline-offset:2px}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
+<a href="pulse.html" style="color: #3A3D48; text-decoration: none;">India AI Pulse</a>
+<a href="health.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Health</a>
+<a href="build.html" style="color: #3A3D48; text-decoration: none;">Build &amp; Community</a>
+<a href="blogs.html" style="color: #3A3D48; text-decoration: none;">Blogs</a>
+<a href="toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+</nav>
+</header>
+<main>
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 24px;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">Health</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 860px;">Everyday health, with the evidence shown.</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 720px;">Check today's air, keep your family's lab reports in one place, and read plain-language articles that say how strong the evidence is. For preventive care and healthy living, not diagnosis.</p>
+</section>
+
+<section aria-labelledby="aqi-h" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: stretch;">
+<div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px;">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #575B67;">Air quality today</p>
+<h2 id="aqi-h" style="margin: 0 0 16px; font-size: 24px;">How is the air in <span id="aqi-city">Navi Mumbai</span>?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+<label for="aqi-select" style="position:absolute;left:-9999px;">Choose a city</label>
+<select id="aqi-select" style="padding: 10px 12px; border: 1px solid #C9C7BE; border-radius: 12px; background: #FFFFFF; font-size: 15px;">
+<option value="19.0330,73.0297,Navi Mumbai">Navi Mumbai</option><option value="19.0760,72.8777,Mumbai">Mumbai</option><option value="18.5204,73.8567,Pune">Pune</option><option value="28.6139,77.2090,Delhi">Delhi</option><option value="12.9716,77.5946,Bengaluru">Bengaluru</option><option value="17.3850,78.4867,Hyderabad">Hyderabad</option><option value="13.0827,80.2707,Chennai">Chennai</option><option value="22.5726,88.3639,Kolkata">Kolkata</option><option value="23.0225,72.5714,Ahmedabad">Ahmedabad</option>
+</select>
+<form id="aqi-form" style="display: flex; gap: 8px;"><label for="aqi-q" style="position:absolute;left:-9999px;">Search another city</label><input id="aqi-q" type="text" placeholder="Another city" style="padding: 10px 12px; border: 1px solid #C9C7BE; border-radius: 12px; font-size: 15px; width: 150px;"><button type="submit" style="padding: 10px 16px; border: 0; border-radius: 12px; background: #0B5E55; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer;">Go</button></form>
+</div>
+<div id="aqi-out" aria-live="polite">
+<p style="margin:0;color:#575B67;">Loading air quality...</p>
+</div>
+<p style="margin: 18px 0 0; font-size: 13px; color: #575B67;">Source: Open-Meteo air-quality model, shown on the US AQI scale. It is a model estimate, not a local sensor reading. India's official index uses different breakpoints.</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #575B67;">Our tool</p>
+<h2 style="margin: 0; font-size: 24px;">Medapp: your family's lab reports in one place</h2>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.55; color: #3A3D48;">
+<li>Upload a report and see which markers are out of range, in plain language.</li>
+<li>Track markers over time across reports, for each family member.</li>
+<li>Log weight and blood pressure, and keep a medicine list.</li>
+<li>Ask questions in chat and get reminders when tests are due.</li>
+</ul>
+<a href="https://remedies-hxzwsywbjbmetgmzvuhrn6.streamlit.app/" target="_blank" rel="noopener" style="align-self: flex-start; background: #0B5E55; color: #FFFFFF; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 16px;">Open Medapp ↗</a>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #575B67;">Free. It opens in its own tab and you sign in with your own account. Medapp is an early-stage tool: upload only what you are comfortable storing online. It does not diagnose, and may take a few seconds to wake up.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 24px;">
+<h2 style="margin: 0; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.01em;">Health articles</h2>
+<p style="margin: 14px 0 28px; font-size: 18px; line-height: 1.6; color: #3A3D48; max-width: 720px;">Each article carries an evidence label and its sources. Complementary approaches are treated as things to investigate, not proven cures.</p>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<details id="air-quality" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 0; overflow: hidden;">
+<summary style="list-style: none; cursor: pointer; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3; flex: 1 1 320px;">Air quality and your lungs: what the number means</span><span style="display:inline-block;font-size:13px;font-weight:600;color:#0B5E55;background:#E3F1EE;padding:5px 12px;border-radius:999px;white-space:nowrap;">Established guidance</span>
+<span style="flex-basis: 100%; font-size: 16px; line-height: 1.55; color: #3A3D48;">The AQI turns pollution readings into a colour and a plain action. Here is how to read it and what to do at each level. <span style="color:#0B5E55;font-weight:600;">Read more ▾</span></span>
+</summary>
+<div style="padding: 0 28px 28px; font-size: 16px; line-height: 1.65; color: #15171F; max-width: 760px;">
+<p style="margin:14px 0 0;">The Air Quality Index (AQI) is a single colour-coded number for the day. The breakpoints between categories are set from reviews of the health evidence, and the highest reading among the pollutants measured becomes the day's number.</p><h3 style="margin:22px 0 0;font-size:18px;">The bands (US AQI, as shown above)</h3><ul style="margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;"><li><b>0–50 Good.</b> No action needed.</li><li><b>51–100 Moderate.</b> Fine for most people; unusually sensitive people may want to cut back on long or heavy exertion.</li><li><b>101–150 Unhealthy for sensitive groups.</b> People with heart or lung disease, older adults and children should reduce prolonged or heavy outdoor exertion.</li><li><b>151–200 Unhealthy.</b> Sensitive groups should avoid long or intense outdoor activity; everyone else should cut down and take more breaks.</li><li><b>201–300 Very unhealthy.</b> Sensitive groups should avoid outdoor activity; everyone else should limit it.</li><li><b>301 and above: hazardous.</b> Health warning of emergency conditions.</li></ul><h3 style="margin:22px 0 0;font-size:18px;">What this means for you</h3><p style="margin:14px 0 0;">On a bad day, move exercise indoors or to a time when air is better, keep windows closed during peaks, and watch for coughing, wheeze or breathlessness. If you have asthma, COPD, heart disease or are pregnant, ask your doctor what level should change your plans.</p><h3 style="margin:22px 0 0;font-size:18px;">A caveat on numbers</h3><p style="margin:14px 0 0;">India's official index uses different breakpoints from the US scale shown on this page, so the same air can score differently. Treat the number as a guide, and check local sensors when it matters.</p>
+<p style="margin:18px 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#575B67;">Sources</p><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#3A3D48;"><li><a href="https://www.epa.gov/node/62913/" rel="noopener">US EPA: What is the Air Quality Index?</a></li><li><a href="https://www.epa.gov/node/297112" rel="noopener">US EPA: Communicating air quality conditions</a></li><li><a href="https://www3.epa.gov/airnow/mobile/AQItable.htm" rel="noopener">AirNow: AQI levels and what you can do</a></li></ul>
+</div>
+</details>
+<details id="lab-reports" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 0; overflow: hidden;">
+<summary style="list-style: none; cursor: pointer; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3; flex: 1 1 320px;">Reading your lab report without panic</span><span style="display:inline-block;font-size:13px;font-weight:600;color:#3A3D48;background:#ECEBE5;padding:5px 12px;border-radius:999px;white-space:nowrap;">Explainer</span>
+<span style="flex-basis: 100%; font-size: 16px; line-height: 1.55; color: #3A3D48;">A flag on a lab report is a prompt for a question, not a diagnosis. How to read one calmly. <span style="color:#0B5E55;font-weight:600;">Read more ▾</span></span>
+</summary>
+<div style="padding: 0 28px 28px; font-size: 16px; line-height: 1.65; color: #15171F; max-width: 760px;">
+<p style="margin:14px 0 0;">Most reports mark values outside a reference range with a star or an H or L. That range is a statistical band for a healthy group, and it differs between labs, so one lab's normal can be another's flag.</p><h3 style="margin:22px 0 0;font-size:18px;">Four things to look at</h3><ul style="margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;"><li><b>How far outside the range.</b> Slightly out is very different from far out.</li><li><b>The trend.</b> One value is a snapshot. Several reports over months show whether you are improving or drifting.</li><li><b>The context.</b> Fasting or not, illness, medicines and supplements can all move a result.</li><li><b>Groups of markers.</b> Doctors read patterns (for example liver markers together), not single numbers.</li></ul><h3 style="margin:22px 0 0;font-size:18px;">Before you see the doctor</h3><p style="margin:14px 0 0;">Write down the markers that were flagged, any new medicines or supplements you take, and what you want to ask. A good question is "what would change my treatment?". Medapp, above, keeps reports in one place so the trend is easy to bring to the appointment.</p><p style="margin:14px 0 0;">If you are told about a change of medicine or a procedure, get a second opinion before you commit.</p>
+<p style="margin:18px 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#575B67;">Sources</p><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#3A3D48;"><li><a href="https://medlineplus.gov/lab-tests/understanding-your-lab-results/" rel="noopener">MedlinePlus: Understanding your lab results</a></li></ul>
+</div>
+</details>
+<details id="yoga-bp" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 0; overflow: hidden;">
+<summary style="list-style: none; cursor: pointer; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3; flex: 1 1 320px;">Yoga and slow breathing for blood pressure</span><span style="display:inline-block;font-size:13px;font-weight:600;color:#5B4B00;background:#F6EDC3;padding:5px 12px;border-radius:999px;white-space:nowrap;">Modest effect, low-quality evidence</span>
+<span style="flex-basis: 100%; font-size: 16px; line-height: 1.55; color: #3A3D48;">Trials suggest regular slow breathing and yoga lower blood pressure a little. They support medicines and do not replace them. <span style="color:#0B5E55;font-weight:600;">Read more ▾</span></span>
+</summary>
+<div style="padding: 0 28px 28px; font-size: 16px; line-height: 1.65; color: #15171F; max-width: 760px;">
+<p style="margin:14px 0 0;">Several meta-analyses of randomised trials find small average falls in blood pressure with slow breathing and yoga. Studies are often small and vary in quality, so the true size is uncertain.</p><h3 style="margin:22px 0 0;font-size:18px;">What the research found</h3><ul style="margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;"><li>Slow breathing (10 breaths a minute or fewer, at least 5 minutes, 3 or more days a week): 17 trials, an average fall of about 5.6 mmHg systolic and 3 mmHg diastolic.</li><li>Breathing exercises including pranayama: about 7 mmHg systolic and 3.4 mmHg diastolic across the trials pooled.</li><li>Yoga for prehypertension and hypertension: a 2025 review of 26 trials found a fall of about 8 mmHg systolic, but rated the evidence as very low quality.</li><li>A 2019 review found the biggest benefit when yoga included breathing techniques and meditation or relaxation, practised about 3 sessions a week.</li></ul><h3 style="margin:22px 0 0;font-size:18px;">What this means for you</h3><p style="margin:14px 0 0;">A few minutes of slow breathing most days is low-risk and cheap, and may help alongside medicines, salt reduction, exercise and weight management. Do not stop or reduce any blood pressure medicine because of it. If your readings are high, see your doctor, and tell them what you do.</p><h3 style="margin:22px 0 0;font-size:18px;">What we don't know</h3><p style="margin:14px 0 0;">Which style, how long, and for whom it works best. Whether the effects last once people stop.</p>
+<p style="margin:18px 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#575B67;">Sources</p><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#3A3D48;"><li><a href="https://pubmed.ncbi.nlm.nih.gov/31331557/" rel="noopener">Slow breathing and blood pressure: systematic review and meta-analysis (2019)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10765252/" rel="noopener">Breathing exercises and blood pressure: systematic review and meta-analysis</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12077774/" rel="noopener">Yoga for arterial hypertension: systematic review and meta-analysis (PLOS One, 2025)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30792067/" rel="noopener">Yoga as antihypertensive lifestyle therapy (Mayo Clinic Proceedings, 2019)</a></li></ul>
+</div>
+</details>
+<details id="acupuncture" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 0; overflow: hidden;">
+<summary style="list-style: none; cursor: pointer; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3; flex: 1 1 320px;">Acupuncture for chronic pain</span><span style="display:inline-block;font-size:13px;font-weight:600;color:#5B4B00;background:#F6EDC3;padding:5px 12px;border-radius:999px;white-space:nowrap;">Some benefit, small beyond placebo</span>
+<span style="flex-basis: 100%; font-size: 16px; line-height: 1.55; color: #3A3D48;">Large pooled trials find acupuncture helps chronic pain more than no treatment, and a little more than sham needling. <span style="color:#0B5E55;font-weight:600;">Read more ▾</span></span>
+</summary>
+<div style="padding: 0 28px 28px; font-size: 16px; line-height: 1.65; color: #15171F; max-width: 760px;">
+<p style="margin:14px 0 0;">The Acupuncture Trialists' Collaboration pooled patient-level data from high-quality randomised trials of chronic pain in the back and neck, osteoarthritis, shoulder and headache. The updated analysis covered 39 trials and 20,827 patients.</p><h3 style="margin:22px 0 0;font-size:18px;">What the research found</h3><ul style="margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;"><li>Acupuncture gave less pain than no acupuncture, with a moderate effect.</li><li>It also beat sham (fake) acupuncture, but by a small margin: about 0.15 to 0.23 standard deviations for back and neck pain, osteoarthritis and chronic headache in the first analysis.</li><li>The authors concluded that acupuncture is more than a placebo for chronic pain, with both specific and non-specific effects.</li></ul><h3 style="margin:22px 0 0;font-size:18px;">What this means for you</h3><p style="margin:14px 0 0;">If you have long-standing pain and want to try it, choose a qualified practitioner who uses sterile single-use needles, and treat it as one part of a plan alongside exercise and physiotherapy. Tell your doctor, especially if you take blood thinners or are pregnant.</p><h3 style="margin:22px 0 0;font-size:18px;">What we don't know</h3><p style="margin:14px 0 0;">How much of the benefit comes from the needling itself versus the care and expectation around it, and which patients respond best.</p>
+<p style="margin:18px 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#575B67;">Sources</p><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#3A3D48;"><li><a href="https://pubmed.ncbi.nlm.nih.gov/22965186/" rel="noopener">Acupuncture for chronic pain: individual patient data meta-analysis (2012)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7755841" rel="noopener">Acupuncture Trialists' Collaboration update (39 trials, 20,827 patients)</a></li></ul>
+</div>
+</details>
+<details id="fascia" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 0; overflow: hidden;">
+<summary style="list-style: none; cursor: pointer; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3; flex: 1 1 320px;">Fascia, foam rolling and mobility</span><span style="display:inline-block;font-size:13px;font-weight:600;color:#5B4B00;background:#F6EDC3;padding:5px 12px;border-radius:999px;white-space:nowrap;">Helps range of motion; other claims unproven</span>
+<span style="flex-basis: 100%; font-size: 16px; line-height: 1.55; color: #3A3D48;">Foam rolling and stretching can improve how far a joint moves. Bigger claims about "releasing fascia" are not proven. <span style="color:#0B5E55;font-weight:600;">Read more ▾</span></span>
+</summary>
+<div style="padding: 0 28px 28px; font-size: 16px; line-height: 1.65; color: #15171F; max-width: 760px;">
+<p style="margin:14px 0 0;">Fascia is the connective tissue that wraps muscles. Foam rolling and "myofascial release" are popular, and the question is what they actually do.</p><h3 style="margin:22px 0 0;font-size:18px;">What the research found</h3><ul style="margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;"><li>A single foam-rolling session can increase joint range of motion for a short time.</li><li>Training for more than about four weeks can modestly improve range of motion, with an effect similar to static stretching.</li><li>Pooled trials found no significant improvement in athletic performance from foam-rolling training.</li></ul><h3 style="margin:22px 0 0;font-size:18px;">What this means for you</h3><p style="margin:14px 0 0;">If you feel stiff, regular stretching or foam rolling for several weeks is reasonable and low-risk. Do not roll directly over a painful injury, a swollen joint or a suspected clot, and see a doctor for pain that persists or follows a fall.</p><h3 style="margin:22px 0 0;font-size:18px;">What we don't know</h3><p style="margin:14px 0 0;">Whether the benefit comes from changes in fascia at all, or from the nervous system tolerating more stretch. Claims that rolling "breaks up" fascia or treats disease are not supported by trials.</p>
+<p style="margin:18px 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#575B67;">Sources</p><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#3A3D48;"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9474417" rel="noopener">Foam rolling training and range of motion: training duration (2022)</a></li><li><a href="https://link.springer.com/content/pdf/10.1007/s40279-024-02041-0.pdf" rel="noopener">Static stretching vs foam rolling training on range of motion (2024)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9517147" rel="noopener">Foam rolling training on performance parameters (2022)</a></li></ul>
+</div>
+</details>
+<details id="ayurveda-safety" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 0; overflow: hidden;">
+<summary style="list-style: none; cursor: pointer; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3; flex: 1 1 320px;">Ayurvedic products: what to ask before you take them</span><span style="display:inline-block;font-size:13px;font-weight:600;color:#8A3D08;background:#FBEBDD;padding:5px 12px;border-radius:999px;white-space:nowrap;">Safety caution</span>
+<span style="flex-basis: 100%; font-size: 16px; line-height: 1.55; color: #3A3D48;">Herbal-only products and metal-based (rasa shastra) preparations are different. Some tested products contained lead, mercury or arsenic. <span style="color:#0B5E55;font-weight:600;">Read more ▾</span></span>
+</summary>
+<div style="padding: 0 28px 28px; font-size: 16px; line-height: 1.65; color: #15171F; max-width: 760px;">
+<p style="margin:14px 0 0;">Ayurveda is widely used in India. Its herbal-only products and its <i>rasa shastra</i> preparations, which deliberately combine herbs with processed metals and minerals (bhasmas), carry different risks.</p><h3 style="margin:22px 0 0;font-size:18px;">What the research found</h3><ul style="margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;"><li>In a 2008 study of about 200 Ayurvedic products bought online from Indian and US makers, roughly one in five had detectable lead, mercury or arsenic. The share was about 40% for rasa shastra products and 17% for herbal-only ones.</li><li>Reviews of metal-containing (herbo-mineral) Ayurvedic preparations have raised concern about heavy-metal toxicity.</li><li>Practitioners argue that properly prepared (shodhana) preparations are safe, and some animal studies found one such formulation well tolerated. The evidence on both sides is limited, which is the reason to be careful.</li></ul><h3 style="margin:22px 0 0;font-size:18px;">Questions worth asking</h3><ul style="margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;"><li>Is this herbal-only, or does it contain bhasma or rasa ingredients? Check the label.</li><li>Is the maker licensed, and can they share a heavy-metal test report for the batch?</li><li>How long should I take it, and what should I watch for?</li><li>Does it interact with my medicines? Tell both your Ayurvedic practitioner and your doctor about everything you take.</li></ul><h3 style="margin:22px 0 0;font-size:18px;">What this means for you</h3><p style="margin:14px 0 0;">Avoid long-term or high-dose use without supervision, and avoid products with no licence or ingredient list. If you take a statin or have had abnormal liver tests, ask your doctor whether to monitor your liver. Stop and call a doctor for nausea, abdominal pain, yellowing of the eyes, dark urine or tingling.</p>
+<p style="margin:18px 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#575B67;">Sources</p><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#3A3D48;"><li><a href="https://www.bu.edu/articles/2008/ayurvedic-medicines-merit-a-closer-look/?nb=1" rel="noopener">Boston University: Ayurvedic Medicines Merit a Closer Look (summary of the 2008 JAMA study)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11148304" rel="noopener">Review: Ayurvedic medicine and the toxic effects of heavy metals</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2996572" rel="noopener">Safety study of an Ayurvedic herbo-mineral formulation (Mahayograj guggulu) in rats</a></li></ul>
+</div>
+</details>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 88px;">
+<div style="background: #FBEBDD; border-radius: 20px; padding: 24px 28px; color: #3A3D48; font-size: 16px; line-height: 1.6;">
+<b style="color: #8A3D08;">Not medical advice.</b> This page is general information for preventive care and healthy living. It cannot diagnose or treat anything. See a qualified doctor about symptoms, and get a second opinion before any surgery or change of medicine.
+</div>
+</section>
+</main>
+<script>
+(function(){
+  var out=document.getElementById('aqi-out'), city=document.getElementById('aqi-city'), sel=document.getElementById('aqi-select');
+  var BANDS=[[50,'Good','#1F7A3E','#E3F3E8','No action needed. A good day to be outdoors.'],
+    [100,'Moderate','#7A5B00','#FBF1C7','Fine for most people. Unusually sensitive people may want to cut back on long or heavy exertion.'],
+    [150,'Unhealthy for sensitive groups','#8A3D08','#FBEBDD','People with heart or lung disease, older adults and children should reduce prolonged or heavy outdoor exertion.'],
+    [200,'Unhealthy','#9B1C1C','#F9DADA','Sensitive groups should avoid long or intense outdoor activity. Everyone else should cut down and take more breaks.'],
+    [300,'Very unhealthy','#6B1F7A','#EBDDF1','Sensitive groups should avoid outdoor activity. Everyone else should limit it. Keep windows closed.'],
+    [9999,'Hazardous','#5A0F1B','#EBD3D8','Health warning. Stay indoors and keep activity low.']];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function show(lat,lon,name){
+    city.textContent=name; out.innerHTML='<p style="margin:0;color:#575B67;">Loading air quality...</p>';
+    fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+lat+'&longitude='+lon+'&current=us_aqi,pm2_5,pm10&timezone=auto')
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(d){
+        var c=d.current||{}, a=c.us_aqi; if(a==null)throw 0;
+        var b=BANDS.filter(function(x){return a<=x[0];})[0];
+        out.innerHTML='<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;"><div style="min-width:96px;text-align:center;background:'+b[3]+';color:'+b[2]+';border-radius:16px;padding:14px 18px;"><div style="font-family:\'Space Grotesk\',sans-serif;font-size:44px;font-weight:700;line-height:1;">'+Math.round(a)+'</div><div style="font-size:13px;font-weight:600;margin-top:4px;">US AQI</div></div><div style="flex:1 1 220px;"><div style="font-size:20px;font-weight:600;color:'+b[2]+';">'+esc(b[1])+'</div><p style="margin:6px 0 0;font-size:16px;line-height:1.55;color:#3A3D48;">'+esc(b[4])+'</p></div></div><p style="margin:14px 0 0;font-size:14px;color:#575B67;">PM2.5: '+(c.pm2_5!=null?Math.round(c.pm2_5):'n/a')+' µg/m³ · PM10: '+(c.pm10!=null?Math.round(c.pm10):'n/a')+' µg/m³ · <a href="#air-quality">What the bands mean</a></p>';
+        try{localStorage.setItem('hy-aqi',JSON.stringify([lat,lon,name]));}catch(e){}
+      })
+      .catch(function(){out.innerHTML='<p style="margin:0;color:#575B67;">Air quality could not load right now. Please try again in a moment.</p>';});
+  }
+  sel.addEventListener('change',function(){var p=sel.value.split(',');show(p[0],p[1],p.slice(2).join(','));});
+  document.getElementById('aqi-form').addEventListener('submit',function(e){
+    e.preventDefault(); var q=document.getElementById('aqi-q').value.trim(); if(!q)return;
+    fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(q))
+      .then(function(r){return r.json();}).then(function(d){
+        var g=d.results&&d.results[0]; if(!g){out.innerHTML='<p style="margin:0;color:#575B67;">City not found. Try the spelling or a nearby larger city.</p>';return;}
+        show(g.latitude,g.longitude,g.name+(g.country?', '+g.country:''));
+      }).catch(function(){out.innerHTML='<p style="margin:0;color:#575B67;">City search is unavailable right now.</p>';});
+  });
+  var start=['19.0330','73.0297','Navi Mumbai'];
+  try{var s=JSON.parse(localStorage.getItem('hy-aqi')||'null'); if(s&&s.length===3)start=s;}catch(e){}
+  show(start[0],start[1],start[2]);
+  if(location.hash){var el=document.getElementById(location.hash.slice(1)); if(el&&el.tagName==='DETAILS')el.open=true;}
+})();
+</script>
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="community.html">Community</a><a href="principles.html">Principles</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>

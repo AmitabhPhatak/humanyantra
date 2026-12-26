@@ -1,6 +1,6 @@
 # HumanYantra site
 
-Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse), consciousness (standalone write-up, no longer linked from Ideas), blogs (with one page per post in blogs/), pulse (India AI Pulse, including the Indian datasets, models and resources section), principles, thanks.
+Plain HTML, no build step. Pages: index, problems, build, toolkit, community, ideas (Heritage Lab, ideas from AI Pulse), consciousness (standalone write-up, no longer linked from Ideas), blogs (with one page per post in blogs/), pulse (India AI Pulse, including the Indian datasets, models and resources section), health (live AQI widget, Medapp card, evidence-labelled articles), principles (linked from the footer), thanks.
 Old URLs (mentor, heritage, read) redirect via netlify.toml.
 
 ## Deploy on Netlify
@@ -61,4 +61,4 @@ Weekly email versions for Substack live in pulse/email-YYYY-MM-DD.html.
 
 
 ## Navigation
-Top nav order: Ideas, India AI Pulse, Build & Community, Blogs, Toolkit, Principles (ideation first, publication and distribution second). Build & Community is one tab: Problems, Build and Community stay as three pages with a shared sub-nav (`#involve-subnav`) under the header. Indian datasets, models and resources live on pulse.html (`#india-resources`). When changing the nav, update every page including blogs/*.html (links there start with `/`).
+Top nav order: Ideas, India AI Pulse, Health, Build & Community, Blogs, Toolkit; Principles lives in the footer of every page (ideation first, publication and distribution second). Build & Community is one tab: Problems, Build and Community stay as three pages with a shared sub-nav (`#involve-subnav`) under the header. Indian datasets, models and resources live on pulse.html (`#india-resources`). When changing the nav, update every page including blogs/*.html (links there start with `/`).
