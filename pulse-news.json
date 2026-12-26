@@ -9,7 +9,8 @@
     "source": "Inc42",
     "url": "https://inc42.com/buzz/meity-proposes-rules-for-ai-agents-making-payments-sharing-data",
     "build": "A simple guide that explains the consultation's questions in Hindi, Tamil and other Indian languages and helps a person write and send their own comment before the deadline.",
-    "idea": "ideas.html#idea-ai-rules-say"
+    "idea": "ideas.html#idea-ai-rules-say",
+    "blog": "blogs/who-really-decides-when-ai-decides.html"
   },
   {
     "id": "indiaai-data-labs-status",
@@ -27,7 +28,7 @@
     "topic": "Startups",
     "title": "Sarvam AI's accounts show what building Indian models costs",
     "summary": "Filings for the year to March 2026 show Sarvam AI's revenue rose to about ₹45 crore from ₹1.5 crore, while its loss grew to about ₹366 crore. Spending on GPUs and computing infrastructure jumped to about ₹340 crore, and government grants made up more than ₹104 crore of its income. The company also has a ₹130 crore IndiaAI term loan.",
-    "why": "Training models for Indian languages from scratch is very expensive, and public money is carrying much of the cost. Whether companies like Sarvam can earn enough to keep going will decide if India has home-grown alternatives to foreign models.",
+    "why": "Profit is the wrong test for now: being able to build models at home is a long-term capability India will need, so some public cost is to be expected. The fair question is what people get back for that money, such as open models, shared datasets, cheaper access for colleges and government services, and published results from real use.",
     "source": "Elets CIO",
     "url": "https://cio.eletsonline.com/artificial-intelligence/sarvam-ai-fy26-revenue-loss/77423/"
   },
@@ -82,6 +83,16 @@
     "url": "https://cxotoday.com/media-coverage/kapture-cx-launches-kalam-an-ai-speech-recognition-model-built-for-india/",
     "build": "A phone-order notebook for a kirana shop or small supplier: record the customer's order in Hindi or Hinglish and get a clean typed list of items and quantities to check and pack.",
     "idea": "ideas.html#idea-phone-order-notebook"
+  },
+  {
+    "id": "anthropic-pretraining-limits",
+    "date": "2026-12-19",
+    "topic": "World",
+    "title": "Anthropic stops Claude helping outsiders train new AI models",
+    "summary": "Anthropic says its newest Claude model will no longer help outside users with research on pretraining large language models, such as model design, tokenizers, training data and scaling. Blocked requests are passed to an older Claude model instead, and Anthropic's own researchers are not limited. The company says it wants to slow how fast AI training breakthroughs spread, partly out of concern about China, and admits some legitimate work will be caught; researchers and rivals, including Hugging Face's CEO, have criticised the move.",
+    "why": "Indian teams building their own models, including IndiaAI-funded startups and university labs, can no longer count on the strongest Claude model for that work. It is a clear example of a foreign provider deciding what its AI will help with, which strengthens the case for India having its own models and open tools.",
+    "source": "Quartz",
+    "url": "https://qz.com/anthropic-block-claude-ai-pretraining-research-122126"
   },
   {
     "id": "bajaj-vaani-speech",

@@ -37,6 +37,8 @@ input,select,textarea{font:inherit}
 <p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;">India AI Pulse</p>
 <h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 860px;">Indian AI news, for people who build.</h1>
 <p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 700px;">What's happening in Indian AI, why it matters to ordinary people, and what you could build from it. New stories are added every Friday, newest first.</p>
+<!-- Consultation note: remove after 31 January 2027 -->
+<p style="margin: 24px 0 0; padding: 18px 22px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; font-size: 17px; line-height: 1.55; color: #3A3D48; max-width: 700px;"><strong style="color: #15171F;">Have your say on India's AI rules.</strong> The government is taking comments until 31 January 2027. I've written a plain guide to its paper and a draft response, and I'd like your feedback by 20 January. <a href="/blogs/who-really-decides-when-ai-decides.html" style="font-weight: 600;">Read the draft →</a></p>
 </section>
 <section id="key" style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 40px;">
 <div style="background: #15171F; color: #F6F5F1; border-radius: 24px; padding: 32px 36px;">
@@ -157,6 +159,7 @@ input,select,textarea{font:inherit}
     return '<article class="nc" id="'+esc(n.id)+'"><div class="top"><span style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">'+esc(n.topic)+'</span>'+(idea?'<span class="tag" style="background:#FBEBDD;color:#8A3D08;">Became an idea</span>':'')+'</span><span class="dt">'+esc(n.when||fmt(n.date))+'</span></div>'+
       '<h3>'+esc(n.title)+'</h3><p>'+esc(n.summary)+'</p><p class="why"><b>Why it matters:</b> '+esc(n.why)+'</p>'+
       (n.build?'<p class="why bi"><b>Build idea:</b> '+esc(n.build)+(idea?' <a href="'+esc(idea)+'">See it in Ideas →</a>':'')+'</p>':'')+
+      (local(n.blog)?'<p class="why"><b>On the blog:</b> <a href="'+esc(local(n.blog))+'">Read a guide and a draft response →</a></p>':'')+
       (u?'<a class="src" href="'+esc(u)+'">Read at '+esc(n.source)+' →</a>':'')+'</article>';
   }
   function render(){
