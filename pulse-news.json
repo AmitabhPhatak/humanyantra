@@ -84,6 +84,16 @@
     "idea": "ideas.html#idea-phone-order-notebook"
   },
   {
+    "id": "anthropic-pretraining-limits",
+    "date": "2026-12-19",
+    "topic": "World",
+    "title": "Anthropic stops Claude helping outsiders train new AI models",
+    "summary": "Anthropic says its newest Claude model will no longer help outside users with research on pretraining large language models, such as model design, tokenizers, training data and scaling. Blocked requests are passed to an older Claude model instead, and Anthropic's own researchers are not limited. The company says it wants to slow how fast AI training breakthroughs spread, partly out of concern about China, and admits some legitimate work will be caught; researchers and rivals, including Hugging Face's CEO, have criticised the move.",
+    "why": "Indian teams building their own models, including IndiaAI-funded startups and university labs, can no longer count on the strongest Claude model for that work. It is a clear example of a foreign provider deciding what its AI will help with, which strengthens the case for India having its own models and open tools.",
+    "source": "Quartz",
+    "url": "https://qz.com/anthropic-block-claude-ai-pretraining-research-122126"
+  },
+  {
     "id": "bajaj-vaani-speech",
     "date": "2026-12-16",
     "topic": "Languages",
