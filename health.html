@@ -54,6 +54,7 @@ input,select,textarea{font:inherit}
 </select>
 <form id="aqi-form" style="display: flex; gap: 8px;"><label for="aqi-q" style="position:absolute;left:-9999px;">Search another city</label><input id="aqi-q" type="text" placeholder="Another city" style="padding: 10px 12px; border: 1px solid #C9C7BE; border-radius: 12px; font-size: 15px; width: 150px;"><button type="submit" style="padding: 10px 16px; border: 0; border-radius: 12px; background: #0B5E55; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer;">Go</button></form>
 </div>
+<p id="temp-line" style="margin: 0 0 14px; font-size: 16px; color: #3A3D48;"></p>
 <div id="aqi-out" aria-live="polite">
 <p style="margin:0;color:#575B67;">Loading air quality...</p>
 </div>
@@ -197,7 +198,7 @@ input,select,textarea{font:inherit}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
   function banner(lat,lon,name){
-    var wrap=document.getElementById('alert-wrap'), box=document.getElementById('alert-banner'); wrap.hidden=true;
+    var wrap=document.getElementById('alert-wrap'), box=document.getElementById('alert-banner'), tl=document.getElementById('temp-line'); wrap.hidden=true; tl.textContent='';
     var q='latitude='+lat+'&longitude='+lon+'&past_days=1&forecast_days=2&timezone=auto';
     Promise.all([
       fetch('https://api.open-meteo.com/v1/forecast?'+q+'&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max').then(function(r){return r.json();}),
@@ -208,9 +209,10 @@ input,select,textarea{font:inherit}
       function day(i){return aq.slice(i*24,i*24+24).filter(function(x){return x!=null;});}
       function avg(a){return a.length?a.reduce(function(p,c){return p+c;},0)/a.length:0;}
       var aqY=avg(day(0)), aqT=avg(day(1)), aqMax=Math.max.apply(null,[0].concat(day(1)));
+      tl.textContent='Today: low '+Math.round(minT)+'\u00b0C, high '+Math.round(maxT)+'\u00b0C, feels like '+Math.round(feels)+'\u00b0C';
       var items=[];
       if(maxY-maxT>=5||minY-minT>=5)items.push('Sharp cooling: today '+Math.round(minT)+'\u2013'+Math.round(maxT)+'\u00b0C, down from '+Math.round(minY)+'\u2013'+Math.round(maxY)+'\u00b0C yesterday. Layer up, especially elders and children.');
-      else if(minT<16)items.push('Cold morning: low of '+Math.round(minT)+'\u00b0C. Layer up, especially elders and children.');
+      else if(minT<20)items.push('Cold morning: low of '+Math.round(minT)+'\u00b0C. Layer up, especially elders and children.');
       if(maxT-minT>=10)items.push('Big day-night swing ('+Math.round(minT)+'\u00b0C to '+Math.round(maxT)+'\u00b0C). Carry a light layer for the evening.');
       if(feels>=38||maxT-maxY>=5)items.push('Heat: feels like '+Math.round(feels)+'\u00b0C. Drink water and avoid midday exertion.');
       if(aqMax>=151)items.push('Unhealthy air (AQI up to '+Math.round(aqMax)+'). Move exercise indoors and keep windows closed at peak hours.');
