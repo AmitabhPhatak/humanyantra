@@ -40,6 +40,8 @@ input,select,textarea{font:inherit}
 <p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3A3D48; max-width: 720px;">Check today's air, keep your family's lab reports in one place, and read plain-language articles that say how strong the evidence is. For preventive care and healthy living, not diagnosis.</p>
 </section>
 
+<div id="alert-wrap" style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 0;" hidden><div id="alert-banner" role="status" style="background: #FBEBDD; border: 1px solid #F0C9A8; border-radius: 16px; padding: 18px 22px; color: #3A3D48; font-size: 16px; line-height: 1.55;"></div></div>
+
 <section aria-labelledby="aqi-h" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px;">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: stretch;">
 <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px;">
@@ -193,8 +195,34 @@ input,select,textarea{font:inherit}
     [300,'Very unhealthy','#6B1F7A','#EBDDF1','Sensitive groups should avoid outdoor activity. Everyone else should limit it. Keep windows closed.'],
     [9999,'Hazardous','#5A0F1B','#EBD3D8','Health warning. Stay indoors and keep activity low.']];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function banner(lat,lon,name){
+    var wrap=document.getElementById('alert-wrap'), box=document.getElementById('alert-banner'); wrap.hidden=true;
+    var q='latitude='+lat+'&longitude='+lon+'&past_days=1&forecast_days=2&timezone=auto';
+    Promise.all([
+      fetch('https://api.open-meteo.com/v1/forecast?'+q+'&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max').then(function(r){return r.json();}),
+      fetch('https://air-quality-api.open-meteo.com/v1/air-quality?'+q+'&hourly=us_aqi').then(function(r){return r.json();})
+    ]).then(function(res){
+      var d=res[0].daily, aq=res[1].hourly.us_aqi;
+      var maxY=d.temperature_2m_max[0],minY=d.temperature_2m_min[0],maxT=d.temperature_2m_max[1],minT=d.temperature_2m_min[1],feels=d.apparent_temperature_max[1];
+      function day(i){return aq.slice(i*24,i*24+24).filter(function(x){return x!=null;});}
+      function avg(a){return a.length?a.reduce(function(p,c){return p+c;},0)/a.length:0;}
+      var aqY=avg(day(0)), aqT=avg(day(1)), aqMax=Math.max.apply(null,[0].concat(day(1)));
+      var items=[];
+      if(maxY-maxT>=5||minY-minT>=5)items.push('Sharp cooling: today '+Math.round(minT)+'\u2013'+Math.round(maxT)+'\u00b0C, down from '+Math.round(minY)+'\u2013'+Math.round(maxY)+'\u00b0C yesterday. Layer up, especially elders and children.');
+      else if(minT<16)items.push('Cold morning: low of '+Math.round(minT)+'\u00b0C. Layer up, especially elders and children.');
+      if(maxT-minT>=10)items.push('Big day-night swing ('+Math.round(minT)+'\u00b0C to '+Math.round(maxT)+'\u00b0C). Carry a light layer for the evening.');
+      if(feels>=38||maxT-maxY>=5)items.push('Heat: feels like '+Math.round(feels)+'\u00b0C. Drink water and avoid midday exertion.');
+      if(aqMax>=151)items.push('Unhealthy air (AQI up to '+Math.round(aqMax)+'). Move exercise indoors and keep windows closed at peak hours.');
+      else if(aqMax>=101)items.push('Air is unhealthy for sensitive groups (AQI up to '+Math.round(aqMax)+'). People with heart or lung conditions, elders and children should cut back on heavy outdoor activity.');
+      if(aqT-aqY>=50)items.push('AQI is up about '+Math.round(aqT-aqY)+' points since yesterday.');
+      if(!items.length)return;
+      box.innerHTML='<b style="color:#8A3D08;">Health heads-up for '+esc(name)+'</b><ul style="margin:8px 0 0;padding-left:22px;">'+items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+      wrap.hidden=false;
+    }).catch(function(){});
+  }
   function show(lat,lon,name){
-    city.textContent=name; out.innerHTML='<p style="margin:0;color:#575B67;">Loading air quality...</p>';
+    city.textContent=name; banner(lat,lon,name); out.innerHTML='<p style="margin:0;color:#575B67;">Loading air quality...</p>';
     fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+lat+'&longitude='+lon+'&current=us_aqi,pm2_5,pm10&timezone=auto')
       .then(function(r){if(!r.ok)throw 0;return r.json();})
       .then(function(d){
