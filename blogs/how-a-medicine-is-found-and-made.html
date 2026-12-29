@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Medicine Is Found and Made &middot; HumanYantra</title>
+<meta name="description" content="A working map of modern drug discovery: the phases a molecule passes through, the measurements that govern each decision, and the arguments still unsettled at the edges of the field.">
+<link rel="canonical" href="https://humanyantra.in/blogs/how-a-medicine-is-found-and-made.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a Medicine Is Found and Made">
+<meta property="og:description" content="A working map of modern drug discovery: the phases a molecule passes through, the measurements that govern each decision, and the arguments still unsettled at the edges of the field.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%230B5E55' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.5' fill='%230B5E55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blogs/post.css">
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15171F; background: #F6F5F1; min-height: 100vh;">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171F;">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0B5E55" stroke-width="2"></circle><circle cx="15" cy="11" r="3.5" fill="#0B5E55"></circle><path d="M8 23c1.5-4 4-6 7-6s5.5 2 7 6" fill="none" stroke="#0B5E55" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px;">HumanYantra</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500;">
+<a href="/ideas.html" style="color: #3A3D48; text-decoration: none;">Ideas</a>
+<a href="/pulse.html" style="color: #3A3D48; text-decoration: none;">India AI Pulse</a>
+<a href="/health.html" style="color: #3A3D48; text-decoration: none;">Health</a>
+<a href="/build.html" style="color: #3A3D48; text-decoration: none;">Build &amp; Community</a>
+<a href="/blogs.html" aria-current="page" style="color: #0B5E55; text-decoration: underline; text-underline-offset: 6px;">Blogs</a>
+<a href="/toolkit.html" style="color: #3A3D48; text-decoration: none;">Toolkit</a>
+</nav>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 24px;">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5E55;"><a href="/blogs.html" style="color: #0B5E55; text-decoration: none;">Blogs</a> &middot; Science</p>
+<h1 style="margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; max-width: 900px;">How a Medicine Is Found and Made</h1>
+<p style="margin: 18px 0 0; font-size: 20px; line-height: 1.5; color: #3A3D48; max-width: 820px;">Twelve to fifteen years, one approved drug for every ten thousand compounds screened, and a handful of numbers that decide almost everything.</p>
+<p style="margin: 20px 0 0; font-size: 15px; color: #575B67;"><time datetime="2026-12-29">29 December 2026</time></p>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 88px;">
+<article class="post">
+<p class="lede">Most of us meet medicine at the end of the process, as a tablet in a strip or a syringe in a clinic. The path that put it there runs twelve to fifteen years, costs more than a billion dollars once failures are counted, and turns on a handful of numbers that almost nobody outside the field has heard of.</p>
+
+<p>This is a map of that path. Not a technical manual, but enough structure that the next drug story you read makes sense, and enough honesty about what is unsettled that you can tell a claim from a hope.</p>
+
+<h2>Two ways to start looking</h2>
+
+<p>There are two ways to begin the search, and they differ in whether you start with a mechanism or with an effect.</p>
+
+<p><strong>Target-based discovery</strong> starts with a protein believed to drive a disease. You establish that the protein matters, then search for a molecule that binds it. Everything downstream is interpretable: you know what the drug does and why. The weakness is that the starting hypothesis may simply be wrong, and enormous effort can be spent proving an excellent molecule against a badly chosen target.</p>
+
+<p><strong>Phenotypic discovery</strong> starts with an observable effect. Expose cells or an organism to compounds and look for the ones that produce the result you want, without caring initially how. It assumes nothing about mechanism and can find things nobody would have predicted. The weakness is the mirror image: you have something that works and no idea why, which makes it hard to improve and hard to defend to a regulator.</p>
+
+<p>Neither has won. Target-based discovery dominated from the 1990s onward, as genomics made targets easy to nominate. Attrition rates prompted a reassessment, and phenotypic approaches have recovered ground. Most organisations now run both.</p>
+
+<h2>The phases</h2>
+
+<div class="tbl" style="margin: 0 0 28px;">
+<svg viewBox="0 0 760 236" role="img" aria-label="Six phases from target validation to regulatory review, spanning twelve to fifteen years" style="width: 100%; height: auto; min-width: 680px; display: block;">
+<defs><marker id="ph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9A968C"></path></marker></defs>
+<text x="24" y="30" font-family="'Space Grotesk', Inter, sans-serif" font-size="17" font-weight="600" fill="#15171F">Twelve to fifteen years from target to approval</text>
+<text x="24" y="54" font-family="Inter, sans-serif" font-size="13" fill="#575B67">Most failures happen at Phase II, after most of the money is spent</text>
+<text x="152" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#575B67">Discovery</text>
+<text x="576" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#575B67">Development</text>
+<g stroke="#9A968C" stroke-width="1.25" fill="none">
+<path d="M128 124H145" marker-end="url(#ph-arrow)"></path>
+<path d="M249 124H266" marker-end="url(#ph-arrow)"></path>
+<path d="M370 124H387" marker-end="url(#ph-arrow)"></path>
+<path d="M491 124H508" marker-end="url(#ph-arrow)"></path>
+<path d="M612 124H629" marker-end="url(#ph-arrow)"></path>
+</g>
+<g fill="none" stroke="#D8D4C8" stroke-width="1.25">
+<rect x="24" y="96" width="104" height="56" rx="10"></rect>
+<rect x="145" y="96" width="104" height="56" rx="10"></rect>
+<rect x="266" y="96" width="104" height="56" rx="10"></rect>
+<rect x="387" y="96" width="104" height="56" rx="10"></rect>
+<rect x="629" y="96" width="104" height="56" rx="10"></rect>
+</g>
+<rect x="508" y="96" width="104" height="56" rx="10" fill="#0B5E55" fill-opacity="0.1" stroke="#0B5E55" stroke-width="2"></rect>
+<g font-family="Inter, sans-serif" font-size="13" fill="#15171F" text-anchor="middle">
+<text x="76" y="120">Target</text><text x="76" y="138">validation</text>
+<text x="197" y="129">Hit finding</text>
+<text x="318" y="120">Lead</text><text x="318" y="138">optimisation</text>
+<text x="439" y="129">Preclinical</text>
+<text x="560" y="120" font-weight="600">Clinical</text><text x="560" y="138" font-weight="600">I&ndash;III</text>
+<text x="681" y="120">Regulatory</text><text x="681" y="138">review</text>
+</g>
+<g font-family="Inter, sans-serif" font-size="12" fill="#575B67" text-anchor="middle">
+<text x="76" y="174">2&ndash;3 yr</text><text x="197" y="174">1&ndash;2 yr</text><text x="318" y="174">2&ndash;3 yr</text>
+<text x="439" y="174">1&ndash;2 yr</text><text x="560" y="174">6&ndash;7 yr</text><text x="681" y="174">1&ndash;2 yr</text>
+</g>
+<text x="24" y="214" font-family="Inter, sans-serif" font-size="12" fill="#575B67">Of candidates entering Phase I, roughly one in ten reaches market.</text>
+</svg>
+</div>
+
+<h3>Target identification and validation</h3>
+
+<p>The question is whether a given protein is worth attacking at all. Three things must hold: the target is causally involved in the disease, changing it changes the outcome, and doing so is tolerable.</p>
+
+<p>Evidence comes from human genetics, from genetic perturbation in cells and animals, and from existing pharmacology. Human genetic evidence is the strongest single predictor of later clinical success. If a natural loss-of-function variant protects people against the disease, that is about as close to a natural experiment as biology offers.</p>
+
+<p>Validation also asks a quieter question: is the target <em>tractable</em>? A protein can be perfectly causal and still have no pocket a molecule can bind, no surface an antibody can reach, and no assay that reports on it reliably. Causality and druggability are separate properties, and a target needs both.</p>
+
+<h3>Hit finding</h3>
+
+<p>A hit is any molecule that measurably does something to the target. It is not a drug. Usually weak, often chemically ugly, and sometimes not real at all.</p>
+
+<div class="tbl">
+<table>
+<thead><tr><th>Route</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td>High-throughput screening</td><td>Hundreds of thousands to millions of compounds tested against the target in miniaturised assays. No hypothesis, just scale.</td></tr>
+<tr><td>Virtual screening</td><td>Compounds docked computationally against the target structure; only the top-ranked few thousand are tested. Where most AI effort currently sits.</td></tr>
+<tr><td>Fragment-based</td><td>Very small molecules that bind weakly but mark real pockets, then grown or linked into something potent.</td></tr>
+<tr><td>DNA-encoded libraries</td><td>Billions of compounds, each tagged with a DNA barcode, screened in one tube and identified by sequencing.</td></tr>
+<tr><td>Known starting points</td><td>A competitor compound, a natural product, or a drug acting on a related target.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Most primary hits are false.</strong> A large fraction of screening actives are artifacts: compounds that clump together and sequester the protein, that react with anything, that interfere with the optical readout, or that grab metal ions. There is a known class of these, pan-assay interference compounds, that shows up as active against nearly every target ever screened. Weeding them out is a large share of the real work, and teams have lost years to skipping it.</p>
+
+<p>What survives confirmation is a handful of chemical series, not a single molecule.</p>
+
+<h3>Lead optimisation</h3>
+
+<p>Turning a hit into something that could be a drug. Potency usually has to improve by two or three orders of magnitude while a dozen other properties stay inside acceptable ranges: solubility, ability to cross membranes, metabolic stability, selectivity against related proteins, absence of cardiac liability.</p>
+
+<p>This is where structure-based design does its work. A crystal structure of the hit bound to the target shows which contacts exist and which pockets sit empty, and the chemistry is directed accordingly rather than by trial and error.</p>
+
+<p><strong>The central tension is size.</strong> Bigger molecules make more contacts and bind more tightly, so you can always improve affinity by adding atoms. But as a molecule grows it generally becomes less soluble, worse at crossing membranes, faster to be cleared, and more likely to hit other proteins by accident. Affinity bought with mass often costs the drug its drug-likeness.</p>
+
+<p>Hence <em>ligand efficiency</em>: binding energy per atom. It asks whether a molecule binds well or merely binds big. A small fragment binding a thousandfold more weakly can be the better starting point, because every atom in it is earning its place.</p>
+
+<h3>Development: preclinical to approval</h3>
+
+<p><strong>Preclinical</strong> work establishes that the candidate is safe enough to give a human and works out a starting dose. Toxicology in two species, pharmacokinetics, formulation.</p>
+
+<p><strong>Clinical trials</strong> run in three phases. Phase I is small, usually healthy volunteers, and asks about safety and what the body does to the drug. Phase II moves to patients and asks whether it works, and at what dose. Phase III is large, often thousands of patients, and confirms efficacy while catching rarer harms.</p>
+
+<p><strong>Regulatory review</strong> then takes a further year or two.</p>
+
+<p>Phase II is the hinge. It is the first honest test of whether the original hypothesis was right, and it arrives after most of the money has been spent.</p>
+
+<h2>The numbers that decide everything</h2>
+
+<p>Two families of measurement run underneath the whole process. One describes the drug. The other describes the patient.</p>
+
+<h3>How tightly the drug binds</h3>
+
+<p><strong>Kd</strong>, the dissociation constant, says how tightly a drug holds its target. Operationally it is the drug concentration at which half the target is occupied. Lower means tighter: a drug at 0.1 nM needs ten times less material than one at 1 nM for the same coverage.</p>
+
+<p>Concentrations are molar, and each step down is a thousandfold.</p>
+
+<div class="tbl">
+<table>
+<thead><tr><th>Unit</th><th>Name</th><th>Typically seen in</th></tr></thead>
+<tbody>
+<tr><td>mM</td><td>millimolar</td><td>Fragment hits</td></tr>
+<tr><td>&micro;M</td><td>micromolar</td><td>Screening hits</td></tr>
+<tr><td>nM</td><td>nanomolar</td><td>Optimised leads, most small-molecule drugs</td></tr>
+<tr><td>pM</td><td>picomolar</td><td>Antibodies and other biologics</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>So a drug at 2 nM and one at 2 &micro;M differ a thousandfold in potency, which translates fairly directly into a thousandfold difference in the dose you would need.</p>
+
+<h3>How much target there is, and how fast it turns over</h3>
+
+<p>The second family describes the body rather than the molecule, and it is the half that gets less attention. Three quantities matter: the baseline amount of target protein present, the rate at which the body makes new target protein, and the rate at which it destroys the old.</p>
+
+<p>Why this matters: a drug blocks a certain number of target molecules. If the body keeps manufacturing replacements quickly, the drug is fighting a treadmill, and the dose has to keep up. If the target turns over slowly, one dose holds for a long time.</p>
+
+<p>This effect is far more pronounced for large injected drugs. A small molecule is cleared by the liver regardless of its target, so abundance and turnover merely refine the dose estimate. An antibody is cleared so slowly by ordinary routes that binding to its target becomes a major elimination pathway in its own right. For those drugs, these numbers largely <em>determine</em> the dose rather than adjusting it.</p>
+
+<p>Which leads to the practical point: a great molecule against an abundant, fast-turning-over target can still be undruggable, because the dose required is one no patient could reasonably receive. Knowing that in year two rather than year ten is worth a great deal.</p>
+
+<h2>Small molecules and biologics</h2>
+
+<div class="tbl">
+<table>
+<thead><tr><th></th><th>Small molecule</th><th>Biologic</th></tr></thead>
+<tbody>
+<tr><td>Size</td><td>Roughly 300&ndash;500 daltons</td><td>10,000 to 150,000+ daltons</td></tr>
+<tr><td>Made by</td><td>Chemical synthesis</td><td>Living cells</td></tr>
+<tr><td>Taken</td><td>Usually a pill</td><td>Injection or infusion</td></tr>
+<tr><td>Reaches</td><td>Inside and outside cells</td><td>Outside cells only</td></tr>
+<tr><td>Copies</td><td>Generics, chemically identical</td><td>Biosimilars, needing their own trials</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Aspirin, paracetamol, statins and most antibiotics are small molecules. Insulin and the modern antibody drugs are biologics.</p>
+
+<p><strong>Antibodies</strong> are the dominant biologic. Y-shaped proteins borrowed from the immune system: the two arms carry the variable regions that grip the target, while the stem binds a receptor that recycles the antibody instead of degrading it, which is why antibodies persist about three weeks in the body. The stem can also summon immune cells to destroy whatever the arms are holding.</p>
+
+<p>Their advantages are very tight binding, high specificity and infrequent dosing. Their constraints are absolute: digested if swallowed, unable to enter cells, and barely able to cross into the brain. The target must therefore sit outside the cell or on its surface.</p>
+
+<p>One consequence worth knowing as a patient. A small molecule is a defined chemical structure, so a generic copy is genuinely identical and cheap. A biologic is a large folded protein grown in living cells, and no two manufacturing processes produce exactly the same thing. Copies need their own clinical data, which is why biologics stay expensive long after their patents expire.</p>
+
+<h2>Beyond one drug, one target</h2>
+
+<p>The clean story above has a complication, and it is an honest one.</p>
+
+<p>The one-molecule-one-target model is not how many successful drugs actually work. More than a fifth of approved drugs act on multiple targets, and a substantial number of recent approvals were deliberately designed that way. Clozapine is the standard example: by blocking several receptor types at once it manages the many-sided symptoms of schizophrenia while avoiding side effects common to single-target antipsychotics. Such drugs were once dismissed as &ldquo;dirty&rdquo;. Their clinical success forced a rethink.</p>
+
+<p>That much is well established. The weaker claim is the forward-looking one. Network pharmacology, which tries to <em>design</em> for multiple targets using computational maps of biological interactions, has not yet shown that it systematically delivers safer or more durable drugs. A 2026 review states plainly that the empirical evidence does not support generalised claims of that kind.</p>
+
+<p>The caution is sharpest where the enthusiasm is greatest. A recent review of plant-derived multi-target compounds found that the clinical studies do not establish validated multi-target pharmacology for the compounds examined, and warned that extensive preclinical pathway activity should not be mistaken for clinical effect. A network diagram showing a compound touching forty pathways is not evidence that it does anything in a patient.</p>
+
+<p>That distinction is worth carrying into any health claim you encounter. &ldquo;Affects multiple pathways&rdquo; is a laboratory observation. &ldquo;Helps patients&rdquo; is a different and much harder claim.</p>
+
+<h2>Nature's library</h2>
+
+<p>Bioprospecting searches living organisms for useful chemistry: plants, fungi, marine sponges, cone snails, bacteria, lichens. Evolution has run an unimaginably long optimisation on these molecules, and their diversity exceeds anything synthetic chemistry produces.</p>
+
+<p>Traditional medicine functions here as a <em>search prior</em>. The chemical space is far too large to screen exhaustively, and centuries of recorded use indicate where to look first. This has worked, demonstrably. Artemisinin, now a frontline antimalarial, came from a fourth-century Chinese text that Tu Youyou read, and won a Nobel Prize. Reserpine came from <em>Rauwolfia serpentina</em>, sarpagandha in Ayurveda, long before it became a modern antihypertensive.</p>
+
+<p><strong>But the method takes the molecule and leaves the system behind.</strong> Ayurveda never claimed that a root contains reserpine. Its claims concern constitution, combination, preparation, season, and the particular person in front of the physician. Screening for a single active compound answers a question the tradition was not asking.</p>
+
+<p>That gap became a legal fight. In March 1995 the United States granted a patent on the use of turmeric in wound healing. India's Council of Scientific and Industrial Research challenged it on the ground that the use was not novel, submitting thirty-two references documenting centuries of practice. The patent was withdrawn in August 1997. A parallel case concerned a neem-seed fungicide patented in Europe in 1994; expert testimony on long-standing prior use led the European Patent Office to revoke it, and after appeal the dispute closed in 2005.</p>
+
+<p>Both were won on the same ground: the prior knowledge existed but was not findable by a patent examiner, because it sat in Sanskrit, Tamil, Urdu and Persian texts. India's response was the Traditional Knowledge Digital Library, which digitised Ayurveda, Unani, Siddha and Yoga texts, translated them, and structured them so that patent offices can actually search them.</p>
+
+<p>That is a knowledge-mining project, and the shape of the problem is familiar to anyone working with AI on documents: scattered unstructured text, inconsistent terminology, made machine-readable so that a decision-maker downstream can act on it.</p>
+
+<p>If old and new meet anywhere here, it may not be in the compound library at all. Single-target reductionism is where attrition rates say the industry is stuck. Systems-level modelling now attempts to handle mixtures acting on several targets at once, which is structurally much closer to a classical formulation than single-target design ever was. The modelling machinery is slowly catching up to the kind of claim traditional systems were making. Whether it vindicates them is an open question, and should be treated as one.</p>
+
+<h2>Why failure is the real subject</h2>
+
+<p>Roughly ten thousand screened compounds yield one approved drug. Of candidates entering Phase I, about one in ten reaches market.</p>
+
+<p>The decisive feature is that <strong>failure cost scales with lateness</strong>. Killing a bad target in year two costs almost nothing. Killing it in Phase III costs hundreds of millions, after a decade of work and after patients have taken it in trials.</p>
+
+<p>This is the economic argument for everything quantitative that happens early. Asking whether the required dose is even achievable, given how much target there is and how tightly a molecule could plausibly bind, does not speed anything up. It moves failures earlier. That is a different thing, and a more valuable one.</p>
+
+<p>The constraint is that the information needed for that judgement sits scattered across decades of published literature, in inconsistent units, measured by methods that are not comparable, in different species and disease states. Binding data arrives automatically as a by-product of chemistry work. Information about how much target protein a tissue holds, and how fast it turns over, arrives only if somebody goes and finds it.</p>
+
+<p>That asymmetry is why this kind of assessment is often skipped or done on guesswork. It is also why making scientific literature genuinely machine-readable is not an academic exercise. Somewhere downstream of it is a drug that fails in year two instead of year twelve, and the patients who would have been in those trials.</p>
+
+</article>
+<p style="max-width: 760px; margin: 56px 0 0; padding-top: 24px; border-top: 1px solid #E3E1DA; font-size: 16px;"><a href="/blogs.html">← All blogs</a></p>
+</section>
+<footer style="border-top: 1px solid #E3E1DA;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #575B67;">
+<span>HumanYantra · AI that serves human flourishing</span>
+<span style="display: flex; gap: 20px;"><a href="https://amitabh855045.substack.com">Substack</a><a href="https://github.com/AmitabhPhatak">GitHub</a><a href="/community.html">Community</a><a href="/principles.html">Principles</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>
