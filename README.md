@@ -51,7 +51,7 @@ India AI Pulse editions stay on pulse.html and are not listed under Blogs.
 ## India AI Pulse
 pulse.html is a running news feed, newest first, rendered from `pulse-news.json`. Each story has
 id, date (YYYY-MM-DD), topic, title, summary, why, source, url, and optionally when (display date),
-build (build idea), idea (link to its Ideas card), blog (link to a related post) and key (true = shown in Key stories).
+build (build idea), idea (link to its Ideas card), blog (link to a related post), blogLabel (link text for it; defaults to "Read a guide and a draft response") and key (true = shown in Key stories).
 Upcoming events live in `pulse-events.json` and are replaced each week.
 Global stories use the topic "World": 2–3 a week, only when the "why" can say plainly what changes for people in India.
 "Global stage" is for global companies or forums acting in India; "World" is for things that happen elsewhere but reach India.
