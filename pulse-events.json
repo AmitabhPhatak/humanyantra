@@ -1,40 +1,12 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "events": [
-    {
-      "dates": "26 Dec",
-      "name": "JarvisLabs x Tamilpreneur Buildathon",
-      "where": "Online",
-      "what": "Online build day with up to ₹5 lakh in computing credits on offer.",
-      "url": "https://allai.events/event/jarvislabs-x-tamilpreneur-buildathon"
-    },
-    {
-      "dates": "26 Dec",
-      "name": "DevFest Vizag 2026",
-      "where": "Visakhapatnam · VMRDA Children's Arena",
-      "what": "Developer conference run by Google Developer Group Vizag.",
-      "url": "https://allai.events/event/devfest-vizag-2026"
-    },
-    {
-      "dates": "26–27 Dec",
-      "name": "iQOO Builders Cup, India Edition",
-      "where": "Bengaluru",
-      "what": "In-person hackathon run with Reskilll.",
-      "url": "https://allai.events/event/iqoo-builders-cup--india-edition"
-    },
-    {
-      "dates": "Until 31 Dec",
-      "name": "Lexatron India 2027 (registration)",
-      "where": "Online, then Delhi NCR",
-      "what": "Free AI hackathon for law students, no coding needed. Registration closes 31 Dec.",
-      "url": "https://techsnap.in/hackathons/lexatron-india-2027-ai-hackathon-ee15ba1c"
-    },
     {
       "dates": "2–3 Jan",
       "name": "Hack For Tomorrow 2026",
       "where": "Kochi · Government Model Engineering College",
       "what": "24-hour inter-college student hackathon, part of the Excel tech fest.",
-      "url": "https://allai.events/event/hack-for-tomorrow-2026"
+      "url": "https://techsnap.in/hackathons/hack-for-tomorrow-2026-b4a2c544"
     },
     {
       "dates": "3 Jan",
@@ -44,10 +16,17 @@
       "url": "https://techsnap.in/hackathons/code-conquest-shaastra-2027-iit-madras-7ff721c2"
     },
     {
+      "dates": "3 Jan",
+      "name": "Codex Community Hackathon, Mumbai",
+      "where": "Mumbai",
+      "what": "Community hackathon in Mumbai; see the listing for the theme and how to join.",
+      "url": "https://techsnap.in/hackathons/codex-community-hackathon-mumbai-cc5d39d9"
+    },
+    {
       "dates": "9–10 Jan",
       "name": "Goa AI Hackathon 2027",
       "where": "Goa",
-      "what": "24-hour build across five AI tracks for teams of 2–4, run by AICNI. Paid pass; the organiser's page also says registration may be closed, so check first.",
+      "what": "24-hour build across five AI tracks for teams of 2–4, run by AICNI. Paid pass; the organiser's page has said registration may be closed, so check first.",
       "url": "https://www.aicni.in/hackathon-goa"
     },
     {
@@ -55,7 +34,14 @@
       "name": "World Models Overnight Hackathon",
       "where": "Bengaluru",
       "what": "Overnight hackathon focused on training AI models.",
-      "url": "https://allai.events/event/world-models-overnight-hackathon"
+      "url": "https://techsnap.in/hackathons/world-models-overnight-hackathon-5a1e0966"
+    },
+    {
+      "dates": "14 Jan",
+      "name": "Agentic AI Hackathon, Ignisia '27",
+      "where": "Pune · MIT-WPU",
+      "what": "Hackathon on building AI agents at MIT-WPU's tech fest.",
+      "url": "https://techsnap.in/hackathons/agentic-ai-hackathon-ignisia-27-mit-wpu-international-tech-fest-86f7da38"
     },
     {
       "dates": "15–16 Jan",
@@ -77,6 +63,13 @@
       "where": "Bhopal",
       "what": "Community meetup on building AI agents, run by GDG Cloud Bhopal.",
       "url": "https://allai.events/event/byoa-bring-your-own-agent"
+    },
+    {
+      "dates": "Until 20 Jan",
+      "name": "India AI Fest 2027 (idea submissions)",
+      "where": "Online",
+      "what": "Free online AI hackathon run by the Internet and Mobile Association of India, for teams of 1–2. Ideas are due 20 January; the build runs 15 February to 31 March.",
+      "url": "https://techsnap.in/hackathons/india-ai-fest-2027-ai-hackathon-c5b83c5b"
     },
     {
       "dates": "21 Jan",

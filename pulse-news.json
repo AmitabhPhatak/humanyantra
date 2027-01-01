@@ -1,5 +1,69 @@
 [
   {
+    "id": "indiaai-models-govt-networks",
+    "date": "2026-12-30",
+    "topic": "Policy",
+    "title": "Government offices told to use Indian AI models on their own networks",
+    "summary": "In a written Lok Sabha reply, Minister of State Jitin Prasada said government departments can run open-weight models built under the IndiaAI Mission on their own secure servers to draft, summarise and translate official documents. The models are on the AIKosh platform, and the reply named builders such as Sarvam AI, BharatGen, Soket AI, Gnani AI, ZenteiQ and Chariot. Officials must not put confidential or sensitive information into unapproved outside AI tools, though this is not a ban on popular chatbots for ordinary work.",
+    "why": "Files about citizens, tenders and unpublished policy should not end up on a foreign company's servers. This also gives Indian model makers their first large, steady customer, and the same approach of running an open model on your own machine suits clinics, CA offices and small firms handling private data.",
+    "source": "Elets eGov",
+    "url": "https://egov.eletsonline.com/2026/12/indiaai-models-government-networks/",
+    "build": "A 'before you paste' helper that runs on your own computer, spots phone numbers, ID numbers, names and account details in a document, and masks them before you send it to any AI chatbot.",
+    "idea": "ideas.html#idea-before-you-paste"
+  },
+  {
+    "id": "ai-skilling-lok-sabha-reply",
+    "date": "2026-12-30",
+    "topic": "Education",
+    "title": "Government sets out its AI skilling numbers in Parliament",
+    "summary": "Answering a Lok Sabha question on AI and jobs, MeitY listed its training programmes: FutureSkills PRIME reports over 36 lakh people enrolled or trained, about 18 lakh of them in AI and big data, and 'YUVA AI for ALL' reports 4.06 lakh learners against a target of one crore. The reply says 27 IndiaAI Data and AI Labs are running at NIELIT centres and 543 more are being set up at ITIs and polytechnics, a larger figure than the 244 labs given in Parliament the week before, without explaining the difference. A NITI Aayog-led committee is to study how AI changes jobs.",
+    "why": "The free courses are real and open now, so students and workers can sign up without waiting. But the reply counts enrolments, not jobs, and most of the promised labs in smaller towns are still being set up, so it is fair to ask when they will open and how many learners find work.",
+    "source": "PIB",
+    "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357692&reg=48&lang=2"
+  },
+  {
+    "id": "tata-power-data-centre-power",
+    "date": "2026-12-30",
+    "topic": "Infrastructure",
+    "title": "Tata Power lines up 3.8 GW of electricity for new data centres",
+    "summary": "Tata Power says it enters 2027 with more than 3.8 gigawatts of possible data centre power projects, from talks with 20 Indian and global operators. Most is around Mumbai and Raigad, where it is upgrading transmission lines as part of a ₹15,000 crore grid plan, and about 2.15 GW would come from green energy. Government estimates cited in the report say AI data centres could add about 26 GW to India's power demand by 2031–32.",
+    "why": "AI runs on electricity. If data centres grow this fast, how that power is produced and priced will affect household bills, grid reliability and pollution, so the share of clean energy matters as much as the number of GPUs.",
+    "source": "Power Technology",
+    "url": "https://www.power-technology.com/news/tata-power-india-data-centre-pipeline/"
+  },
+  {
+    "id": "ai-funding-2026-concentrated",
+    "date": "2026-12-30",
+    "topic": "Startups",
+    "title": "Indian AI startups raised more money in 2026, but in far fewer deals",
+    "summary": "Tracxn data reviewed by Analytics India Magazine shows Indian AI-first startups raised about $1.69 billion in 123 equity rounds between 1 January and 22 December 2026, up about 65% on 2025, while the number of deals fell by about 40%. Six companies, including Neysa, Sarvam and Yotta, took nearly 80% of the money. December saw only four rounds.",
+    "why": "Big cheques are going to a few companies building computing and models, while small teams find it much harder to raise money. Early builders should plan around grants, government challenges, free computing credits and paying customers rather than counting on venture funding.",
+    "source": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/ai-startups/indian-ai-raised-17-bn-in-2026and-left-most-startups-out-in-the-cold",
+    "build": "A simple, regularly checked list of grants, government challenges and free computing credits open to early Indian AI teams, with deadlines and who can apply.",
+    "idea": "ideas.html#idea-ai-grants-finder"
+  },
+  {
+    "id": "ap-ai-living-labs",
+    "date": "2026-12-28",
+    "topic": "Education",
+    "title": "Andhra Pradesh opens AI Living Labs to students and startups",
+    "summary": "Chief Minister N. Chandrababu Naidu launched AI Living Labs, a state platform run by the Real Time Governance Society that offers AI training, shared GPU computing, open models, mentoring and access to government data through secure 'clean rooms'. The state's stated aim is one AI-trained person in every family, with AI lessons from Class 6 through college, ITIs and polytechnics. Students, institutions, startups and researchers can register on ailivinglabs.ap.gov.in; no budget or computing figures were given.",
+    "why": "Shared computers and real government data are exactly what students and small startups lack when they try to build something useful. If the platform delivers, a young builder in Andhra Pradesh could test an idea on real problems without big-city resources; the details of access and cost will decide that.",
+    "source": "Elets eGov",
+    "url": "https://egov.eletsonline.com/2026/12/ap-ai-living-labs/"
+  },
+  {
+    "id": "lt-ltn-compute-nvidia",
+    "date": "2026-12-28",
+    "topic": "Infrastructure",
+    "title": "L&T and NVIDIA plan a gigawatt-scale AI computing centre in India",
+    "summary": "Vyoma.AI, the data centre arm of Larsen & Toubro, launched LTN Compute with NVIDIA as a founding investor, putting in about ₹219 crore for a 14% stake. LTN plans a gigawatt-scale 'AI factory' in India, but L&T has not said where or when. Separately, its Chennai campus with more than 10,000 NVIDIA B300 chips for Together AI is reported to target January 2027.",
+    "why": "More AI computing inside India can mean lower prices and data kept in the country for startups, colleges and government. Who gets access, at what rate, and how much of it is used for Indian rather than foreign customers will decide how much ordinary builders gain.",
+    "source": "Inc42",
+    "url": "https://inc42.com/buzz/lt-sets-sights-on-gigawatt-scale-ai-facility-with-nvidia-backing/"
+  },
+  {
     "id": "meity-ai-rules-consultation",
     "date": "2026-12-24",
     "topic": "Policy",
