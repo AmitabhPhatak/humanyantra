@@ -9,7 +9,9 @@
     "source": "Elets eGov",
     "url": "https://egov.eletsonline.com/2026/12/indiaai-models-government-networks/",
     "build": "A 'before you paste' helper that runs on your own computer, spots phone numbers, ID numbers, names and account details in a document, and masks them before you send it to any AI chatbot.",
-    "idea": "ideas.html#idea-before-you-paste"
+    "idea": "ideas.html#idea-before-you-paste",
+    "blog": "blogs/are-indias-sovereign-ai-models-worth-the-cost.html",
+    "blogLabel": "Read: Are India's sovereign AI models worth the cost?"
   },
   {
     "id": "ai-skilling-lok-sabha-reply",
